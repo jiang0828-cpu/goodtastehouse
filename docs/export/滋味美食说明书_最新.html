@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v0.1</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v0.2</title><style>
 :root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
 --accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
 *{box-sizing:border-box}
@@ -35,7 +35,7 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 <tbody>
 <tr>
 <td>文档版本</td>
-<td>v0.1</td>
+<td>v0.2</td>
 </tr>
 <tr>
 <td>最后更新</td>
@@ -43,7 +43,7 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 </tr>
 <tr>
 <td>当前阶段</td>
-<td>方案已选定</td>
+<td>配方和前端联调</td>
 </tr>
 </tbody>
 </table>
@@ -62,20 +62,21 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 <tr>
 <td>查菜</td>
 <td>按菜名、别名、食材、鲁川粤苏及三餐组合筛选</td>
-<td>规划</td>
+<td>前端测试通过</td>
 </tr>
 <tr>
 <td>做菜</td>
 <td>看定量用料、分步做法、搭配、来历和对应教学视频</td>
-<td>规划</td>
+<td>前端测试通过</td>
 </tr>
 <tr>
 <td>我的厨房</td>
 <td>收藏及个人五星评分</td>
-<td>规划</td>
+<td>前端测试通过</td>
 </tr>
 </tbody>
 </table>
+<p>三个独立工作区分批整理鲁、川、粤、苏各 20 道代表菜和地方点心。视频目录收录 78 条哔哩哔哩作品、2 条央视节目，按菜名配对。</p>
 <h2>3. 架构</h2>
 <p>浏览器直接打开 index.html → 本地脚本读取静态数据 → 搜索、详情、收藏。外部视频按需联网，个人记录使用浏览器本地存储。docs 存说明书，scripts 存导出工具，.handoff 存项目交接，.collab 管理执行工单。</p>
 <h2>4. 技术路径</h2>
@@ -131,9 +132,11 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 </tbody>
 </table>
 <h2>7. 更改日志</h2>
+<h3>v0.2 · 2026-12-15 · 接入真实菜谱前的检查</h3>
+<p>反重力完成首页、详情、人数换算与本地记录。9 项 Node 测试通过。按菜名筛除不相关的视频检索结果，将作品网页和本地生成的示意图分开管理，避免查菜依赖网络。新增数据构建和实菜联调工单。</p>
 <h3>v0.1 · 2026-12-15 · 确定本地路线</h3>
 <p>为家庭随时查菜确定双击入口、内容结构、分工和验收标准。</p>
 <h2>8. 文档维护方式</h2>
 <p>修改方案或程序时同步对应章节与日志，递增文档版本，在项目根运行 <code>uv run --no-project --with markdown python scripts/export_docs.py</code>。保留 docs/export 中历史版本。</p>
 <h2>9. 待办与风险</h2>
-<p>逐项核验检索、视频链接和记录持久化。原站可能限流、要求登录或下架。不同浏览器和打开路径的个人记录可能独立。</p><p class="meta">导出版本 v0.1 · 2026-12-15</p></main></body></html>
+<p>逐项核验检索、视频链接和记录持久化。原站可能限流、要求登录或下架。不同浏览器和打开路径的个人记录可能独立。</p><p class="meta">导出版本 v0.2 · 2026-12-15</p></main></body></html>
