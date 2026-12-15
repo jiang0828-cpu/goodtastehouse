@@ -809,6 +809,7 @@ button {
 }
 
 .modal-cover-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-md);
@@ -822,6 +823,48 @@ button {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.cover-credit, .video-jump {
+  position: absolute;
+  bottom: 12px;
+  color: white;
+  background: rgba(37, 25, 17, .78);
+  border-radius: 16px;
+}
+
+.cover-credit {
+  left: 12px;
+  padding: 3px 9px;
+  font-size: .74rem;
+}
+
+.video-jump {
+  right: 12px;
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  font-weight: 600;
+  font-size: .95rem;
+  border-radius: 24px;
+}
+
+.video-jump:hover, .video-jump:focus-visible {
+  background: var(--cinnabar);
+}
+
+.video-caption {
+  margin: 0 0 12px;
+  line-height: 1.6;
+  font-size: .86rem;
+  color: var(--ink-700);
+}
+
+.modal-scroll-body > * {
+  flex-shrink: 0;
+}
+
+.modal-scroll-body {
+  scroll-padding-block: 14px;
 }
 
 .modal-headline {
@@ -1359,7 +1402,33 @@ button {
   }
 
   .video-thumb-wrap {
+    display: none;
+  }
+
+  .video-info {
     width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .section-bar, .modal-topbar-meta {
+    flex-wrap: wrap;
+  }
+
+  .modal-hero {
+    gap: 14px;
+  }
+
+  .toolbar-actions {
+    gap: 6px;
+  }
+
+  .toolbar-actions .tool-btn {
+    padding-inline: 9px;
+    min-height: 36px;
+  }
+
+  .direct-link-btn {
+    min-height: 36px;
   }
 }
 
@@ -1373,13 +1442,13 @@ button {
   }
 
   .search-input {
-    height: 40px;
-    font-size: 0.9rem;
+    height: 42px;
+    font-size: 1rem;
   }
 
   .filter-chip {
-    height: 30px;
-    padding: 0 11px;
+    height: 34px;
+    padding: 0 10px;
     font-size: 0.82rem;
   }
 
@@ -1400,5 +1469,24 @@ button {
   .star-btn {
     width: 36px;
     height: 36px;
+  }
+}
+
+@media (max-width: 380px) {
+  .filter-chip {
+    padding-inline: 7px;
+  }
+
+  .toolbar-actions .tool-btn {
+    font-size: .78rem;
+    padding-inline: 6px;
+  }
+
+  .filter-group, .chip-track, .toolbar-actions {
+    gap: 4px;
+  }
+
+  .search-input {
+    padding-right: 35px;
   }
 }

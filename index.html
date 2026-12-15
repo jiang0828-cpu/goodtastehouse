@@ -18,7 +18,7 @@
               <h1 class="brand-title">滋味美食</h1>
               <span class="edition-stamp">家常食单</span>
             </div>
-            <p class="brand-subtitle">四方风物入庖厨 · 一蔬一饭见真味</p>
+            <p class="brand-subtitle">多种食材用空格隔开，找出都用得上的菜</p>
           </div>
         </div>
 
@@ -32,7 +32,7 @@
             type="search"
             id="search-input"
             class="search-input"
-            placeholder="搜菜名、别名或多食材（如：番茄 鸡蛋 / 豆腐 花椒）"
+            placeholder="搜麻婆豆腐，或试试「虾仁 鸡蛋」"
             autocomplete="off"
             spellcheck="false"
           >
@@ -102,7 +102,7 @@
     <footer class="site-footer">
       <div class="footer-inner">
         <span class="footer-seal">滋味</span>
-        <span>家庭四季食单 · 收藏、评分与做菜进度均离线保存于本机</span>
+        <span>菜品封面为 AI 示意图 · 收藏、评分与步骤保存在当前浏览器</span>
       </div>
     </footer>
   </div>
@@ -142,6 +142,8 @@
               alt=""
               referrerpolicy="no-referrer"
             >
+            <span class="cover-credit">AI 示意图</span>
+            <button type="button" class="video-jump" id="video-jump" aria-controls="modal-video-section">▶ 看视频</button>
           </div>
 
           <div class="modal-headline">
@@ -207,7 +209,7 @@
 
         <section id="modal-video-section" class="video-section" aria-labelledby="video-heading">
           <div class="section-bar">
-            <h3 id="video-heading" class="section-heading">影像参考</h3>
+            <h3 id="video-heading" class="section-heading" tabindex="-1">视频参考</h3>
             <a
               id="modal-video-link"
               class="direct-link-btn"
@@ -217,12 +219,13 @@
               hidden
             >原站直达 ↗</a>
           </div>
+          <p class="video-caption">视频供参考技法和风味，配方与用量以本页家庭版为准。封面为 AI 示意图。</p>
           <div id="modal-video-preview" class="video-preview"></div>
           <div id="modal-video-player" class="video-player-mount" hidden></div>
         </section>
 
         <footer id="modal-source-block" class="source-footer" hidden>
-          <span class="source-label">食谱来源：</span>
+          <span class="source-label">参考资料</span>
           <span id="modal-source-content" class="source-content"></span>
         </footer>
       </div>

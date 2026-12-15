@@ -147,7 +147,8 @@
     ['豆腐', '嫩豆腐', '老豆腐', '南豆腐', '北豆腐', '水豆腐', '内酯豆腐'],
     ['豆干', '豆腐干', '香干'],
     ['腐竹', '豆筋'],
-    ['鸡蛋', '鸡子', '土鸡蛋', '鲜蛋'],
+    ['鸡蛋', '鸡子', '土鸡蛋', '鲜蛋', '鸡卵', '鸡蛋液', '蛋液', '蛋清', '蛋白', '蛋黄'],
+    ['肉馅', '肉末', '肉糜', '绞肉'],
     ['皮蛋', '松花蛋', '变蛋'],
     ['咸鸭蛋', '咸蛋'],
     ['五花肉', '猪五花', '三层肉'],
@@ -173,14 +174,14 @@
 
   /** @type {Record<string, string[]>} */
   const CATEGORY_EXPANSIONS = {
-    '猪肉': ['猪肉', '五花肉', '里脊', '猪里脊', '梅花肉', '排骨', '肉末', '肉丝', '肉片', '猪肉末', '猪蹄', '猪手'],
+    '猪肉': ['猪肉', '五花肉', '里脊', '梅花肉', '排骨', '肋排', '肉末', '肉馅', '肉丝', '肉片', '猪蹄', '猪手', '猪后腿', '猪前腿', '肉糜', '二刀肉', '熟叉烧', '熟焖肉'],
     '肉末': ['肉末', '猪肉末', '牛肉末', '肉糜'],
     '牛肉': ['牛肉', '牛腩', '牛里脊', '牛柳', '牛腱', '肥牛', '牛肉末'],
     '羊肉': ['羊肉', '羊排', '羊腿', '肥羊', '羔羊肉'],
-    '鸡肉': ['鸡肉', '鸡腿', '鸡翅', '鸡胸', '鸡丁', '鸡块', '三黄鸡', '土鸡', '仔鸡', '整鸡'],
+    '鸡肉': ['鸡肉', '鸡腿', '鸡全腿', '鸡翅', '鸡胸', '鸡丁', '鸡块', '三黄鸡', '土鸡', '仔鸡', '整鸡'],
     '鸭肉': ['鸭肉', '老鸭', '水鸭', '麻鸭', '鸭腿', '光鸭'],
     '虾': ['虾', '虾仁', '大虾', '鲜虾', '基围虾', '明虾', '对虾', '河虾', '青虾'],
-    '鱼': ['鱼', '鲈鱼', '草鱼', '鲤鱼', '鲫鱼', '鳜鱼', '桂鱼', '黄鱼', '大黄鱼', '带鱼', '鳕鱼', '鱼片'],
+    '鱼': ['鱼', '鳝', '鳗', '鲷'],
     '菌菇': ['香菇', '冬菇', '木耳', '金针菇', '杏鲍菇', '平菇', '口蘑', '茶树菇', '松茸']
   };
 
@@ -607,6 +608,9 @@
       .trim()
       .toLowerCase()
       .split(/[\s,，、;；+|/]+/)
+      .flatMap(function (word) {
+        return /^[葱姜蒜]{2,3}$/.test(word) ? Array.from(word) : [word];
+      })
       .filter(Boolean);
 
     if (rawTokens.length === 0) {
@@ -719,6 +723,7 @@
         return false;
       }
       if (tokenGroups.length > 0) {
+        const ingredients = (recipe.ingredients || []).map(function (ing) { return ing[0]; });
         const searchFields = [
           recipe.name,
           recipe.cuisine,
@@ -727,11 +732,21 @@
         ]
           .concat(recipe.aliases || [])
           .concat(recipe.meals || [])
-          .concat((recipe.ingredients || []).map(function (ing) { return ing[0]; }))
+          .concat(ingredients)
           .filter(Boolean)
           .map(function (s) { return String(s).toLowerCase(); });
 
         const allMatched = tokenGroups.every(function (synonyms) {
+          // 大类只检索实际用料，避免鱼香肉丝、蒸鱼豉油或牛里脊造成误匹配。
+          const category = synonyms[0];
+          if (['猪肉', '鱼', '虾', '鸡肉', '鸭肉', '牛肉', '羊肉'].includes(category)) {
+            return ingredients.some(function (ingredient) {
+              if (category === '猪肉' && /牛|羊|鸡|鸭|鱼|虾/.test(ingredient)) return false;
+              if (category === '鱼' && /豉油|鱼露|鱼香|鱼胶/.test(ingredient)) return false;
+              if (category === '虾' && /虾籽|虾酱|虾油/.test(ingredient)) return false;
+              return synonyms.some(function (term) { return ingredient.includes(term); });
+            });
+          }
           return synonyms.some(function (term) {
             return searchFields.some(function (field) {
               return field.includes(term);
@@ -1241,6 +1256,15 @@
     const modalVideoLink = /** @type {HTMLAnchorElement|null} */ (doc.getElementById('modal-video-link'));
     const modalVideoPreview = doc.getElementById('modal-video-preview');
     const modalVideoPlayer = doc.getElementById('modal-video-player');
+    const videoJump = doc.getElementById('video-jump');
+    const videoSection = doc.getElementById('modal-video-section');
+    const videoHeading = doc.getElementById('video-heading');
+    if (videoJump && videoSection && videoHeading) {
+      videoJump.addEventListener('click', function () {
+        videoHeading.focus({ preventScroll: true });
+        videoSection.scrollIntoView({ block: 'start' });
+      });
+    }
     const modalSourceBlock = doc.getElementById('modal-source-block');
     const modalSourceContent = doc.getElementById('modal-source-content');
 
@@ -1667,7 +1691,7 @@
 
       const hintRow = doc.createElement('p');
       hintRow.className = 'video-player-hint';
-      hintRow.textContent = '已按需载入 B 站内嵌播放器；若浏览器隐私策略限制本地播放，可点击右上角「原站直达」观看。';
+      hintRow.textContent = '如无法播放，请选「原站直达」或「搜同名视频」。';
       modalVideoPlayer.appendChild(hintRow);
 
       modalVideoPlayer.hidden = false;
@@ -1678,6 +1702,7 @@
     function renderModalVideo(recipe) {
       unmountVideoPlayer();
       const video = resolveVideoForRecipe(recipe, videosMap);
+      if (videoJump) videoJump.hidden = !video;
 
       if (modalVideoLink) {
         if (video && video.url) {
@@ -1725,8 +1750,8 @@
         const vAuthor = doc.createElement('p');
         vAuthor.className = 'video-author';
         vAuthor.textContent = [
-          video.author ? '作者：' + video.author : '',
-          video.bvid ? 'BV号：' + video.bvid : ''
+          video.author,
+          video.bvid
         ].filter(Boolean).join(' · ');
         info.appendChild(vAuthor);
       }
@@ -1741,33 +1766,34 @@
         loadBtn.id = 'load-bili-player-btn';
         loadBtn.className = 'primary-btn';
         loadBtn.style.marginTop = '0';
-        loadBtn.textContent = '点击加载 B 站播放器';
+        loadBtn.textContent = '加载 B 站视频';
         loadBtn.addEventListener('click', function () {
           if (!activePlayerLoaded) {
             mountBilibiliPlayer(recipe, video);
+            if (modalVideoPlayer && modalVideoPlayer.scrollIntoView) {
+              modalVideoPlayer.scrollIntoView({ block: 'nearest' });
+            }
             loadBtn.textContent = '收起 B 站播放器';
           } else {
             unmountVideoPlayer();
-            loadBtn.textContent = '点击加载 B 站播放器';
+            loadBtn.textContent = '加载 B 站视频';
           }
         });
         actions.appendChild(loadBtn);
       } else {
         const noBvHint = doc.createElement('span');
         noBvHint.className = 'video-author';
-        noBvHint.textContent = '未附 B 站 BV 号，请前往原站观看';
+        noBvHint.textContent = '请用「原站直达」观看央视视频';
         actions.appendChild(noBvHint);
       }
 
-      if (video.url) {
-        const directAnchor = /** @type {HTMLAnchorElement} */ (doc.createElement('a'));
-        directAnchor.className = 'direct-link-btn';
-        directAnchor.href = video.url;
-        directAnchor.target = '_blank';
-        directAnchor.rel = 'noopener noreferrer';
-        directAnchor.textContent = '原站直达 ↗';
-        actions.appendChild(directAnchor);
-      }
+      const backup = /** @type {HTMLAnchorElement} */ (doc.createElement('a'));
+      backup.className = 'direct-link-btn';
+      backup.href = 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(recipe.name + ' 做法');
+      backup.target = '_blank';
+      backup.rel = 'noopener noreferrer';
+      backup.textContent = '搜同名视频 ↗';
+      actions.appendChild(backup);
 
       info.appendChild(actions);
       card.appendChild(info);
@@ -1857,7 +1883,7 @@
             link.href = safeSourceUrl;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
-            link.textContent = safeSourceUrl;
+            link.textContent = new URL(safeSourceUrl).hostname.replace(/^www\./, '') + ' ↗';
             modalSourceContent.appendChild(link);
           } else {
             modalSourceContent.textContent = recipe.source;
