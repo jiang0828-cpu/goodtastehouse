@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v1.1</title><style>
+:root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
+--accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;color:var(--accent);border-bottom:3px solid var(--accent2);padding-bottom:10px}
+h2{font-size:22px;color:var(--accent);margin-top:44px;padding-left:12px;border-left:5px solid var(--accent2)}
+h3{font-size:18px;color:var(--accent2);margin-top:28px}
+a{color:var(--accent)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b3152;color:var(--accent);white-space:nowrap}
+tr:nth-child(even) td{background:var(--panel)}
+code{background:#0a1220;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+font-family:Consolas,monospace;font-size:14px;color:var(--code)}
+pre{background:#0a1220;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;color:var(--text)}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);
+color:var(--muted)}
+.meta{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+@media print{body{background:#fff;color:#000}h1,h2,th{color:#0b4f8a}
+tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}}
+</style></head><body><main><h1>滋味美食 · 程序说明书</h1>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档版本</td>
+<td>v1.1</td>
+</tr>
+<tr>
+<td>最后更新</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>当前阶段</td>
+<td>本地家庭版</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 初衷与原则</h2>
+<p>家里有什么就从什么开始找，选好一道菜，能直接看用量、下锅顺序、火候和吃法。将适合一日三餐的地方风味放在一处。收录数从实际数据计算，逐步增补。</p>
+<h2>2. 功能</h2>
+<p>双击项目根目录的 <code>index.html</code>。第一次使用可以输入“虾仁 鸡蛋”，查看同时用到两种食材的做法。点菜名打开详情，调人数、勾选步骤。选择“看视频”前往对应教学或风味参考。浏览器返回网站后可继续做菜。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>使用方式</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查菜</td>
+<td>按菜名、别名、食材、鲁川粤苏及三餐组合筛选</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>做菜</td>
+<td>看定量用料、分步做法、搭配、来历和影像参考</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>我的厨房</td>
+<td>收藏及个人五星评分</td>
+<td>已实现</td>
+</tr>
+</tbody>
+</table>
+<p>三个独立工作区分批整理鲁、川、粤、苏各 20 道代表菜和地方点心。视频目录收录 78 条哔哩哔哩作品、2 条央视节目，按菜名配对。共 392 步，早餐 29 道、午餐 76 道、晚餐 65 道，餐次有重叠。这是一份代表菜选集。</p>
+<h2>3. 架构</h2>
+<p>浏览器直接打开 index.html → 本地脚本读取静态数据 → 搜索、详情、收藏。外部视频按需联网，个人记录使用浏览器本地存储。docs 存说明书，scripts 存导出工具，.handoff 存项目交接，.collab 管理执行工单。</p>
+<ul>
+<li><code>content/lu.json</code>、<code>content/chuan.json</code>、<code>content/yue.json</code> 是三批家庭版文字，每批还包括一部分苏菜。请按 cuisine 字段识别菜系。</li>
+<li><code>content/films.json</code> 以菜名关联作品标题、原站链接、发布者或平台和封面。图片位于 <code>assets/dishes/</code>，由 AI 生成，仅作示意。</li>
+<li><code>scripts/build.py</code> 将内容构建到 <code>data/recipes.js</code> 和 <code>data/videos.js</code>，浏览器可在断网时读取。日常查菜不需运行脚本。</li>
+<li><code>index.html</code>、<code>app.js</code>、<code>styles.css</code> 是页面入口、交互和样式。移动文件请保留完整目录。</li>
+</ul>
+<h2>4. 技术路径</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>方案与原因</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>比较现成项目并确认本地路线</td>
+<td>已确认</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>原生网页无需后台服务，静态脚本兼容双击使用</td>
+<td>桌面及手机宽度交互</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>逐菜整理家庭版配方及视频出处</td>
+<td>内容完整、链接对应、异常路径</td>
+</tr>
+</tbody>
+</table>
+<p>Codex 主驾驶负责调研、拆单和独立验收。Antigravity 重点执行网站设计及开发。</p>
+<h2>5. 安全、隐私与合规</h2>
+<p>不采集家庭资料，不公开部署，不转存第三方视频。配方为家庭厨房参考，不直接标注婴幼儿适龄性。评分由使用者给出，不捏造网络人气。点击外部资料或加载播放器会连接相应平台。研读食安提示可参考 <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov 食物中心温度表</a> 和 <a href="https://scjgj.gz.gov.cn/zwgk/rdhy/content/post_9260806.html">广州市市场监督管理局五指毛桃消费提醒</a>。资料查阅日期为 2026-12-15。</p>
+<h2>6. 关键决策记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>决策</th>
+<th>原因与备选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-15</td>
+<td>选择借鉴改造</td>
+<td>参考 <a href="https://github.com/Anduin2017/HowToCook">HowToCook</a> 的定量表达及 <a href="https://github.com/mealie-recipes/mealie">Mealie</a> 的家庭组织方式。独立实现中文检索，省去部署服务的维护成本。</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>四大菜系用鲁、川、粤、苏</td>
+<td>分类兼顾地方早餐，标注具体地域，方便跨菜系找同一食材。</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 更改日志</h2>
+<h3>v1.1 · 2026-12-15 · 窄屏查菜与人数提示</h3>
+<p>缩短搜索示例，避免窄屏上被截断。改变人数时显示清单已换算的提示，提醒留意步骤中的基准用量。恢复默认人数后收起提示。</p>
+<h3>v1.0 · 2026-12-15 · 家庭版</h3>
+<p>合并三个批次的数据和本地配图。详情增加视频跳转、外部播放的备用检索、参考资料。完善多食材查找和小屏显示。新增构建脚本及异常输入测试。</p>
+<h3>v0.2 · 2026-12-15 · 接入真实菜谱前的检查</h3>
+<p>反重力完成首页、详情、人数换算与本地记录。9 项 Node 测试通过。按菜名筛除不相关的视频检索结果，将作品网页和本地生成的示意图分开管理，避免查菜依赖网络。新增数据构建和实菜联调工单。</p>
+<h3>v0.1 · 2026-12-15 · 确定本地路线</h3>
+<p>为家庭随时查菜确定双击入口、内容结构、分工和验收标准。</p>
+<h2>8. 文档维护方式</h2>
+<p>更新配方和视频索引后，在项目根运行以下命令。确认新菜对应的图片已放好，再打开网站抽查。</p>
+<pre><code class="language-powershell">python -B scripts/build.py
+python -B -m unittest discover -s tests
+node --test tests/*.test.js
+</code></pre>
+<p>修改方案或程序时同步对应章节与日志，递增文档版本，在项目根运行 <code>uv run --no-project --with markdown python scripts/export_docs.py</code>。保留 docs/export 中历史版本。</p>
+<h2>9. 待办与风险</h2>
+<ul>
+<li>配方经资料整理，未经逐道试做。人数换算只调整清单，步骤中的数量按基准人数表述。时间、锅内用油和水量还须结合器具判断。</li>
+<li>渊源说明以地域、技法及饮食习俗为主。影像可展示其他做法，例如苏式红烧肉附家常红烧肉技法，鸡汁汤包附灌汤包技法。</li>
+<li>视频未下载。原站可能限流、要求登录或下架。本次浏览器抽查出现超时，未核实 80 个视频实际播放。加载困难时可用原站直达或同名检索。</li>
+<li>收藏、打分及步骤进度存在当前浏览器。换浏览器或路径、清除站点数据可能丢失记录。未做账户或跨设备同步。</li>
+</ul><p class="meta">导出版本 v1.1 · 2026-12-15</p></main></body></html>

@@ -1243,6 +1243,7 @@
     const servingsIncBtn = /** @type {HTMLButtonElement|null} */ (doc.getElementById('servings-inc-btn'));
     const servingsResetBtn = /** @type {HTMLButtonElement|null} */ (doc.getElementById('servings-reset-btn'));
     const modalIngredients = doc.getElementById('modal-ingredients');
+    const servingsNote = doc.getElementById('servings-note');
     const stepsProgressEl = doc.getElementById('steps-progress');
     const stepsResetBtn = /** @type {HTMLButtonElement|null} */ (doc.getElementById('steps-reset-btn'));
     const modalSteps = doc.getElementById('modal-steps');
@@ -1560,6 +1561,9 @@
       }
       if (servingsResetBtn) {
         servingsResetBtn.hidden = activeServings === recipe.servings;
+      }
+      if (servingsNote) {
+        servingsNote.hidden = activeServings === recipe.servings;
       }
       if (!modalIngredients) {
         return;

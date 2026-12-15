@@ -972,6 +972,13 @@ button {
 }
 
 /* Ingredients & Steps Two-Column Editorial Layout */
+.servings-note {
+  margin: 0 0 10px;
+  font-size: .84rem;
+  color: var(--ink-700);
+  line-height: 1.6;
+}
+
 .modal-columns {
   display: grid;
   grid-template-columns: minmax(240px, 37%) 1fr;
