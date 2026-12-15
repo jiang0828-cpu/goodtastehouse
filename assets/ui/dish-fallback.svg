@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="佳肴插画占位图">
+  <defs>
+    <linearGradient id="paperBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F0E4"/>
+      <stop offset="100%" stop-color="#EBE1CF"/>
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#EDE3D1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#paperBg)"/>
+  <rect width="480" height="300" fill="url(#warmGlow)"/>
+  <!-- Traditional double bookbinding frame -->
+  <rect x="16" y="16" width="448" height="268" fill="none" stroke="#D2C5B0" stroke-width="1.2"/>
+  <rect x="21" y="21" width="438" height="258" fill="none" stroke="#DFD4C2" stroke-width="0.8"/>
+  <!-- Corner fretwork motifs -->
+  <g stroke="#C6B79F" stroke-width="1.2" fill="none">
+    <path d="M16 36h14V16M464 36h-14V16M16 264h14v20M464 264h-14v20"/>
+  </g>
+  <!-- Rising steam wisps -->
+  <g stroke="#B8AA93" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M212 108c-6-13 6-22 0-35"/>
+    <path d="M240 100c-7-16 7-26 0-42"/>
+    <path d="M268 108c-6-13 6-22 0-35"/>
+  </g>
+  <!-- Wooden chopsticks resting across rim -->
+  <g stroke="#5C4E3E" stroke-linecap="round">
+    <line x1="150" y1="126" x2="342" y2="112" stroke-width="3.4"/>
+    <line x1="156" y1="134" x2="344" y2="122" stroke-width="3"/>
+  </g>
+  <!-- Porcelain bowl -->
+  <ellipse cx="240" cy="144" rx="84" ry="20" fill="#FAF6EE" stroke="#3D3831" stroke-width="2"/>
+  <ellipse cx="240" cy="146" rx="68" ry="12" fill="#EFE6D6" stroke="#C5B69E" stroke-width="1"/>
+  <path d="M156 144c4 48 38 78 84 78s80-30 84-78" fill="#FAF6EE" stroke="#3D3831" stroke-width="2"/>
+  <!-- Decorative wave rim pattern on bowl -->
+  <path d="M174 170c11-6 22 6 33 0s22 6 33 0 22 6 33 0 22 6 33 0" fill="none" stroke="#B8332A" stroke-width="1.4" opacity="0.72"/>
+  <path d="M206 220h68v9c0 3-3 5-7 5h-54c-4 0-7-2-7-5z" fill="#EFE6D6" stroke="#3D3831" stroke-width="1.8"/>
+  <!-- Small cinnabar seal stamp -->
+  <g transform="translate(398, 42)">
+    <rect width="34" height="34" rx="3" fill="#B8332A"/>
+    <rect x="3" y="3" width="28" height="28" rx="1.5" fill="none" stroke="#FAF6EE" stroke-width="1"/>
+    <text x="17" y="23" text-anchor="middle" font-family="Songti SC, Noto Serif SC, SimSun, serif" font-size="15" font-weight="700" fill="#FAF6EE">食</text>
+  </g>
+  <text x="240" y="262" text-anchor="middle" font-family="Songti SC, Noto Serif SC, SimSun, serif" font-size="13" letter-spacing="4" fill="#7A7267">滋味食单 · 四方烟火</text>
+</svg>

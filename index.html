@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>滋味美食 · 四方家常食单</title>
+  <link rel="icon" href="assets/ui/seal-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell" id="app-root">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-lockup">
+          <img src="assets/ui/seal-logo.svg" alt="滋味印章" class="brand-seal" width="44" height="44">
+          <div class="brand-copy">
+            <div class="brand-title-row">
+              <h1 class="brand-title">滋味美食</h1>
+              <span class="edition-stamp">家常食单</span>
+            </div>
+            <p class="brand-subtitle">四方风物入庖厨 · 一蔬一饭见真味</p>
+          </div>
+        </div>
+
+        <div class="search-box" role="search">
+          <label for="search-input" class="sr-only">搜索菜名、别名或多种食材</label>
+          <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <line x1="13" y1="13" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="搜菜名、别名或多食材（如：番茄 鸡蛋 / 豆腐 花椒）"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清空搜索词" hidden>×</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="control-ribbon" aria-label="菜谱筛选与排序">
+      <div class="control-ribbon-inner">
+        <div class="filter-rows">
+          <div class="filter-group" id="cuisine-filters" role="group" aria-label="菜系筛选">
+            <span class="filter-label">菜系</span>
+            <div class="chip-track">
+              <button type="button" class="filter-chip is-active" data-cuisine="" aria-pressed="true">全部</button>
+              <button type="button" class="filter-chip" data-cuisine="鲁菜" aria-pressed="false">鲁菜</button>
+              <button type="button" class="filter-chip" data-cuisine="川菜" aria-pressed="false">川菜</button>
+              <button type="button" class="filter-chip" data-cuisine="粤菜" aria-pressed="false">粤菜</button>
+              <button type="button" class="filter-chip" data-cuisine="苏菜" aria-pressed="false">苏菜</button>
+            </div>
+          </div>
+
+          <div class="filter-divider" aria-hidden="true"></div>
+
+          <div class="filter-group" id="meal-filters" role="group" aria-label="三餐筛选">
+            <span class="filter-label">三餐</span>
+            <div class="chip-track">
+              <button type="button" class="filter-chip is-active" data-meal="" aria-pressed="true">全部</button>
+              <button type="button" class="filter-chip" data-meal="早餐" aria-pressed="false">早餐</button>
+              <button type="button" class="filter-chip" data-meal="午餐" aria-pressed="false">午餐</button>
+              <button type="button" class="filter-chip" data-meal="晚餐" aria-pressed="false">晚餐</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <p id="result-count" class="result-count" aria-live="polite">当前共 0 道佳肴</p>
+
+          <div class="toolbar-actions">
+            <button type="button" id="fav-filter-btn" class="tool-btn" aria-pressed="false">
+              <span class="fav-glyph" aria-hidden="true">♡</span>
+              <span>只看收藏</span>
+              <span id="fav-count-badge" class="count-badge">0</span>
+            </button>
+            <button type="button" id="sort-time-btn" class="tool-btn" data-sort="default" aria-label="按时间排序">
+              按时间排序
+            </button>
+            <button type="button" id="reset-filters-btn" class="tool-btn tool-btn-ghost">
+              清空筛选
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-stage" id="main-content">
+      <div id="recipe-grid" class="recipe-grid" role="list" aria-label="菜谱列表"></div>
+
+      <section id="empty-state" class="empty-state" hidden aria-live="polite">
+        <img src="assets/ui/dish-fallback.svg" alt="" class="empty-illustration" width="220" height="138">
+        <h2 id="empty-title" class="empty-title">食单尚待载入</h2>
+        <p id="empty-desc" class="empty-desc">当前尚未载入菜谱数据，待食单就绪后即可检索四方家常风味。</p>
+        <button type="button" id="empty-reset-btn" class="primary-btn" hidden>清空筛选条件</button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-seal">滋味</span>
+        <span>家庭四季食单 · 收藏、评分与做菜进度均离线保存于本机</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      id="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      tabindex="-1"
+    >
+      <header class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span id="modal-cuisine-seal" class="seal-tag">味</span>
+          <span id="modal-cuisine-text" class="modal-cuisine-text"></span>
+          <span id="modal-region" class="modal-region"></span>
+        </div>
+        <div class="modal-topbar-actions">
+          <button type="button" id="modal-fav-btn" class="tool-btn modal-fav-btn" aria-pressed="false">
+            ♡ 收藏
+          </button>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="关闭菜谱详情">
+            ×
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-scroll-body" id="modal-scroll-body">
+        <section class="modal-hero">
+          <div class="modal-cover-wrap" id="modal-cover-wrap">
+            <img
+              id="modal-cover-img"
+              class="modal-cover-img"
+              src="assets/ui/dish-fallback.svg"
+              alt=""
+              referrerpolicy="no-referrer"
+            >
+          </div>
+
+          <div class="modal-headline">
+            <h2 id="modal-title" class="modal-title"></h2>
+            <p id="modal-aliases" class="modal-aliases" hidden></p>
+            <div id="modal-meta-list" class="modal-meta-list"></div>
+
+            <div class="rating-panel">
+              <span class="rating-title">我的评分</span>
+              <div id="modal-rating-stars" class="star-group" role="group" aria-label="个人五星打分">
+                <button type="button" class="star-btn" data-star="1" aria-label="评分 1 星" aria-pressed="false">★</button>
+                <button type="button" class="star-btn" data-star="2" aria-label="评分 2 星" aria-pressed="false">★</button>
+                <button type="button" class="star-btn" data-star="3" aria-label="评分 3 星" aria-pressed="false">★</button>
+                <button type="button" class="star-btn" data-star="4" aria-label="评分 4 星" aria-pressed="false">★</button>
+                <button type="button" class="star-btn" data-star="5" aria-label="评分 5 星" aria-pressed="false">★</button>
+              </div>
+              <span id="modal-rating-label" class="rating-text">未评分</span>
+              <button type="button" id="modal-rating-clear" class="link-btn" hidden>清除</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="modal-columns">
+          <section class="ingredients-section" aria-labelledby="ingredients-heading">
+            <div class="section-bar">
+              <h3 id="ingredients-heading" class="section-heading">备料清单</h3>
+              <div class="servings-control" role="group" aria-label="用餐人数调整">
+                <button type="button" id="servings-dec-btn" class="stepper-btn" aria-label="减少人数">−</button>
+                <span id="servings-value" class="servings-value">2 人份</span>
+                <button type="button" id="servings-inc-btn" class="stepper-btn" aria-label="增加人数">+</button>
+                <button type="button" id="servings-reset-btn" class="link-btn" hidden>默认</button>
+              </div>
+            </div>
+            <ul id="modal-ingredients" class="ingredients-list"></ul>
+          </section>
+
+          <section class="steps-section" aria-labelledby="steps-heading">
+            <div class="section-bar">
+              <h3 id="steps-heading" class="section-heading">烹调步骤</h3>
+              <div class="steps-progress-wrap">
+                <span id="steps-progress" class="steps-progress">0 / 0 步</span>
+                <button type="button" id="steps-reset-btn" class="link-btn" hidden>重置步骤</button>
+              </div>
+            </div>
+            <ol id="modal-steps" class="steps-list"></ol>
+          </section>
+        </div>
+
+        <section id="modal-notes-grid" class="notes-grid" aria-label="风味札记">
+          <article id="modal-tip-block" class="note-card note-card-tip" hidden>
+            <h3 class="note-heading"><span class="note-dot"></span>庖厨提示</h3>
+            <p id="modal-tip" class="note-body"></p>
+          </article>
+          <article id="modal-pairing-block" class="note-card" hidden>
+            <h3 class="note-heading"><span class="note-dot"></span>佐餐吃法</h3>
+            <p id="modal-pairing" class="note-body"></p>
+          </article>
+          <article id="modal-origin-block" class="note-card" hidden>
+            <h3 class="note-heading"><span class="note-dot"></span>菜品渊源</h3>
+            <p id="modal-origin" class="note-body"></p>
+          </article>
+        </section>
+
+        <section id="modal-video-section" class="video-section" aria-labelledby="video-heading">
+          <div class="section-bar">
+            <h3 id="video-heading" class="section-heading">影像参考</h3>
+            <a
+              id="modal-video-link"
+              class="direct-link-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >原站直达 ↗</a>
+          </div>
+          <div id="modal-video-preview" class="video-preview"></div>
+          <div id="modal-video-player" class="video-player-mount" hidden></div>
+        </section>
+
+        <footer id="modal-source-block" class="source-footer" hidden>
+          <span class="source-label">食谱来源：</span>
+          <span id="modal-source-content" class="source-content"></span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/recipes.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
