@@ -129,8 +129,8 @@ def load_collection(content: Path) -> tuple[list[dict], dict]:
             raise ValueError(f"{name} 重复使用视频")
         urls.add(film["url"])
         ordered.append(dict(recipe, id=dish_id))
-    if counts != {c: 20 for c in CUISINES}:
-        raise ValueError(f"每个菜系须有 20 道，当前为 {counts}")
+    if any(counts[c] < 20 for c in CUISINES):
+        raise ValueError(f"每个菜系至少须有 20 道，当前为 {counts}")
     return _arrange(ordered), films
 
 
@@ -143,7 +143,9 @@ def build(root: Path = ROOT) -> None:
         data = json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         script = f"window.{filename.upper()} = {data};\n"
         (output / f"{filename}.js").write_text(script, encoding="utf-8", newline="\n")
-    print(f"已构建 {len(recipes)} 道菜、{len(films)} 部视频，四个菜系各 20 道。")
+    counts = Counter(row["cuisine"] for row in recipes)
+    breakdown = "、".join(f"{c} {counts[c]} 道" for c in CUISINES)
+    print(f"已构建 {len(recipes)} 道菜、{len(films)} 部视频，{breakdown}。")
 
 
 if __name__ == "__main__":

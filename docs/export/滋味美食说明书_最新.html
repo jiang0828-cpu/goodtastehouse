@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v1.1</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v1.2</title><style>
 :root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
 --accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
 *{box-sizing:border-box}
@@ -35,7 +35,7 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 <tbody>
 <tr>
 <td>文档版本</td>
-<td>v1.1</td>
+<td>v1.2</td>
 </tr>
 <tr>
 <td>最后更新</td>
@@ -139,6 +139,8 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 </tbody>
 </table>
 <h2>7. 更改日志</h2>
+<h3>v1.2 · 2026-12-15 · 保留追加空间</h3>
+<p>构建时仍要求四个菜系的基础收录完整，允许追加新菜。用临时数据检验增补后旧菜编号与图片不变。正式交付仍为 80 道。</p>
 <h3>v1.1 · 2026-12-15 · 窄屏查菜与人数提示</h3>
 <p>缩短搜索示例，避免窄屏上被截断。改变人数时显示清单已换算的提示，提醒留意步骤中的基准用量。恢复默认人数后收起提示。</p>
 <h3>v1.0 · 2026-12-15 · 家庭版</h3>
@@ -148,7 +150,8 @@ tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}
 <h3>v0.1 · 2026-12-15 · 确定本地路线</h3>
 <p>为家庭随时查菜确定双击入口、内容结构、分工和验收标准。</p>
 <h2>8. 文档维护方式</h2>
-<p>更新配方和视频索引后，在项目根运行以下命令。确认新菜对应的图片已放好，再打开网站抽查。</p>
+<p>增补时按现有条目的结构在配方文件中使用新编号，并在 films.json <strong>末尾追加</strong>同名记录，按所属菜系连续编号放入 WebP 示意图。不要打乱旧记录顺序，网站按视频目录内各菜系的相对位置分配编号。换序可能让收藏与评分错位。发布新版本时同步更新测试里本版的菜数快照，保留原有内容防丢校验。</p>
+<p>更新配方和视频索引后，在项目根运行以下命令。打开网站抽查新菜及原有收藏。</p>
 <pre><code class="language-powershell">python -B scripts/build.py
 python -B -m unittest discover -s tests
 node --test tests/*.test.js
@@ -160,4 +163,4 @@ node --test tests/*.test.js
 <li>渊源说明以地域、技法及饮食习俗为主。影像可展示其他做法，例如苏式红烧肉附家常红烧肉技法，鸡汁汤包附灌汤包技法。</li>
 <li>视频未下载。原站可能限流、要求登录或下架。本次浏览器抽查出现超时，未核实 80 个视频实际播放。加载困难时可用原站直达或同名检索。</li>
 <li>收藏、打分及步骤进度存在当前浏览器。换浏览器或路径、清除站点数据可能丢失记录。未做账户或跨设备同步。</li>
-</ul><p class="meta">导出版本 v1.1 · 2026-12-15</p></main></body></html>
+</ul><p class="meta">导出版本 v1.2 · 2026-12-15</p></main></body></html>
