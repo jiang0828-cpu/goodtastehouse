@@ -3,44 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>滋味美食 · 四方家常食单</title>
+  <meta name="theme-color" content="#8B3028">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="人间有味">
+  <title>人间有味 · 四方风味</title>
   <link rel="icon" href="assets/ui/seal-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="apple-touch-icon" href="assets/ui/pwa-icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=2.7.12">
 </head>
 <body>
   <div class="page-shell" id="app-root">
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-lockup">
-          <img src="assets/ui/seal-logo.svg" alt="滋味印章" class="brand-seal" width="44" height="44">
+          <img src="assets/ui/seal-logo.svg" alt="有味印章" id="brand-seal" class="brand-seal" width="44" height="44" draggable="false">
           <div class="brand-copy">
             <div class="brand-title-row">
-              <h1 class="brand-title">滋味美食</h1>
-              <span class="edition-stamp">家常食单</span>
+              <h1 class="brand-title">人间有味</h1>
             </div>
-            <p class="brand-subtitle">多种食材用空格隔开</p>
+            <p class="brand-subtitle" id="brand-motto">小火慢炖，好友常来</p>
           </div>
         </div>
 
-        <div class="search-box" role="search">
-          <label for="search-input" class="sr-only">搜索菜名、别名或多种食材</label>
-          <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
-            <line x1="13" y1="13" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          <input
-            type="search"
-            id="search-input"
-            class="search-input"
-            placeholder="搜菜名或食材，如虾仁 鸡蛋"
-            autocomplete="off"
-            spellcheck="false"
-          >
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清空搜索词" hidden>×</button>
+        <nav class="mode-tabs" role="tablist" aria-label="功能分区切换">
+          <button type="button" class="mode-tab is-active" id="tab-catalog" role="tab" aria-selected="true" aria-controls="panel-catalog" data-mode="catalog">四方风味</button>
+          <button type="button" class="mode-tab" id="tab-family" role="tab" aria-selected="false" aria-controls="panel-family" data-mode="family">家庭厨房 <span id="family-tab-badge" class="count-badge" hidden>0</span></button>
+          <button type="button" class="mode-tab" id="tab-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-mode="planner">一周食光</button>
+          <button type="button" class="mode-tab" id="tab-journal" role="tab" aria-selected="false" aria-controls="panel-journal" data-mode="journal">灶边小记 <span id="journal-tab-badge" class="count-badge" hidden>0</span></button>
+          <button type="button" class="mode-tab" id="tab-admin" role="tab" aria-selected="false" aria-controls="panel-admin" data-mode="admin" hidden>管理后台</button>
+        </nav>
+
+        <div class="search-area">
+          <div class="search-box" role="search">
+            <label for="search-input" class="sr-only">今天吃点什么？搜搜菜名或食材</label>
+            <svg class="search-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <line x1="13" y1="13" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="今天吃点什么？搜搜菜名或食材"
+              aria-describedby="search-help"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清空搜索词" hidden>×</button>
+          </div>
+          <p id="search-help" class="search-help">多种食材用空格隔开，如虾仁 鸡蛋</p>
+        </div>
+      </div>
+      <div class="utility-strip" id="utility-strip" aria-label="多端安装、云端同步与账号状态">
+        <div class="utility-strip-left">
+          <span id="cloud-status-pill" class="utility-status-pill">正在准备菜谱…</span>
+          <button type="button" id="cloud-sync-now-btn" class="utility-chip" hidden>同步云端</button>
+        </div>
+        <div class="utility-strip-right">
+          <button type="button" id="utility-timer-btn" class="utility-chip utility-timer-chip" hidden>⏱ 计时中</button>
+          <button type="button" id="open-shares-hub-btn" class="utility-chip" hidden>朋友家的饭 <span id="received-shares-badge" class="count-badge" hidden>0</span></button>
+          <button type="button" id="open-account-btn" class="utility-chip utility-chip-primary" aria-label="登录或注册">登录</button>
         </div>
       </div>
     </header>
 
+    <div id="pwa-update-banner" class="storage-warning update-banner" role="status" aria-live="polite" hidden>
+      <span>发现新版「人间有味」程序，做完手头这一步可平滑刷新升级。</span>
+      <button type="button" id="pwa-update-apply-btn" class="mini-btn">立即刷新升级</button>
+    </div>
+
+    <div id="timer-alarm-banner" class="storage-warning timer-alarm-banner" role="alert" hidden>
+      <span id="timer-alarm-text">灶台倒计时到点啦，请留意锅中火候！</span>
+      <button type="button" id="timer-alarm-dismiss-btn" class="mini-btn">知道了</button>
+    </div>
+
+    <div id="storage-warning" class="storage-warning" role="status" aria-live="polite" hidden>
+      这次的记录可能留不住：当前浏览器存储受限或空间已满，关闭页面后记录可能无法恢复。
+    </div>
+
+    <div id="deeplink-notice" class="storage-warning" role="status" aria-live="polite" hidden></div>
+
+    <div id="panel-catalog" class="mode-panel">
     <section class="control-ribbon" aria-label="菜谱筛选与排序">
       <div class="control-ribbon-inner">
         <div class="filter-rows">
@@ -48,15 +93,39 @@
             <span class="filter-label">菜系</span>
             <div class="chip-track">
               <button type="button" class="filter-chip is-active" data-cuisine="" aria-pressed="true">全部</button>
+              <button type="button" class="filter-chip" data-cuisine="家常" aria-pressed="false">家常</button>
               <button type="button" class="filter-chip" data-cuisine="鲁菜" aria-pressed="false">鲁菜</button>
               <button type="button" class="filter-chip" data-cuisine="川菜" aria-pressed="false">川菜</button>
               <button type="button" class="filter-chip" data-cuisine="粤菜" aria-pressed="false">粤菜</button>
               <button type="button" class="filter-chip" data-cuisine="苏菜" aria-pressed="false">苏菜</button>
+              <button type="button" class="filter-chip" data-cuisine="浙菜" aria-pressed="false">浙菜</button>
+              <button type="button" class="filter-chip" data-cuisine="闽菜" aria-pressed="false">闽菜</button>
+              <button type="button" class="filter-chip" data-cuisine="湘菜" aria-pressed="false">湘菜</button>
+              <button type="button" class="filter-chip" data-cuisine="徽菜" aria-pressed="false">徽菜</button>
+              <button type="button" class="filter-chip" data-cuisine="西餐" aria-pressed="false">西餐</button>
+              <button type="button" class="filter-chip" data-cuisine="日韩料理" aria-pressed="false">日韩料理</button>
+              <button type="button" class="filter-chip" data-cuisine="素菜" aria-pressed="false">素菜</button>
             </div>
           </div>
+        </div>
 
-          <div class="filter-divider" aria-hidden="true"></div>
+        <div class="filter-rows">
+          <div class="filter-group" id="category-filters" role="group" aria-label="品类筛选">
+            <span class="filter-label">类型</span>
+            <div class="chip-track">
+              <button type="button" class="filter-chip is-active" data-category="" aria-pressed="true">全部</button>
+              <button type="button" class="filter-chip" data-category="家常菜" aria-pressed="false">家常菜</button>
+              <button type="button" class="filter-chip" data-category="地方菜" aria-pressed="false">地方菜</button>
+              <button type="button" class="filter-chip" data-category="素菜" aria-pressed="false">素菜</button>
+              <button type="button" class="filter-chip" data-category="主食" aria-pressed="false">主食</button>
+              <button type="button" class="filter-chip" data-category="汤羹" aria-pressed="false">汤羹</button>
+              <button type="button" class="filter-chip" data-category="点心" aria-pressed="false">点心</button>
+              <button type="button" class="filter-chip" data-category="饮品" aria-pressed="false">饮品</button>
+            </div>
+          </div>
+        </div>
 
+        <div class="filter-rows">
           <div class="filter-group" id="meal-filters" role="group" aria-label="三餐筛选">
             <span class="filter-label">三餐</span>
             <div class="chip-track">
@@ -66,15 +135,38 @@
               <button type="button" class="filter-chip" data-meal="晚餐" aria-pressed="false">晚餐</button>
             </div>
           </div>
+
+          <div class="filter-divider" aria-hidden="true"></div>
+
+          <div class="filter-group" id="time-filters" role="group" aria-label="做菜时间筛选">
+            <span class="filter-label">耗时</span>
+            <div class="chip-track">
+              <button type="button" class="filter-chip is-active" data-max-minutes="0" aria-pressed="true">不限</button>
+              <button type="button" class="filter-chip" data-max-minutes="15" aria-pressed="false">15分内</button>
+              <button type="button" class="filter-chip" data-max-minutes="30" aria-pressed="false">30分内</button>
+              <button type="button" class="filter-chip" data-max-minutes="60" aria-pressed="false">60分内</button>
+            </div>
+          </div>
+
+          <div class="filter-divider" aria-hidden="true"></div>
+
+          <div class="filter-group" id="feature-filters" role="group" aria-label="品质与设备筛选">
+            <span class="filter-label">特性</span>
+            <div class="chip-track">
+              <button type="button" class="filter-chip" id="filter-no-sugar" data-feature="noAddedSugar" aria-pressed="false">无额外加糖</button>
+              <button type="button" class="filter-chip" id="filter-no-oven" data-feature="noOven" aria-pressed="false">不用烤箱</button>
+              <button type="button" class="filter-chip" id="filter-family-safe" data-feature="familySafe" aria-pressed="false">套用家庭禁忌</button>
+            </div>
+          </div>
         </div>
 
         <div class="toolbar-row">
-          <p id="result-count" class="result-count" aria-live="polite">当前共 0 道佳肴</p>
+          <p id="result-count" class="result-count" aria-live="polite">四方风味 · 当前共 0 道</p>
 
           <div class="toolbar-actions">
-            <button type="button" id="fav-filter-btn" class="tool-btn" aria-pressed="false">
+            <button type="button" id="fav-filter-btn" class="tool-btn" aria-pressed="false" aria-label="心头好（只看收藏）">
               <span class="fav-glyph" aria-hidden="true">♡</span>
-              <span>只看收藏</span>
+              <span>心头好</span>
               <span id="fav-count-badge" class="count-badge">0</span>
             </button>
             <button type="button" id="sort-time-btn" class="tool-btn" data-sort="default" aria-label="按时间排序">
@@ -89,20 +181,662 @@
     </section>
 
     <main class="main-stage" id="main-content">
-      <div id="recipe-grid" class="recipe-grid" role="list" aria-label="菜谱列表"></div>
+      <section id="today-picks-section" class="today-picks-section" aria-labelledby="today-picks-heading" hidden>
+        <div class="today-picks-bar">
+          <h2 id="today-picks-heading" class="today-picks-title">今日开饭</h2>
+          <span id="today-picks-meta" class="today-picks-meta">按当前餐次与四方家常挑选</span>
+        </div>
+        <div id="today-picks-list" class="today-picks-list" role="list" aria-label="今日开饭推荐"></div>
+      </section>
+
+      <div id="recipe-grid" class="recipe-grid" role="list" aria-label="四方风味菜谱列表"></div>
 
       <section id="empty-state" class="empty-state" hidden aria-live="polite">
         <img src="assets/ui/dish-fallback.svg" alt="" class="empty-illustration" width="220" height="138">
-        <h2 id="empty-title" class="empty-title">食单尚待载入</h2>
-        <p id="empty-desc" class="empty-desc">当前尚未载入菜谱数据，待食单就绪后即可检索四方家常风味。</p>
-        <button type="button" id="empty-reset-btn" class="primary-btn" hidden>清空筛选条件</button>
+        <h2 id="empty-title" class="empty-title">四方风味尚待载入</h2>
+        <p id="empty-desc" class="empty-desc">当前尚未载入菜谱数据，待食单就绪后即可检索四方风味。</p>
+        <button type="button" id="empty-reset-btn" class="primary-btn" hidden>清空筛选</button>
       </section>
     </main>
+    </div>
+
+    <section id="panel-family" class="mode-panel workspace-stage" role="tabpanel" aria-labelledby="tab-family" hidden>
+      <section id="occasion" aria-labelledby="occasion-heading">
+        <div class="occasion-line">
+          <div>
+            <h2 id="occasion-heading" class="workspace-title">今天几个人吃？</h2>
+            <p class="workspace-subtitle" id="occasion-subheading">选个场合，再按人数备菜。</p>
+          </div>
+          <button type="button" class="tool-btn" id="occasion-settings">谁来吃，有什么忌口？</button>
+        </div>
+        <div id="occasion-choices" role="group" aria-label="用餐场景"></div>
+        <div class="editorial-panel occasion-board">
+          <div class="occasion-line">
+            <h3 class="section-heading" id="occasion-title"></h3>
+            <label>用餐人数 <select id="occasion-count"></select></label>
+          </div>
+          <p id="occasion-tip"></p>
+          <details id="occasion-solo-composer" class="solo-composer-box" hidden>
+            <summary class="solo-composer-summary" id="solo-composer-summary">自由组餐与随心加菜（点击展开，可搭小菜、好汤或搜全库添菜）</summary>
+            <div class="solo-composer-body">
+              <div class="solo-composer-row">
+                <span class="solo-composer-label">吃法节奏</span>
+                <div id="solo-preset-bar" class="pantry-quick-grid" role="group" aria-label="一人食节奏预设"></div>
+              </div>
+              <div class="solo-composer-row">
+                <span class="solo-composer-label">自由菜位</span>
+                <div id="solo-course-toggles" class="pantry-quick-grid" role="group" aria-label="一人食菜位自由开关"></div>
+              </div>
+              <div class="solo-composer-custom">
+                <div class="solo-custom-head">
+                  <span class="solo-composer-label">全库随心加菜</span>
+                  <input type="search" id="solo-custom-search" class="text-field solo-search-input" placeholder="搜 230 道菜名、菜系或食材（如 牛排、寿喜烧、罗汉斋），点一下直接加桌…" autocomplete="off">
+                  <button type="button" id="solo-custom-clear-btn" class="link-btn" hidden>清空自选加菜</button>
+                </div>
+                <div id="solo-custom-candidates" class="pantry-quick-grid" aria-label="可添入一人食的菜品"></div>
+              </div>
+            </div>
+          </details>
+          <div class="occasion-line">
+            <label class="occasion-avoid">这顿不吃
+              <input id="occasion-avoid" type="text" autocomplete="off" maxlength="80" placeholder="如 香菜、花生">
+            </label>
+            <button type="button" class="tool-btn" id="occasion-next">换一桌</button>
+          </div>
+          <p id="occasion-summary" role="status"></p>
+          <div id="occasion-dishes"></div>
+          <details id="occasion-shopping">
+            <summary id="occasion-buy-title">这顿要买什么</summary>
+            <div id="occasion-buy"></div>
+          </details>
+          <p class="occasion-note" id="occasion-note">这份菜单和勾选只留在当前页面，刷新后会重置，不影响一周食光。这次填的忌口只用于这顿饭，仅按菜名和配料文字匹配；过敏原和复合调料请逐项核对实物配料表。</p>
+        </div>
+      </section>
+      <div class="workspace-header" id="occasion-members" tabindex="-1">
+        <div>
+          <h2 class="workspace-title">同桌成员与儿童分餐</h2>
+          <p class="workspace-subtitle">人数只调分量，忌口按同桌名单算。独自吃饭时可把其他人设为暂不在席；登录并加入家庭后可与家人共享资料。</p>
+          <button type="button" class="tool-btn" id="occasion-back">↑ 返回本餐菜单</button>
+        </div>
+        <div class="workspace-header-actions">
+          <label class="inline-switch">
+            <input type="checkbox" id="family-apply-toggle">
+            <span>在食单检索中自动排除同桌禁忌菜品</span>
+          </label>
+          <button type="button" id="family-clear-all-btn" class="tool-btn tool-btn-ghost">清除全部家庭资料</button>
+        </div>
+      </div>
+
+      <div class="safety-notice-box" role="note">
+        <strong>请逐项核对配料和调料，给孩子分餐前再确认一遍。</strong>临时忌口与规则仅匹配菜名和配料文字，市售复合调料及食材可能存在交叉接触或品牌配方差异；<strong>本工具不宣称任何菜谱“无过敏原”</strong>。儿童月龄/进食阶段未填写时不默认适龄；含酒、茶/咖啡因、整粒坚果或蜂蜜（1岁内）的菜品不自动推荐给儿童。儿童分餐指引参考国家卫健委《婴幼儿辅食添加营养指南》（WS/T 678—2020）及中国营养学会《中国居民膳食指南（2022）》，仅在逐道人工核对的常做菜中开放。
+      </div>
+
+      <div class="editorial-panel family-collab-panel" id="family-collab-panel">
+        <div class="section-bar">
+          <div>
+            <h3 class="section-heading">家庭厨房多端共享协作</h3>
+            <span class="steps-progress" id="household-sync-caption">登录后可与家人共享同桌禁忌、共同一周菜单与菜篮子采购勾选（未登录仍可完整使用本机家庭档案）</span>
+          </div>
+        </div>
+        <div id="household-join-box" class="household-join-grid">
+          <div class="pantry-input-row">
+            <input type="text" id="household-create-name" class="text-field" placeholder="给自家厨房起个名（如：温暖小灶）" maxlength="32">
+            <button type="button" id="household-create-btn" class="primary-btn" style="margin-top:0">创建家庭厨房</button>
+          </div>
+          <div class="pantry-input-row">
+            <input type="text" id="household-join-code" class="text-field" placeholder="输入家人发来的家庭口令（FAM-XXXX-XXXX）" maxlength="24">
+            <button type="button" id="household-join-btn" class="tool-btn">凭口令加入家庭</button>
+          </div>
+        </div>
+        <div id="household-active-box" class="union-summary-box" hidden>
+          <div class="section-bar">
+            <div>
+              <strong id="household-active-title">我们家的厨房</strong>
+              <span id="household-active-code" class="meta-pill"></span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="household-sync-btn" class="mini-btn">同步共同菜单与禁忌</button>
+              <button type="button" id="household-gen-invite-btn" class="mini-btn">生成家人注册邀请码</button>
+              <button type="button" id="household-leave-btn" class="mini-btn">退出家庭共享</button>
+            </div>
+          </div>
+          <p id="household-active-meta" class="note-body" style="margin:6px 0 0"></p>
+        </div>
+      </div>
+
+      <div class="workspace-grid-two">
+        <form id="family-member-form" class="editorial-panel" autocomplete="off">
+          <h3 class="section-heading">添加家庭成员（可用虚拟代称）</h3>
+          <div class="form-row">
+            <label for="member-name-input" class="form-label">称呼</label>
+            <input type="text" id="member-name-input" class="text-field" placeholder="如：成员A / 长辈 / 宝宝" maxlength="20" required>
+          </div>
+          <div class="form-row-inline">
+            <div class="form-row">
+              <label for="member-role-select" class="form-label">成员类型</label>
+              <select id="member-role-select" class="select-field">
+                <option value="adult">成人 / 青少年</option>
+                <option value="child">婴幼儿 / 学龄前儿童</option>
+              </select>
+            </div>
+            <div class="form-row" id="member-stage-wrap" hidden>
+              <label for="member-stage-select" class="form-label">儿童进食阶段</label>
+              <select id="member-stage-select" class="select-field">
+                <option value="unknown">未填写（不默认适龄）</option>
+                <option value="7-9m">7–9月龄（泥糊/细末期）</option>
+                <option value="10-12m">10–12月龄（碎粒/软指条，零盐）</option>
+                <option value="13-24m">13–24月龄（小软丁，清淡少盐）</option>
+                <option value="25-36m">25–36月龄（幼儿软块，避整粒坚果）</option>
+                <option value="3y+">3–6岁（学龄前清淡饮食）</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="check-fieldset">
+            <legend class="form-label">明确过敏原（严格排除）</legend>
+            <div class="check-pill-grid" id="member-allergen-checks">
+              <label class="check-pill"><input type="checkbox" value="鸡蛋">鸡蛋</label>
+              <label class="check-pill"><input type="checkbox" value="牛奶">牛奶/乳制品</label>
+              <label class="check-pill"><input type="checkbox" value="大豆">大豆/豆制品</label>
+              <label class="check-pill"><input type="checkbox" value="小麦">小麦/麸质</label>
+              <label class="check-pill"><input type="checkbox" value="花生">花生</label>
+              <label class="check-pill"><input type="checkbox" value="坚果">坚果</label>
+              <label class="check-pill"><input type="checkbox" value="鱼类">鱼类</label>
+              <label class="check-pill"><input type="checkbox" value="虾蟹贝类">虾蟹贝类</label>
+              <label class="check-pill"><input type="checkbox" value="芝麻">芝麻</label>
+            </div>
+            <input type="text" id="member-custom-allergen" class="text-field" placeholder="其他过敏食材（空格分隔，如：芒果 山药）">
+          </fieldset>
+
+          <fieldset class="check-fieldset">
+            <legend class="form-label">忌口限制（共同用餐求并集排除）</legend>
+            <div class="check-pill-grid" id="member-taboo-checks">
+              <label class="check-pill"><input type="checkbox" value="不吃辣">不吃辣</label>
+              <label class="check-pill"><input type="checkbox" value="忌酒">忌酒/料酒/酒酿</label>
+              <label class="check-pill"><input type="checkbox" value="忌香菜">忌香菜</label>
+              <label class="check-pill"><input type="checkbox" value="忌葱蒜">忌葱蒜</label>
+              <label class="check-pill"><input type="checkbox" value="忌猪肉">忌猪肉</label>
+              <label class="check-pill"><input type="checkbox" value="忌牛羊">忌牛羊肉</label>
+              <label class="check-pill"><input type="checkbox" value="忌内脏血">忌内脏/动物血</label>
+            </div>
+            <input type="text" id="member-custom-taboo" class="text-field" placeholder="其他忌口词（空格分隔，如：苦瓜 芹菜）">
+          </fieldset>
+
+          <fieldset class="check-fieldset">
+            <legend class="form-label">口味偏好（排除禁忌后优先排序）</legend>
+            <div class="check-pill-grid" id="member-taste-checks">
+              <label class="check-pill"><input type="checkbox" value="清淡">清淡</label>
+              <label class="check-pill"><input type="checkbox" value="酸甜">酸甜</label>
+              <label class="check-pill"><input type="checkbox" value="鲜香">鲜香</label>
+              <label class="check-pill"><input type="checkbox" value="软烂">软烂易嚼</label>
+              <label class="check-pill"><input type="checkbox" value="快手">快手省时</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" id="member-add-btn" class="primary-btn">保存成员至本机</button>
+        </form>
+
+        <div class="editorial-panel">
+          <div class="section-bar">
+            <h3 class="section-heading" id="family-union-heading">这桌要避开的食材</h3>
+            <span id="family-member-count" class="steps-progress">0 位成员</span>
+          </div>
+          <p class="note-body" id="family-union-lead" style="margin:0">只要有一位同桌的人不吃，配餐时就会避开。配料和市售复合调料仍请逐项人工核对。</p>
+          <div id="family-union-summary" class="union-summary-box">还没选同桌的人。全部普通菜谱均可正常浏览；若同桌有儿童且未填阶段，系统不会默认适龄。</div>
+          <ul id="family-member-list" class="member-list"></ul>
+
+          <div class="child-verified-box">
+            <h4 class="note-heading"><span class="note-dot"></span>已人工核对开放的儿童同锅分餐菜谱</h4>
+            <p class="note-body">点选下列常做菜可直接查看“同锅何时分出、去刺去骨、质地与调味处理”及权威喂养指南出处：</p>
+            <div id="child-guide-quicklist" class="chip-track"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-planner" class="mode-panel workspace-stage" role="tabpanel" aria-labelledby="tab-planner" hidden>
+      <div class="workspace-header">
+        <div>
+          <h2 class="workspace-title">一周食光 · 冰箱凑菜与菜篮子</h2>
+          <p class="workspace-subtitle" id="planner-subtitle-main">先看看家里有什么，再安排这一周。找不到合适的菜，会把那一餐留空。</p>
+          <p class="workspace-subtitle" id="planner-subtitle-pairing">排餐会严格避开同桌成员的过敏原与忌口，不会自动放宽限制；点心、饮品仅作搭配，不占正餐主菜。</p>
+        </div>
+        <div class="workspace-header-actions">
+          <button type="button" id="planner-reset-all-btn" class="tool-btn tool-btn-ghost">清空库存与排餐</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid-two">
+        <div class="editorial-panel">
+          <h3 class="section-heading">手头现有食材与数量</h3>
+          <p class="note-body">可直接点选下方分类常见食材，也可手动输入食材或具体分量（如：<code>番茄 500克</code>、<code>鸡蛋 6个</code>）以便采购单自动扣减：</p>
+          <div class="pantry-input-row">
+            <input type="text" id="pantry-text-input" class="text-field" placeholder="如：番茄 500克, 鸡蛋 6个">
+            <button type="button" id="pantry-add-btn" class="primary-btn" style="margin-top:0">加入库存</button>
+          </div>
+          <ul id="pantry-item-list" class="pantry-tag-list" aria-label="当前库存食材"></ul>
+
+          <div class="pantry-quick-block" id="pantry-quick-picker">
+            <div class="section-bar">
+              <h4 class="note-heading">常见食材与常备调料分类点选（点一下选用，再点取消）</h4>
+              <div class="steps-progress-wrap">
+                <button type="button" id="pantry-clear-items-btn" class="link-btn" hidden>清空已选食材</button>
+              </div>
+            </div>
+            <div id="pantry-quick-cats" class="pantry-cat-tabs" role="group" aria-label="常见食材与常备调料分类"></div>
+            <div id="pantry-quick-items" class="pantry-quick-mount" aria-label="常见食材点选列表"></div>
+            <div class="seasoning-inline-pane" id="pantry-seasoning-pane" hidden>
+              <div class="section-bar">
+                <span class="pantry-cat-group-title">常备调料（已选调料默认家里有，不计入缺料与采购单）</span>
+                <div class="steps-progress-wrap">
+                  <button type="button" id="seasoning-all-btn" class="link-btn">全选基础</button>
+                  <button type="button" id="seasoning-none-btn" class="link-btn">全不选</button>
+                </div>
+              </div>
+              <div id="staple-seasoning-checks" class="pantry-quick-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-panel">
+          <h3 class="section-heading">手头食材即时匹配</h3>
+          <div class="pantry-match-groups">
+            <div class="match-group">
+              <h4 class="match-group-title">现在能做 <span id="match-now-count" class="count-badge">0</span></h4>
+              <div id="match-now-list" class="match-card-list"></div>
+            </div>
+            <div class="match-group">
+              <h4 class="match-group-title">只缺一种 <span id="match-one-count" class="count-badge">0</span></h4>
+              <div id="match-one-list" class="match-card-list"></div>
+            </div>
+            <div class="match-group">
+              <h4 class="match-group-title">30分钟内快手 <span id="match-fast-count" class="count-badge">0</span></h4>
+              <div id="match-fast-list" class="match-card-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-panel planner-schedule-panel">
+        <div class="section-bar">
+          <div>
+            <h3 class="section-heading">一周食光</h3>
+            <span class="steps-progress">早中晚餐排餐表 · 支持锁定、单餐换菜、防连续重复</span>
+          </div>
+          <div class="planner-controls-bar">
+            <label class="inline-field">天数
+              <select id="plan-days-select" class="select-field-sm">
+                <option value="1">1 天（三餐）</option>
+                <option value="7">7 天（二十一餐）</option>
+              </select>
+            </label>
+            <label class="inline-field">用餐人数
+              <input type="number" id="plan-servings-input" class="num-field-sm" min="1" max="20" value="2">
+            </label>
+            <label class="inline-field">单餐限时
+              <select id="plan-time-select" class="select-field-sm">
+                <option value="0">不限时长</option>
+                <option value="20">20 分钟内</option>
+                <option value="30">30 分钟内</option>
+                <option value="45">45 分钟内</option>
+                <option value="60">60 分钟内</option>
+              </select>
+            </label>
+            <button type="button" id="plan-generate-btn" class="primary-btn" style="margin-top:0">生成 / 重排未锁定餐次</button>
+          </div>
+        </div>
+
+        <div id="plan-table-mount" class="plan-days-grid" aria-live="polite"></div>
+      </div>
+
+      <div class="editorial-panel">
+        <div class="section-bar">
+          <div>
+            <h3 class="section-heading">菜篮子</h3>
+            <span class="steps-progress">按菜单合并用量并自动扣减库存，异单位分列</span>
+          </div>
+          <span id="shopping-summary-meta" class="steps-progress"></span>
+        </div>
+        <div id="shopping-list-mount" class="shopping-columns"></div>
+        <div class="basket-collab-box" id="basket-collab-box">
+          <div class="section-bar">
+            <h4 class="note-heading"><span class="note-dot"></span>买菜勾选与顺手添购（加入家庭厨房后多端实时共享）</h4>
+            <span id="basket-collab-status" class="steps-progress">点击清单条目即可标记“已买”</span>
+          </div>
+          <div class="pantry-input-row">
+            <input type="text" id="basket-extra-input" class="text-field" placeholder="顺手添购其他家常日用（如：小葱 1把 / 厨房纸 1提）" maxlength="60">
+            <button type="button" id="basket-extra-add-btn" class="tool-btn">加入菜篮子</button>
+          </div>
+          <ul id="basket-extra-list" class="member-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-journal" class="mode-panel workspace-stage" role="tabpanel" aria-labelledby="tab-journal" hidden>
+      <div class="workspace-header">
+        <div>
+          <h2 class="workspace-title">灶边小记 · 餐桌心得与本机备份</h2>
+          <p class="workspace-subtitle">做完一道菜记一句下次想改什么，也可记菜库外的家常饭。图文默认私密保存在本机（IndexedDB 与本地存储双重兜底），照片自动压缩至长边 ≤1600px 并剥离定位信息。</p>
+        </div>
+      </div>
+
+      <div class="workspace-grid-two">
+        <form id="journal-form" class="editorial-panel" autocomplete="off">
+          <h3 class="section-heading" id="journal-form-heading">记一餐灶边小记</h3>
+          <input type="hidden" id="journal-edit-id" value="">
+
+          <div class="form-row">
+            <label for="journal-dish-select" class="form-label" id="journal-dish-select-label">今天做了哪道菜？</label>
+            <select id="journal-dish-select" class="select-field" aria-describedby="journal-dish-help">
+              <option value="">不关联菜谱（自己写菜名）</option>
+            </select>
+            <span id="journal-dish-help" class="steps-progress">菜谱里找不到，也可以自己写。</span>
+          </div>
+
+          <div class="form-row-inline">
+            <div class="form-row">
+              <label for="journal-dish-name" class="form-label">这顿吃了什么</label>
+              <input type="text" id="journal-dish-name" class="text-field" placeholder="如：番茄炒蛋 / 周末清粥小菜" maxlength="40" required>
+            </div>
+            <div class="form-row">
+              <label for="journal-date-input" class="form-label">做菜日期</label>
+              <input type="date" id="journal-date-input" class="text-field">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="journal-note-input" class="form-label">灶边心得（火候、咸淡、家人评价或下次改进）</label>
+            <textarea id="journal-note-input" class="textarea-field" rows="3" placeholder="如：少放了半勺糖，汤汁拌饭刚刚好；下次出锅前再撒葱花。" maxlength="600"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="journal-photo-input" class="form-label">留存照片（可选，最多 3 张，本机压缩去定位）</label>
+            <input type="file" id="journal-photo-input" class="file-field" accept="image/jpeg,image/png,image/webp" multiple>
+            <div id="journal-photo-preview" class="journal-photo-preview" aria-live="polite"></div>
+          </div>
+
+          <div id="journal-status-msg" class="family-alert-banner" role="status" aria-live="polite" hidden></div>
+
+          <div class="toolbar-actions">
+            <button type="submit" id="journal-save-btn" class="primary-btn" style="margin-top:0">保存小记至本机</button>
+            <button type="button" id="journal-cancel-edit-btn" class="tool-btn tool-btn-ghost" hidden>取消编辑</button>
+          </div>
+        </form>
+
+        <div class="editorial-panel">
+          <div class="section-bar">
+            <h3 class="section-heading">我的灶边小记</h3>
+            <span id="journal-count-label" class="steps-progress">0 篇小记</span>
+          </div>
+
+          <div id="journal-share-box" class="share-preview-card" hidden>
+            <div class="section-bar">
+              <h4 class="note-heading"><span class="note-dot"></span>朋友家的饭 · 单张分享卡预览</h4>
+              <button type="button" id="share-close-btn" class="link-btn">收起预览</button>
+            </div>
+            <p class="safety-notice-box" style="margin:0">
+              <strong>发送前提醒：</strong>导出的分享卡图片发出后无法收回，请先核对所选文字与画面。系统默认<strong>不携带任何家庭成员禁忌资料与原图定位信息</strong>。
+            </p>
+            <div class="check-pill-grid">
+              <label class="check-pill"><input type="checkbox" id="share-opt-title" checked>包含菜名与日期</label>
+              <label class="check-pill"><input type="checkbox" id="share-opt-note" checked>包含灶边心得</label>
+              <label class="check-pill"><input type="checkbox" id="share-opt-photo" checked>包含首张照片</label>
+            </div>
+            <div id="share-card-preview" class="share-svg-mount"></div>
+            <div class="toolbar-actions">
+              <a id="share-download-link" class="primary-btn" href="#" download="人间有味分享卡.svg" style="margin-top:0;display:inline-flex;align-items:center;text-decoration:none">下载分享卡图片</a>
+            </div>
+          </div>
+
+          <ul id="journal-entry-list" class="member-list" aria-live="polite"></ul>
+        </div>
+      </div>
+
+      <div class="editorial-panel" id="cloud-friend-share-panel">
+        <div class="section-bar">
+          <div>
+            <h3 class="section-heading">朋友家的饭 · 指定好友可控分享与随时撤回</h3>
+            <span class="steps-progress" id="cloud-friend-share-desc">选好谁能看，再把这顿饭分享出去。撤回后，原链接无法再打开，已保存的副本不会被收回。</span>
+          </div>
+        </div>
+        <form id="cloud-share-form" class="cloud-share-grid" autocomplete="off">
+          <div class="form-row-inline">
+            <div class="form-row">
+              <label for="cloud-share-entry-select" class="form-label">选择要分享的灶边小记</label>
+              <select id="cloud-share-entry-select" class="select-field">
+                <option value="">请先保存并同步一篇灶边小记</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="cloud-share-visibility" class="form-label">谁可以查看</label>
+              <select id="cloud-share-visibility" class="select-field">
+                <option value="specified_users">仅指定好友账号登录可见（推荐）</option>
+                <option value="unlisted_token">持专属链接/访问口令可见（适合微信发亲友）</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="cloud-share-expiry" class="form-label">分享有效期</label>
+              <select id="cloud-share-expiry" class="select-field">
+                <option value="24">24 小时</option>
+                <option value="168" selected>7 天</option>
+                <option value="720">30 天</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-inline">
+            <div class="form-row" id="cloud-share-recipients-wrap">
+              <label for="cloud-share-recipients" class="form-label">指定好友用户名（多个用空格或逗号分隔）</label>
+              <input type="text" id="cloud-share-recipients" class="text-field" placeholder="如：friend_lin, cousin_mei">
+            </div>
+            <div class="form-row" id="cloud-share-code-wrap" hidden>
+              <label for="cloud-share-code" class="form-label">可选访问口令（留空则持链接直看）</label>
+              <input type="text" id="cloud-share-code" class="text-field" placeholder="如：2468" maxlength="12">
+            </div>
+          </div>
+          <div class="check-pill-grid">
+            <label class="check-pill"><input type="checkbox" id="cloud-share-inc-note" checked>展示灶边心得文字</label>
+            <label class="check-pill"><input type="checkbox" id="cloud-share-inc-photos" checked>展示做菜照片</label>
+            <label class="check-pill"><input type="checkbox" id="cloud-share-inc-author" checked>署名我的称呼</label>
+          </div>
+          <div id="cloud-share-field-preview" class="union-summary-box" role="status" aria-live="polite">本次可见字段预览：先在上方记一篇灶边小记，选好后这里会列出对方能看到的全部内容。家庭成员忌口与原图定位信息永远不会随分享发出。</div>
+          <div class="toolbar-actions">
+            <button type="submit" id="cloud-share-create-btn" class="primary-btn" style="margin-top:0">生成可控分享</button>
+          </div>
+        </form>
+        <div id="cloud-share-status" class="union-summary-box" role="status" aria-live="polite" hidden></div>
+        <div class="workspace-grid-two" style="margin-top:14px">
+          <div>
+            <h4 class="note-heading">我发出的分享（支持一键撤回）</h4>
+            <ul id="my-cloud-shares-list" class="member-list"></ul>
+          </div>
+          <div>
+            <h4 class="note-heading">收到的「朋友家的饭」</h4>
+            <ul id="received-cloud-shares-list" class="member-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-panel" id="backup-restore-panel">
+        <div class="section-bar">
+          <div>
+            <h3 class="section-heading">本机备份与恢复</h3>
+            <span class="steps-progress">带格式版本（v1.0）与完整性校验，换浏览器或重装前可一键带走心头好、评分、排餐与灶边小记</span>
+          </div>
+          <button type="button" id="backup-export-btn" class="primary-btn" style="margin-top:0">导出本机全量备份 (.json)</button>
+        </div>
+
+        <div class="form-row">
+          <label for="backup-file-input" class="form-label">从备份文件恢复（先校验预览，确认无误再合并或覆盖）</label>
+          <input type="file" id="backup-file-input" class="file-field" accept=".json,application/json">
+          <textarea id="backup-json-textarea" class="textarea-field" rows="3" placeholder="选择上方备份 .json 文件后将自动载入，也可直接粘贴备份 JSON 文本后点「校验并预览」"></textarea>
+        </div>
+
+        <div id="backup-preview-box" class="union-summary-box" role="status" aria-live="polite">尚未载入待恢复的备份文件。</div>
+
+        <div class="toolbar-actions">
+          <button type="button" id="backup-inspect-btn" class="tool-btn">校验并预览</button>
+          <button type="button" id="backup-restore-merge-btn" class="primary-btn" style="margin-top:0" hidden>确认合并恢复（保留现有且去重）</button>
+          <button type="button" id="backup-restore-replace-btn" class="tool-btn tool-btn-ghost" hidden>覆盖恢复本机记录</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-admin" class="mode-panel workspace-stage" role="tabpanel" aria-labelledby="tab-admin" hidden>
+      <div class="workspace-header">
+        <div>
+          <h2 class="workspace-title">轻量管理后台 · 邀请、用户、菜谱与一致性备份</h2>
+          <p class="workspace-subtitle">仅管理员可见并由服务端逐接口强校验权限。所有响应均禁止公共缓存，管理员界面默认不展示普通用户的私密日记正文与照片画面。</p>
+        </div>
+        <div class="workspace-header-actions">
+          <button type="button" id="admin-exit-btn" class="tool-btn">← 返回厨房首页</button>
+          <button type="button" id="admin-refresh-btn" class="tool-btn">刷新运行监控</button>
+          <button type="button" id="admin-backup-create-btn" class="primary-btn" style="margin-top:0">生成数据库+照片一致性备份</button>
+        </div>
+      </div>
+
+      <div id="admin-action-msg" class="union-summary-box" role="status" aria-live="polite" hidden></div>
+
+      <div class="workspace-grid-two">
+        <div class="editorial-panel">
+          <h3 class="section-heading">运行监控与存储健康</h3>
+          <div id="admin-stats-mount" class="union-summary-box">正在载入运行指标…</div>
+          <h4 class="note-heading" style="margin-top:14px">一致性备份归档（支持下载异地保存）</h4>
+          <ul id="admin-backups-list" class="member-list"></ul>
+        </div>
+
+        <div class="editorial-panel">
+          <h3 class="section-heading">签发注册邀请码</h3>
+          <form id="admin-invite-form" autocomplete="off">
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="admin-invite-role" class="form-label">目标角色</label>
+                <select id="admin-invite-role" class="select-field">
+                  <option value="user">普通用户（独立厨房）</option>
+                  <option value="family_member">家庭成员</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="admin-invite-uses" class="form-label">单码可用次数</label>
+                <input type="number" id="admin-invite-uses" class="text-field" min="1" max="100" value="1">
+              </div>
+              <div class="form-row">
+                <label for="admin-invite-days" class="form-label">有效天数</label>
+                <input type="number" id="admin-invite-days" class="text-field" min="1" max="365" value="30">
+              </div>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="admin-invite-count" class="form-label">生成数量</label>
+                <input type="number" id="admin-invite-count" class="text-field" min="1" max="20" value="1">
+              </div>
+              <div class="form-row">
+                <label for="admin-invite-note" class="form-label">备注</label>
+                <input type="text" id="admin-invite-note" class="text-field" placeholder="如：送给老友阿林" maxlength="40">
+              </div>
+            </div>
+            <button type="submit" id="admin-invite-submit-btn" class="primary-btn">生成邀请码</button>
+          </form>
+          <ul id="admin-invites-list" class="member-list" style="margin-top:12px"></ul>
+        </div>
+      </div>
+
+      <div class="workspace-grid-two">
+        <div class="editorial-panel">
+          <h3 class="section-heading">用户与角色管理</h3>
+          <details id="admin-create-user-wrap" class="pwa-quiet-details" style="margin:0 0 14px;padding:10px 12px;border:1px dashed var(--border-subtle);border-radius:10px" hidden>
+            <summary class="pwa-quiet-summary" style="font-weight:600;color:var(--accent-primary)">＋ 直接开通账号（超级管理员专属 · 免邀请码）</summary>
+            <form id="admin-create-user-form" class="pwa-quiet-body" style="margin-top:10px" autocomplete="off">
+              <div class="form-row-inline">
+                <div class="form-row">
+                  <label for="admin-new-username" class="form-label">名字或账号</label>
+                  <input type="text" id="admin-new-username" class="text-field" placeholder="如：阿林 或 chef_lin" required>
+                </div>
+                <div class="form-row">
+                  <label for="admin-new-role" class="form-label">赋予角色</label>
+                  <select id="admin-new-role" class="select-field">
+                    <option value="user">厨友（独立厨房）</option>
+                    <option value="family_member">家庭成员</option>
+                    <option value="admin">管理员</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="admin-new-password" class="form-label">初始密码</label>
+                  <input type="password" id="admin-new-password" class="text-field" minlength="8" placeholder="至少 8 位" required>
+                </div>
+              </div>
+              <button type="submit" id="admin-new-user-submit" class="primary-btn">立即创建账号</button>
+            </form>
+          </details>
+          <ul id="admin-users-list" class="member-list"></ul>
+        </div>
+
+        <div class="editorial-panel">
+          <h3 class="section-heading">菜谱增补与视频覆写</h3>
+          <form id="admin-recipe-form" autocomplete="off">
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="admin-rec-id" class="form-label">菜号（填已有编号如 hui10 可覆写补充视频）</label>
+                <input type="text" id="admin-rec-id" class="text-field" placeholder="如：custom01 或 hui10" required>
+              </div>
+              <div class="form-row">
+                <label for="admin-rec-name" class="form-label">菜名</label>
+                <input type="text" id="admin-rec-name" class="text-field" placeholder="如：家常红烧小排" required>
+              </div>
+            </div>
+            <div class="form-row-inline">
+              <div class="form-row">
+                <label for="admin-rec-cuisine" class="form-label">菜系</label>
+                <input type="text" id="admin-rec-cuisine" class="text-field" value="家常">
+              </div>
+              <div class="form-row">
+                <label for="admin-rec-minutes" class="form-label">耗时（分钟）</label>
+                <input type="number" id="admin-rec-minutes" class="text-field" min="1" max="360" value="25">
+              </div>
+              <div class="form-row">
+                <label for="admin-rec-video" class="form-label">原站视频链接（可选 https://）</label>
+                <input type="url" id="admin-rec-video" class="text-field" placeholder="https://www.bilibili.com/video/BV...">
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="admin-rec-ingredients" class="form-label">定量配料（每行一项：食材 数量 单位，如：排骨 400 克）</label>
+              <textarea id="admin-rec-ingredients" class="textarea-field" rows="3" placeholder="排骨 400 克&#10;生抽 15 毫升&#10;冰糖 10 克" required></textarea>
+            </div>
+            <div class="form-row">
+              <label for="admin-rec-steps" class="form-label">烹调步骤（每行一步）</label>
+              <textarea id="admin-rec-steps" class="textarea-field" rows="3" placeholder="冷水下排骨焯水撇净浮沫。&#10;小火炒化冰糖下排骨翻匀，冲入热水焖 30 分钟收汁。" required></textarea>
+            </div>
+            <div class="check-pill-grid">
+              <label class="check-pill"><input type="checkbox" id="admin-rec-override">作为既有菜谱覆写</label>
+              <label class="check-pill"><input type="checkbox" id="admin-rec-published" checked>立即上架展示</label>
+            </div>
+            <button type="submit" id="admin-rec-save-btn" class="primary-btn">保存菜谱</button>
+          </form>
+          <ul id="admin-recipes-list" class="member-list" style="margin-top:12px"></ul>
+        </div>
+      </div>
+
+      <div class="workspace-grid-two">
+        <div class="editorial-panel">
+          <h3 class="section-heading">全站活跃分享总控</h3>
+          <ul id="admin-shares-list" class="member-list"></ul>
+        </div>
+        <div class="editorial-panel">
+          <h3 class="section-heading">全站家庭厨房总控</h3>
+          <ul id="admin-households-list" class="member-list"></ul>
+        </div>
+      </div>
+
+      <div class="editorial-panel">
+        <h3 class="section-heading">近期安全审计日志</h3>
+        <ul id="admin-audit-list" class="member-list"></ul>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span class="footer-seal">滋味</span>
-        <span>菜品封面为 AI 示意图 · 收藏、评分与步骤保存在当前浏览器</span>
+        <span class="footer-seal">有味</span>
+        <span class="footer-motto">日子寻常，三餐有味。</span>
+        <span id="footer-storage-note" hidden></span>
       </div>
     </footer>
   </div>
@@ -123,8 +857,14 @@
           <span id="modal-region" class="modal-region"></span>
         </div>
         <div class="modal-topbar-actions">
-          <button type="button" id="modal-fav-btn" class="tool-btn modal-fav-btn" aria-pressed="false">
-            ♡ 收藏
+          <button type="button" id="modal-copy-link-btn" class="tool-btn" aria-label="复制这道菜的直达链接">
+            复制链接
+          </button>
+          <button type="button" id="modal-journal-btn" class="tool-btn" aria-label="为这道菜记一篇灶边小记">
+            记小记
+          </button>
+          <button type="button" id="modal-fav-btn" class="tool-btn modal-fav-btn" aria-pressed="false" aria-label="加入心头好（收藏）">
+            ♡ 心头好
           </button>
           <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="关闭菜谱详情">
             ×
@@ -142,8 +882,7 @@
               alt=""
               referrerpolicy="no-referrer"
             >
-            <span class="cover-credit">AI 示意图</span>
-            <button type="button" class="video-jump" id="video-jump" aria-controls="modal-video-section">▶ 看视频</button>
+            <button type="button" class="video-jump" id="video-jump" aria-controls="modal-video-section">▶ 看这道菜的做法</button>
           </div>
 
           <div class="modal-headline">
@@ -164,6 +903,50 @@
               <button type="button" id="modal-rating-clear" class="link-btn" hidden>清除</button>
             </div>
           </div>
+        </section>
+
+        <details class="dish-culture" id="dish-culture" hidden>
+          <summary class="section-heading">一菜一故事</summary>
+          <div class="culture-columns">
+            <div>
+              <h3>历史渊源</h3>
+              <p id="dish-history"></p>
+            </div>
+            <div>
+              <h3>奇闻轶事</h3>
+              <p id="dish-story"></p>
+            </div>
+            <div>
+              <h3>品评推荐</h3>
+              <p id="dish-tasting"></p>
+            </div>
+          </div>
+          <div class="culture-references">
+            <span>出处</span>
+            <div id="dish-sources"></div>
+          </div>
+        </details>
+
+        <section class="kitchen-assist-bar" id="kitchen-assist-bar" aria-label="厨房烹饪模式工具栏">
+          <div class="kitchen-assist-toggles">
+            <button type="button" id="kitchen-bigfont-btn" class="tool-btn" aria-pressed="false">大字模式</button>
+            <button type="button" id="kitchen-wakelock-btn" class="tool-btn" aria-pressed="false">屏幕常亮</button>
+            <span id="kitchen-wake-status" class="steps-progress" role="status" aria-live="polite"></span>
+          </div>
+          <div class="kitchen-timer-controls">
+            <span class="filter-label">灶台计时</span>
+            <div id="kitchen-step-timers" class="chip-track" aria-label="步骤自动提取计时"></div>
+            <div class="chip-track">
+              <button type="button" class="mini-btn" data-timer-preset="1">+1分</button>
+              <button type="button" class="mini-btn" data-timer-preset="3">+3分</button>
+              <button type="button" class="mini-btn" data-timer-preset="5">+5分</button>
+              <button type="button" class="mini-btn" data-timer-preset="10">+10分</button>
+              <button type="button" class="mini-btn" data-timer-preset="15">+15分</button>
+              <input type="number" id="kitchen-custom-min" class="num-field-sm" min="1" max="240" placeholder="分" aria-label="自定义计时分钟数">
+              <button type="button" id="kitchen-custom-timer-btn" class="mini-btn">开始计时</button>
+            </div>
+          </div>
+          <div id="kitchen-active-timers" class="kitchen-active-timers" aria-live="polite"></div>
         </section>
 
         <div class="modal-columns">
@@ -193,7 +976,33 @@
           </section>
         </div>
 
+        <section id="modal-family-alert" class="family-alert-banner" hidden aria-live="polite"></section>
+
+        <section id="modal-spec-banner" class="spec-banner" hidden aria-label="品类规格"></section>
+
+        <section id="modal-child-guide" class="child-guide-card" hidden aria-labelledby="child-guide-heading">
+          <div class="child-guide-header">
+            <h3 id="child-guide-heading" class="note-heading"><span class="note-dot"></span>儿童同锅分餐调整版（逐道人工核对）</h3>
+            <span id="child-guide-stage" class="meta-pill"></span>
+          </div>
+          <div class="child-guide-grid">
+            <div><strong>同锅何时分出：</strong><span id="child-guide-split"></span></div>
+            <div><strong>去刺去骨与防噎：</strong><span id="child-guide-debone"></span></div>
+            <div><strong>质地处理：</strong><span id="child-guide-texture"></span></div>
+            <div><strong>调味处理：</strong><span id="child-guide-seasoning"></span></div>
+          </div>
+          <p class="child-guide-ref">请逐项核对配料和调料，给孩子分餐前再确认一遍。参考资料：<a id="child-guide-source" href="#" target="_blank" rel="noopener noreferrer"></a>（未填写儿童阶段或个体发育差异请家长人工核对，不默认适龄）</p>
+        </section>
+
         <section id="modal-notes-grid" class="notes-grid" aria-label="风味札记">
+          <article id="modal-heat-block" class="note-card" hidden>
+            <h3 class="note-heading"><span class="note-dot"></span>火候与熟度</h3>
+            <p id="modal-heat" class="note-body"></p>
+          </article>
+          <article id="modal-remedy-block" class="note-card" hidden>
+            <h3 class="note-heading"><span class="note-dot"></span>失败补救</h3>
+            <p id="modal-remedy" class="note-body"></p>
+          </article>
           <article id="modal-tip-block" class="note-card note-card-tip" hidden>
             <h3 class="note-heading"><span class="note-dot"></span>庖厨提示</h3>
             <p id="modal-tip" class="note-body"></p>
@@ -218,9 +1027,9 @@
               target="_blank"
               rel="noopener noreferrer"
               hidden
-            >原站直达 ↗</a>
+            >看这道菜的做法 ↗</a>
           </div>
-          <p class="video-caption">视频供参考技法和风味，配方与用量以本页家庭版为准。封面为 AI 示意图。</p>
+          <p class="video-caption">视频供参考技法和风味，配方与用量以本页家庭版为准。</p>
           <div id="modal-video-preview" class="video-preview"></div>
           <div id="modal-video-player" class="video-player-mount" hidden></div>
         </section>
@@ -233,8 +1042,138 @@
     </div>
   </div>
 
+  <div id="account-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-dialog-compact modal-dialog-auth" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" tabindex="-1">
+      <header class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="seal-tag">味</span>
+          <strong id="account-modal-title">登录厨房</strong>
+        </div>
+        <button type="button" id="account-modal-close-btn" class="modal-close-btn" aria-label="关闭账号窗口">×</button>
+      </header>
+      <div class="modal-scroll-body auth-modal-body">
+        <div id="account-status-msg" class="family-alert-banner" role="status" aria-live="polite" hidden></div>
+
+        <div id="account-guest-view">
+          <p id="auth-lead-note" class="auth-lead-note">不登录也可免费看全部菜谱；登录后可跨手机与电脑同步记录。首次注册需要邀请码。</p>
+
+          <form id="login-form" class="auth-card-form" autocomplete="on">
+            <div class="form-row">
+              <label for="login-username" class="form-label">名字或账号</label>
+              <input type="text" id="login-username" class="text-field" placeholder="输入你的名字或账号" autocomplete="username" required>
+            </div>
+            <div class="form-row">
+              <label for="login-password" class="form-label">密码</label>
+              <div class="pw-field-wrap">
+                <input type="password" id="login-password" class="text-field" placeholder="输入密码" autocomplete="current-password" required>
+                <button type="button" id="login-pw-toggle" class="pw-toggle-btn" aria-label="显示或隐藏密码">显示</button>
+              </div>
+            </div>
+            <button type="submit" id="login-submit-btn" class="primary-btn auth-submit-btn">进入厨房</button>
+            <p id="login-switch-row" class="auth-switch-row">
+              <span>收到亲友发来的邀请码？</span>
+              <button type="button" id="switch-to-register-btn" class="link-btn">首次注册 →</button>
+            </p>
+          </form>
+
+          <form id="register-form" class="auth-card-form" autocomplete="off" hidden>
+            <div class="form-row">
+              <label for="reg-invite-code" class="form-label">邀请码</label>
+              <input type="text" id="reg-invite-code" class="text-field" placeholder="填亲友发来的邀请码（如 YW-XXXX-XXXX）" required>
+              <small id="reg-invite-hint" class="auth-inline-hint" aria-live="polite"></small>
+            </div>
+            <div class="form-row">
+              <label for="reg-username" class="form-label">你的名字（以后就用它登录）</label>
+              <input type="text" id="reg-username" class="text-field" placeholder="2–24 位中文、字母或数字，如：阿林" required>
+            </div>
+            <div class="form-row">
+              <label for="reg-password" class="form-label">设置密码</label>
+              <div class="pw-field-wrap">
+                <input type="password" id="reg-password" class="text-field" minlength="8" placeholder="至少 8 位" autocomplete="new-password" required>
+                <button type="button" id="reg-pw-toggle" class="pw-toggle-btn" aria-label="显示或隐藏密码">显示</button>
+              </div>
+            </div>
+            <button type="submit" id="reg-submit-btn" class="primary-btn auth-submit-btn">开通并进入厨房</button>
+            <p class="auth-switch-row">
+              <span>已有账号？</span>
+              <button type="button" id="switch-to-login-btn" class="link-btn">← 返回登录</button>
+            </p>
+          </form>
+        </div>
+
+        <div id="account-user-view" hidden>
+          <div class="auth-card-form">
+            <h3 class="section-heading" id="account-profile-heading">已登录</h3>
+            <p id="account-sync-summary" class="note-body"></p>
+            <div class="toolbar-actions">
+              <button type="button" id="account-merge-sync-btn" class="primary-btn" style="margin-top:0">立即同步</button>
+              <button type="button" id="account-pull-sync-btn" class="tool-btn">从云端刷新本机</button>
+            </div>
+            <details id="account-pw-details" class="pwa-quiet-details" style="margin:12px 0 4px;padding-top:10px">
+              <summary class="pwa-quiet-summary">修改登录密码</summary>
+              <form id="account-change-pw-form" class="pwa-quiet-body" autocomplete="off">
+                <div class="form-row">
+                  <label for="account-old-pw" class="form-label">当前密码</label>
+                  <input type="password" id="account-old-pw" class="text-field" placeholder="输入当前密码" autocomplete="current-password" required>
+                </div>
+                <div class="form-row">
+                  <label for="account-new-pw" class="form-label">新密码</label>
+                  <input type="password" id="account-new-pw" class="text-field" minlength="8" placeholder="至少 8 位" autocomplete="new-password" required>
+                </div>
+                <button type="submit" id="account-change-pw-btn" class="tool-btn">保存新密码</button>
+              </form>
+            </details>
+            <hr class="auth-divider">
+            <label class="inline-switch" style="margin:0 0 12px">
+              <input type="checkbox" id="logout-clear-local-chk" checked>
+              <span>退出时清除这台设备的本地缓存（共用设备建议勾选，云端不受影响）</span>
+            </label>
+            <div>
+              <button type="button" id="account-logout-btn" class="tool-btn">退出登录</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="pwa-guide-details" class="pwa-quiet-details">
+          <summary class="pwa-quiet-summary">放到手机或电脑桌面（免应用商店）</summary>
+          <div class="pwa-quiet-body">
+            <button type="button" id="pwa-install-btn" class="tool-btn" style="margin-bottom:8px">安装到手机/桌面</button>
+            <p id="pwa-guide-box" class="note-body" style="margin:0">电脑浏览器可点地址栏右侧安装图标；iPhone Safari 点「分享 → 添加到主屏幕」；微信内可点右上角「··· → 浮窗」随时切回。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div id="friend-share-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-dialog-compact" role="dialog" aria-modal="true" aria-labelledby="friend-share-modal-title" tabindex="-1">
+      <header class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="seal-tag">友</span>
+          <strong id="friend-share-modal-title">朋友家的饭</strong>
+        </div>
+        <button type="button" id="friend-share-close-btn" class="modal-close-btn" aria-label="关闭好友分享">×</button>
+      </header>
+      <div class="modal-scroll-body" style="padding:20px">
+        <div id="friend-share-code-gate" class="editorial-panel" hidden>
+          <p class="note-body">该分享设置了访问口令，请输入好友告知的口令查看：</p>
+          <div class="pantry-input-row">
+            <input type="text" id="friend-share-code-input" class="text-field" placeholder="输入访问口令" maxlength="16">
+            <button type="button" id="friend-share-code-submit" class="primary-btn" style="margin-top:0">查看分享</button>
+          </div>
+        </div>
+        <div id="friend-share-card-mount" class="editorial-panel"></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="一键回到页面顶部" hidden>
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+    <span>回到顶部</span>
+  </button>
+
   <script src="data/recipes.js"></script>
   <script src="data/videos.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2.7.12"></script>
 </body>
 </html>

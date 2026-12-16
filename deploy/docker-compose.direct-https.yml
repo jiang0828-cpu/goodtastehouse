@@ -1,0 +1,21 @@
+# ============================================================================
+# 备选方案 B：当 Cloudflare Tunnel 在部分国内运营商链路延迟偏高时，切换为
+# 「Cloudflare 橙云 DNS 代理 + Full (strict) Origin CA 严格 HTTPS 回源」
+#
+# 用法 1（宿主机已有 Nginx 监听 443，推荐、零端口冲突）：
+#   保持主 docker-compose.yml（不启用 --profile tunnel），将
+#   deploy/nginx/host-nginx-cloudflare-strict.conf.example 放入宿主机 Nginx vhost，
+#   反代至 http://127.0.0.1:18920 即可与现有网站共用 443。
+#
+# 用法 2（宿主机未占用专属 HTTPS 端口时，用本覆盖文件由独立容器直接终止 Origin TLS）：
+#   docker compose -f docker-compose.yml -f docker-compose.direct-https.yml up -d
+# ============================================================================
+
+services:
+  nginx:
+    ports:
+      - "${RENJIAN_DIRECT_HTTPS_BIND:-0.0.0.0:8443}:8443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./releases/current:/usr/share/nginx/html:ro

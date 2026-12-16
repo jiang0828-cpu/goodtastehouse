@@ -1,0 +1,722 @@
+[
+  {
+    "id": "chuan01",
+    "name": "麻婆豆腐",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan01.webp",
+    "cover_sha256": "40c2197afab7783b",
+    "video_url": "https://www.bilibili.com/video/BV1Rs411V7i9/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue02",
+    "name": "清蒸鲈鱼",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue02.webp",
+    "cover_sha256": "e127854051931460",
+    "video_url": "https://www.bilibili.com/video/BV1KY41187rM/",
+    "steps_count": 4
+  },
+  {
+    "id": "su03",
+    "name": "扬州炒饭",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su03.webp",
+    "cover_sha256": "c62773ff20b79675",
+    "video_url": "https://www.bilibili.com/video/BV1oy4y1r7MR/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu06",
+    "name": "糖醋里脊",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu06.webp",
+    "cover_sha256": "3e86426054054ab4",
+    "video_url": "https://www.bilibili.com/video/BV1Wg411L7Jx/",
+    "steps_count": 4
+  },
+  {
+    "id": "yue15",
+    "name": "广式肠粉",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue15.webp",
+    "cover_sha256": "2641503d7d434715",
+    "video_url": "https://www.bilibili.com/video/BV1nE411P7ct/",
+    "steps_count": 5
+  },
+  {
+    "id": "su02",
+    "name": "清炖狮子头",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su02.webp",
+    "cover_sha256": "1339fd3dea78f4f4",
+    "video_url": "https://www.bilibili.com/video/BV1af4y147a6/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu01",
+    "name": "糖醋鲤鱼",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu01.webp",
+    "cover_sha256": "314e513c364eeb71",
+    "video_url": "https://www.bilibili.com/video/BV1hU4y1x7Kn/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan15",
+    "name": "担担面",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan15.webp",
+    "cover_sha256": "23a94649c16f77d3",
+    "video_url": "https://www.bilibili.com/video/BV1Gq4y1S7JT/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue01",
+    "name": "白切鸡",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue01.webp",
+    "cover_sha256": "894c0890b8bbd2e8",
+    "video_url": "https://www.bilibili.com/video/BV1VhcWzVENg/",
+    "steps_count": 5
+  },
+  {
+    "id": "su01",
+    "name": "松鼠桂鱼",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su01.webp",
+    "cover_sha256": "10335151512bfb72",
+    "video_url": "https://www.bilibili.com/video/BV1sJ411G7RP/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu07",
+    "name": "锅塌豆腐",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu07.webp",
+    "cover_sha256": "acaa4e262228f78d",
+    "video_url": "https://www.bilibili.com/video/BV1aZ4y1u7bg/",
+    "steps_count": 4
+  },
+  {
+    "id": "chuan02",
+    "name": "回锅肉",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan02.webp",
+    "cover_sha256": "e34e296a8ee5c6dc",
+    "video_url": "https://www.bilibili.com/video/BV1HW411c7Q2/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue03",
+    "name": "蜜汁叉烧",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue03.webp",
+    "cover_sha256": "477bbe12b2fb8f48",
+    "video_url": "https://www.bilibili.com/video/BV1CpAhzUEhd/",
+    "steps_count": 5
+  },
+  {
+    "id": "su05",
+    "name": "大煮干丝",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su05.webp",
+    "cover_sha256": "c8bfc4c8d8ee8915",
+    "video_url": "https://www.bilibili.com/video/BV1ND4y1v7kf/",
+    "steps_count": 4
+  },
+  {
+    "id": "lu02",
+    "name": "葱烧海参",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu02.webp",
+    "cover_sha256": "25059b4c5be8d6c1",
+    "video_url": "https://www.bilibili.com/video/BV1Tt4y1M73b/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan03",
+    "name": "宫保鸡丁",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan03.webp",
+    "cover_sha256": "515fc85a951c5963",
+    "video_url": "https://www.bilibili.com/video/BV1VW411n7Dm/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue06",
+    "name": "豉汁蒸排骨",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue06.webp",
+    "cover_sha256": "8ea907b3c91b84ac",
+    "video_url": "https://www.bilibili.com/video/BV18b411i77v/",
+    "steps_count": 5
+  },
+  {
+    "id": "su04",
+    "name": "盐水鸭",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su04.webp",
+    "cover_sha256": "aabd8705e6d5a140",
+    "video_url": "https://www.bilibili.com/video/BV11R4y127Wm/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu03",
+    "name": "九转大肠",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu03.webp",
+    "cover_sha256": "11b954d26ead3b3e",
+    "video_url": "https://www.bilibili.com/video/BV1X7HGevEGz/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan16",
+    "name": "红油抄手",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan16.webp",
+    "cover_sha256": "a8c549949f3fd38b",
+    "video_url": "https://www.bilibili.com/video/BV1Ws411L78N/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue04",
+    "name": "干炒牛河",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue04.webp",
+    "cover_sha256": "95c52571978b3ebe",
+    "video_url": "https://www.bilibili.com/video/BV1su1EYUEdP/",
+    "steps_count": 5
+  },
+  {
+    "id": "su06",
+    "name": "响油鳝糊",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su06.webp",
+    "cover_sha256": "c330941437f59c26",
+    "video_url": "https://www.bilibili.com/video/BV1GF411z7he/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu15",
+    "name": "山东煎饼",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu15.webp",
+    "cover_sha256": "979e809870ec8efc",
+    "video_url": "https://www.bilibili.com/video/BV1yY4y1W7ac/",
+    "steps_count": 4
+  },
+  {
+    "id": "chuan04",
+    "name": "鱼香肉丝",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan04.webp",
+    "cover_sha256": "e9526b183a13f171",
+    "video_url": "https://www.bilibili.com/video/BV1RjhW6qEpz/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue05",
+    "name": "菠萝咕咾肉",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue05.webp",
+    "cover_sha256": "f9f1d40f5d214450",
+    "video_url": "https://www.bilibili.com/video/BV15K4y1874i/",
+    "steps_count": 5
+  },
+  {
+    "id": "su14",
+    "name": "扬州干拌面",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su14.webp",
+    "cover_sha256": "312a18b557c6ddf0",
+    "video_url": "https://www.bilibili.com/video/BV1w14y1j7A4/",
+    "steps_count": 4
+  },
+  {
+    "id": "lu04",
+    "name": "油焖大虾",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu04.webp",
+    "cover_sha256": "12ed95d3ed280a68",
+    "video_url": "https://www.bilibili.com/video/BV1zt4y1v7dG/",
+    "steps_count": 4
+  },
+  {
+    "id": "chuan05",
+    "name": "水煮牛肉",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan05.webp",
+    "cover_sha256": "49174d64ca3e1b86",
+    "video_url": "https://www.bilibili.com/video/BV1BBHQesEzU/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue16",
+    "name": "皮蛋瘦肉粥",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue16.webp",
+    "cover_sha256": "92ede87c996cb2c0",
+    "video_url": "https://www.bilibili.com/video/BV18b411876g/",
+    "steps_count": 5
+  },
+  {
+    "id": "su07",
+    "name": "无锡酱排骨",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su07.webp",
+    "cover_sha256": "a15ceeacdf7137ab",
+    "video_url": "https://www.bilibili.com/video/BV1Wk4y1k742/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu05",
+    "name": "爆炒腰花",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu05.webp",
+    "cover_sha256": "dc37d50a59505138",
+    "video_url": "https://www.bilibili.com/video/BV1eg411k7jT/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan17",
+    "name": "钟水饺",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan17.webp",
+    "cover_sha256": "b74841e33c5adb57",
+    "video_url": "https://www.bilibili.com/video/BV1tA411n7vw/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue07",
+    "name": "蚝油生菜",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue07.webp",
+    "cover_sha256": "39a3a674c31f76cf",
+    "video_url": "https://www.bilibili.com/video/BV1bS4y1r7jR/",
+    "steps_count": 4
+  },
+  {
+    "id": "su08",
+    "name": "清炒虾仁",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su08.webp",
+    "cover_sha256": "434c392333cf9116",
+    "video_url": "https://www.bilibili.com/video/BV1vZ4y1q7Je/",
+    "steps_count": 4
+  },
+  {
+    "id": "lu16",
+    "name": "甜沫",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu16.webp",
+    "cover_sha256": "26a0d9f4f31ee7b3",
+    "video_url": "https://www.bilibili.com/video/BV1Dt4y1S7xy/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan06",
+    "name": "夫妻肺片",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan06.webp",
+    "cover_sha256": "c29b31de67d586f3",
+    "video_url": "https://www.bilibili.com/video/BV15x41157S9/",
+    "steps_count": 4
+  },
+  {
+    "id": "yue08",
+    "name": "白灼虾",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue08.webp",
+    "cover_sha256": "8e12f4c57ea7331b",
+    "video_url": "https://www.bilibili.com/video/BV12o4izPEY1/",
+    "steps_count": 4
+  },
+  {
+    "id": "su15",
+    "name": "鸭血粉丝汤",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su15.webp",
+    "cover_sha256": "7fbde6d4f58ca2ec",
+    "video_url": "https://www.bilibili.com/video/BV1uG411s7x9/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu08",
+    "name": "临沂炒鸡",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu08.webp",
+    "cover_sha256": "ec37679d17bade17",
+    "video_url": "https://www.bilibili.com/video/BV1DZ421T7Ub/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan07",
+    "name": "辣子鸡",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan07.webp",
+    "cover_sha256": "8fba444ad4c73666",
+    "video_url": "https://www.bilibili.com/video/BV19e411v7T4/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue17",
+    "name": "虾饺",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue17.webp",
+    "cover_sha256": "048421ca6c10d2e0",
+    "video_url": "https://www.bilibili.com/video/BV1vK4y1d7Hp/",
+    "steps_count": 5
+  },
+  {
+    "id": "su09",
+    "name": "糖醋小排",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su09.webp",
+    "cover_sha256": "49856a77d2db00a9",
+    "video_url": "https://www.bilibili.com/video/BV1Ds411R7kS/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu09",
+    "name": "鲅鱼水饺",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu09.webp",
+    "cover_sha256": "c72b193423b79956",
+    "video_url": "https://www.bilibili.com/video/BV14G4y187Se/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan18",
+    "name": "甜水面",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan18.webp",
+    "cover_sha256": "726c93361dc9d003",
+    "video_url": "https://www.bilibili.com/video/BV12Z421N7qq/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue09",
+    "name": "广式烧鸭",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue09.webp",
+    "cover_sha256": "f2ce00e5ad825b2f",
+    "video_url": "https://www.bilibili.com/video/BV1Kq4y1F7e5/",
+    "steps_count": 6
+  },
+  {
+    "id": "su10",
+    "name": "文思豆腐",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su10.webp",
+    "cover_sha256": "bbb2961e27ffc3de",
+    "video_url": "https://www.bilibili.com/video/BV1Gp4y1z7x6/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu17",
+    "name": "济南油旋",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu17.webp",
+    "cover_sha256": "e8ba9db3c2b6848e",
+    "video_url": "https://tv.cctv.com/2016/08/19/VIDErhBRuTa5q5jFfa0WNLCD160819.shtml",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan08",
+    "name": "酸菜鱼",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan08.webp",
+    "cover_sha256": "9dee2e26baf41cbe",
+    "video_url": "https://www.bilibili.com/video/BV1mZ4y1v7z3/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue10",
+    "name": "梅菜扣肉",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue10.webp",
+    "cover_sha256": "091810be09f91c97",
+    "video_url": "https://www.bilibili.com/video/BV1gW4y1F7pR/",
+    "steps_count": 6
+  },
+  {
+    "id": "su16",
+    "name": "阳春面",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su16.webp",
+    "cover_sha256": "2b213f986c35af68",
+    "video_url": "https://www.bilibili.com/video/BV1rT4y1S7nV/",
+    "steps_count": 4
+  },
+  {
+    "id": "lu10",
+    "name": "黄焖鸡",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu10.webp",
+    "cover_sha256": "ae6fec9e68ac2f83",
+    "video_url": "https://www.bilibili.com/video/BV1qcXPYVE5c/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan09",
+    "name": "口水鸡",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan09.webp",
+    "cover_sha256": "c70ab4a7caa15ef6",
+    "video_url": "https://www.bilibili.com/video/BV1ut41117Ue/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue18",
+    "name": "叉烧包",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue18.webp",
+    "cover_sha256": "2a2bb1bec5dd28b8",
+    "video_url": "https://www.bilibili.com/video/BV1iE411879o/",
+    "steps_count": 5
+  },
+  {
+    "id": "su11",
+    "name": "南京烤鸭",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su11.webp",
+    "cover_sha256": "4bdac144aa6a0dd3",
+    "video_url": "https://www.bilibili.com/video/BV1Uv411i7hF/",
+    "steps_count": 6
+  },
+  {
+    "id": "lu11",
+    "name": "把子肉",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu11.webp",
+    "cover_sha256": "440004b530e49951",
+    "video_url": "https://www.bilibili.com/video/BV1p2AnzpEi2/",
+    "steps_count": 4
+  },
+  {
+    "id": "chuan19",
+    "name": "宜宾燃面",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan19.webp",
+    "cover_sha256": "3d01631bb648e4f3",
+    "video_url": "https://www.bilibili.com/video/BV1XC4ezNEhK/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue11",
+    "name": "豉油鸡",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue11.webp",
+    "cover_sha256": "77ea8a1fc6e3f686",
+    "video_url": "https://www.bilibili.com/video/BV1v4411e7xK/",
+    "steps_count": 5
+  },
+  {
+    "id": "su12",
+    "name": "徐州地锅鸡",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su12.webp",
+    "cover_sha256": "adddd3667bd88053",
+    "video_url": "https://www.bilibili.com/video/BV1Lb4y1Z7B4/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu18",
+    "name": "胶东大包",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu18.webp",
+    "cover_sha256": "c750eb09c1d1b126",
+    "video_url": "https://www.bilibili.com/video/BV1SL41177sh/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan10",
+    "name": "盐煎肉",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan10.webp",
+    "cover_sha256": "6c1b66b30ee0dbeb",
+    "video_url": "https://www.bilibili.com/video/BV1Fa4y1p7zZ/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue12",
+    "name": "煲仔饭",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue12.webp",
+    "cover_sha256": "705e841d3e52081d",
+    "video_url": "https://www.bilibili.com/video/BV1YaWCz9Eqn/",
+    "steps_count": 5
+  },
+  {
+    "id": "su17",
+    "name": "鸡汁汤包",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su17.webp",
+    "cover_sha256": "59c8e82742b45e26",
+    "video_url": "https://www.bilibili.com/video/BV1P3411A7oa/",
+    "steps_count": 6
+  },
+  {
+    "id": "lu12",
+    "name": "木须肉",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu12.webp",
+    "cover_sha256": "67234ada3b5483a4",
+    "video_url": "https://www.bilibili.com/video/BV1kE411i7r1/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan11",
+    "name": "干煸四季豆",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan11.webp",
+    "cover_sha256": "b85eaef0c3158a64",
+    "video_url": "https://www.bilibili.com/video/BV1nW411A7SY/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue19",
+    "name": "艇仔粥",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue19.webp",
+    "cover_sha256": "833340f7e858d4c5",
+    "video_url": "https://tv.cctv.com/2024/07/25/VIDEDqYpUDGmcJcOuChmtjyK240725.shtml",
+    "steps_count": 5
+  },
+  {
+    "id": "su13",
+    "name": "苏式红烧肉",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su13.webp",
+    "cover_sha256": "ebda27022a08f2c6",
+    "video_url": "https://www.bilibili.com/video/BV1Us411H7Nw/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu13",
+    "name": "四喜丸子",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu13.webp",
+    "cover_sha256": "d816492ea4987643",
+    "video_url": "https://www.bilibili.com/video/BV1nP411E7Ui/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan20",
+    "name": "四川蛋烘糕",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan20.webp",
+    "cover_sha256": "60deb050be6b2970",
+    "video_url": "https://www.bilibili.com/video/BV1sW411r7ND/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue13",
+    "name": "滑蛋虾仁",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue13.webp",
+    "cover_sha256": "8cc8ec72b8ff3e87",
+    "video_url": "https://www.bilibili.com/video/BV1zs411W7FF/",
+    "steps_count": 5
+  },
+  {
+    "id": "su18",
+    "name": "千层油糕",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su18.webp",
+    "cover_sha256": "b5b0fa291c5acd8a",
+    "video_url": "https://www.bilibili.com/video/BV1G7411T75Q/",
+    "steps_count": 6
+  },
+  {
+    "id": "lu19",
+    "name": "潍坊肉火烧",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu19.webp",
+    "cover_sha256": "4956405e811e6a46",
+    "video_url": "https://www.bilibili.com/video/BV1wR4y1U7Lg/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan12",
+    "name": "粉蒸肉",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan12.webp",
+    "cover_sha256": "afe61475cf0d485d",
+    "video_url": "https://www.bilibili.com/video/BV1c741177m5/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue14",
+    "name": "五指毛桃煲鸡汤",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue14.webp",
+    "cover_sha256": "36b4b3a070a55b57",
+    "video_url": "https://www.bilibili.com/video/BV1ur421A7Pu/",
+    "steps_count": 5
+  },
+  {
+    "id": "su19",
+    "name": "三丁包",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su19.webp",
+    "cover_sha256": "8296df73584ebc9a",
+    "video_url": "https://www.bilibili.com/video/BV1XL411w7Qr/",
+    "steps_count": 6
+  },
+  {
+    "id": "lu14",
+    "name": "奶汤蒲菜",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu14.webp",
+    "cover_sha256": "c6ccf8a216ccbe99",
+    "video_url": "https://www.bilibili.com/video/BV17k4y1w7iC/",
+    "steps_count": 4
+  },
+  {
+    "id": "chuan13",
+    "name": "肉末茄子",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan13.webp",
+    "cover_sha256": "044f6a768f22dd8c",
+    "video_url": "https://www.bilibili.com/video/BV155o2YuEHW/",
+    "steps_count": 5
+  },
+  {
+    "id": "yue20",
+    "name": "双皮奶",
+    "cuisine": "粤菜",
+    "cover": "assets/dishes/yue20.webp",
+    "cover_sha256": "744c7be02c66f5d4",
+    "video_url": "https://www.bilibili.com/video/BV1La4y1j7cN/",
+    "steps_count": 5
+  },
+  {
+    "id": "su20",
+    "name": "苏式汤面",
+    "cuisine": "苏菜",
+    "cover": "assets/dishes/su20.webp",
+    "cover_sha256": "27f16c224e6fc155",
+    "video_url": "https://www.bilibili.com/video/BV1ss421P7ZZ/",
+    "steps_count": 5
+  },
+  {
+    "id": "lu20",
+    "name": "蓬莱小面",
+    "cuisine": "鲁菜",
+    "cover": "assets/dishes/lu20.webp",
+    "cover_sha256": "987d3f56a7383acd",
+    "video_url": "https://www.bilibili.com/video/BV1gh411978D/",
+    "steps_count": 5
+  },
+  {
+    "id": "chuan14",
+    "name": "开水白菜",
+    "cuisine": "川菜",
+    "cover": "assets/dishes/chuan14.webp",
+    "cover_sha256": "1b96942580f64a7b",
+    "video_url": "https://www.bilibili.com/video/BV1ii4y1E7aH/",
+    "steps_count": 5
+  }
+]

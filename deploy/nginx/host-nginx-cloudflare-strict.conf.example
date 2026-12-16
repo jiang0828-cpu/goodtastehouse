@@ -1,0 +1,37 @@
+# ============================================================================
+# 备选方案 B：宿主机既有 Nginx 接入 Cloudflare 橙云代理 + Full (strict) HTTPS 回源示例
+# 放置位置建议：/etc/nginx/conf.d/renjian-youwei.conf（独立 vhost，不影响服务器上其他站点）
+# 证书获取：Cloudflare 控制台 -> SSL/TLS -> Origin Server -> Create Certificate（15年有效期）
+# ============================================================================
+
+server {
+    listen 80;
+    server_name food.example.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name food.example.com;
+
+    # Cloudflare Origin CA 源站证书（配合 Cloudflare SSL/TLS = Full (strict)）
+    ssl_certificate     /etc/nginx/certs/renjian_cf_origin.pem;
+    ssl_certificate_key /etc/nginx/certs/renjian_cf_origin.key;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+
+    client_max_body_size 15m;
+
+    # 还原 Cloudflare 真实访客 IP（可引用独立 cloudflare-ips.conf）
+    real_ip_header CF-Connecting-IP;
+
+    location / {
+        proxy_pass http://127.0.0.1:18920;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header CF-Connecting-IP $http_cf_connecting_ip;
+    }
+}

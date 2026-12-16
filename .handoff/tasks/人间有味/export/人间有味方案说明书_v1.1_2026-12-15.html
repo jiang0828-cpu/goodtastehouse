@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人间有味 · 项目说明书 v1.1</title><style>
+:root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
+--accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;color:var(--accent);border-bottom:3px solid var(--accent2);padding-bottom:10px}
+h2{font-size:22px;color:var(--accent);margin-top:44px;padding-left:12px;border-left:5px solid var(--accent2)}
+h3{font-size:18px;color:var(--accent2);margin-top:28px}
+a{color:var(--accent)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b3152;color:var(--accent);white-space:nowrap}
+tr:nth-child(even) td{background:var(--panel)}
+code{background:#0a1220;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+font-family:Consolas,monospace;font-size:14px;color:var(--code)}
+pre{background:#0a1220;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;color:var(--text)}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);
+color:var(--muted)}
+.meta{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+@media print{body{background:#fff;color:#000}h1,h2,th{color:#0b4f8a}
+tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}}
+</style></head><body><main><h1>人间有味 · 项目说明书</h1>
+<style>
+:root{--bg:#fbf6ec;--panel:#f5ecde;--line:#d8c7ac;--text:#2b2620;--muted:#675746;--accent:#892f25;--accent2:#854625;--code:#653e26}
+main{max-width:1020px;overflow-wrap:anywhere}h1,h2,h3,.motto{font-family:"Songti SC","STSong","SimSun",serif}h1{font-size:clamp(24px,4vw,38px);margin:0;border:0;letter-spacing:.04em;color:#28211b}.motto{font-size:21px;margin:4px 0 22px;color:#8a3023}nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--line)}nav a{font-size:15px;text-decoration:none}th,code,pre{background:#f2e6d3}td{vertical-align:top}table{display:table}td:first-child{min-width:5em}a{text-underline-offset:4px}pre{white-space:pre-wrap}pre code{padding:0}h2{scroll-margin-top:20px}blockquote{margin-inline:0}li{margin-block:6px}p{margin-block:12px}th{white-space:normal}
+@media(max-width:620px){main{padding:20px 14px 44px}h2{font-size:20px}th,td{padding:6px;font-size:14px}td:first-child{min-width:4em}ul,ol{padding-left:1.4em}nav{gap:8px 14px}code{padding:0 2px;white-space:normal}pre code{white-space:pre-wrap}}
+main>table:first-of-type td:first-child{width:6em;min-width:6em}h1{text-wrap:balance}
+@media(max-width:420px){h1{font-size:22px}}
+</style>
+
+<p class="motto">小火慢炖，好友常来</p>
+
+<nav><a href="#overview">进度</a><a href="#spec">需求</a><a href="#brand">品牌与文案</a><a href="#arch">架构</a><a href="#plan">路线</a><a href="#ship">部署</a><a href="#privacy">隐私</a><a href="#qa">验收</a><a href="#care">如何修改</a><a href="#log">修改日志</a><a href="#dishes">120 道候选</a></nav>
+
+<p><a id="overview"></a></p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档版本</td>
+<td>v1.1</td>
+</tr>
+<tr>
+<td>最后更新</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>交付基线</td>
+<td>80 道已归档，新增内容逐批核验。200 道为目标</td>
+</tr>
+<tr>
+<td>交接状态</td>
+<td>原总工单先完成。新方案仅暂存，未派发</td>
+</tr>
+<tr>
+<td>版本口径</td>
+<td>本方案 v1.1，基于在用说明书 v1.4。接手时按实际版本合并</td>
+</tr>
+<tr>
+<td>交接文件</td>
+<td><a href="../00-交接顺序.md">先读交接顺序</a> · <a href="../T-012.md">品牌工单草案</a></td>
+</tr>
+<tr>
+<td>使用方式</td>
+<td><a href="../../../../index.html">打开本地菜谱</a> · <a href="../../../STATE.md">查看交接进度</a> · <a href="../../../../docs/export/滋味美食说明书_最新.html">在用说明书</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>给查阅者</strong>　请收藏本地《人间有味方案说明书_最新.html》。这里的版本记录需求和实现的变化，和产品版本分开。这是独立方案快照，当前开发以原项目说明书为准，进行中的工作看交接进度。链接按导出的 HTML 所在位置设置。</p>
+<p><strong>给接手人</strong>　先读本页“进度”和“如何修改”，再读项目内的 <code>.handoff/STATE.md</code>、<code>STATE.md</code> 与对应工单。品牌、扩容、好友功能分别验收。凡写着“计划”“建议”“待执行”的内容，均不能当作已交付。</p>
+<h2>01　为什么做这个厨房</h2>
+<p>下班回家，冰箱里有虾仁和鸡蛋，想很快选一道能做的菜。周末来朋友，想提前排好菜单，吃完还想记下哪道最受欢迎。这个厨房从一顿饭开始，把能反复照做的做法和自己的心得留在一起。</p>
+<ul>
+<li>先让人找到菜、看清用量、跟上步骤。故事可以慢慢读，做菜时能收起来。</li>
+<li>一个人用也完整。愿意记录就留在本机，愿意分享时再选内容和对象。</li>
+<li>保留离线入口，外部视频按需打开。新增功能要说明维护成本、失败时还能做什么、数据怎么带走。</li>
+</ul>
+<p><a id="spec"></a></p>
+<h2>02　谁用，怎么用，怎样算做好</h2>
+<table>
+<thead>
+<tr>
+<th>编号与使用者</th>
+<th>需要做到</th>
+<th>交付判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01 做饭的人</td>
+<td>输入菜名、别名或“虾仁 鸡蛋”，叠菜系、三餐、收藏和耗时排序</td>
+<td>已有。多食材取交集，清空后恢复列表</td>
+</tr>
+<tr>
+<td>R02 跟做的人</td>
+<td>详情看份数、时间、定量配料、步骤、火候、吃法及原站视频</td>
+<td>已有。调人数仅换算清单，步骤保留基准量提示。视频播放另验</td>
+</tr>
+<tr>
+<td>R03 想了解一道菜</td>
+<td>阅读来历、故事、品评和出处，收起后继续备菜</td>
+<td>T-011 已归档。换菜重置，不把传说写成史实</td>
+</tr>
+<tr>
+<td>R04 常来的人</td>
+<td>收藏、个人五星评分、步骤勾选</td>
+<td>已有。相同环境刷新能恢复。存储受限时需提醒可能仅本次有效</td>
+</tr>
+<tr>
+<td>R05 全家挑菜</td>
+<td>按类型和时间筛选八大菜系、早餐、点心、饮品</td>
+<td>扩充中。独立编号去重，数量由构建报告生成</td>
+</tr>
+<tr>
+<td>R06 家庭共餐</td>
+<td>自选口味、忌口及进食条件，按共同限制推荐</td>
+<td>产品 v1.4 计划。条件未知单独标记，不自动放行</td>
+</tr>
+<tr>
+<td>R07 采购的人</td>
+<td>看现有食材能做什么，按人数排三餐，换菜后重算采购量</td>
+<td>产品 v1.5 计划。保留锁定项，异单位分列，缺菜说明原因</td>
+</tr>
+<tr>
+<td>R08 记录者</td>
+<td>做完拍张照片，写一句下次要改什么，也可记菜库外的饭</td>
+<td>建议本地增量。私密保存，可编辑、导出和恢复</td>
+</tr>
+<tr>
+<td>R09 朋友</td>
+<td>免登录看菜谱，按邀请看指定分享，自己记录时互不串号</td>
+<td>部署后分步开放。私密原图、其他日记与家庭资料始终隔离</td>
+</tr>
+</tbody>
+</table>
+<h3>内容怎么扩</h3>
+<p>鲁、川、粤、苏各 20 道为原始基线，共 392 步。早餐 29、午餐 76、晚餐 65，餐次可重叠。初始视频索引含哔哩哔哩 78 条和央视 2 条。索引数、内容相符数、实播通过数须分列。</p>
+<table>
+<thead>
+<tr>
+<th>批次</th>
+<th>新增目标</th>
+<th>累计目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>24 道家常菜，先打通番茄炒蛋和青椒土豆丝</td>
+<td>104</td>
+</tr>
+<tr>
+<td>A2 至 A4</td>
+<td>早点主食、点心、饮品各 16</td>
+<td>152</td>
+</tr>
+<tr>
+<td>A5 至 A8</td>
+<td>浙、闽、湘、徽各 12</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<p>每道用稳定 ID 关联别名、地域、餐次、类型、份量、用时、主辅料与单位、步骤、火候、成菜判断、补救、吃法、渊源、故事、品评、出处、核对日期、配图权属和视频。点心另记件数、设备和醒发条件，饮品另记杯数、毫升、冷热、是否额外加糖及咖啡因状态。未知就写未知。饮品不强行归菜系。</p>
+<p>视频区分本菜、相关技法和待核实，记录作者、作品页、核对日、播放结果和备用检索。查到标题不算实播通过。受限项单列，不计入完整验收。增量清单和替换理由按原总工单保留。</p>
+<p><a id="brand"></a></p>
+<h2>03　人间有味 · 品牌定稿</h2>
+<blockquote>
+<p>人间有味<br>
+小火慢炖，好友常来</p>
+</blockquote>
+<p><strong>首屏</strong>　左侧一枚“有味”枣红小印，旁边是墨色站名和一行题句。右侧是搜索框。窄屏按站名、题句、搜索、筛选依次排列。让人打开页面能直接找菜。保留“多种食材用空格隔开，如虾仁 鸡蛋”作为搜索帮助，移出题句位置。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>确定用语</th>
+<th>使用时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览器标题与首页</td>
+<td>人间有味</td>
+<td>标题可接“ · 四方风味”，站名不加前后缀</td>
+</tr>
+<tr>
+<td>品牌题句</td>
+<td>小火慢炖，好友常来</td>
+<td>不加句号</td>
+</tr>
+<tr>
+<td>搜索框</td>
+<td>今天吃点什么？搜搜菜名或食材</td>
+<td>保留独立可读标签，窄屏可把后半句放到帮助行</td>
+</tr>
+<tr>
+<td>菜谱大全</td>
+<td>四方风味</td>
+<td>列表标题，显示真实菜数</td>
+</tr>
+<tr>
+<td>每日推荐</td>
+<td>今日开饭</td>
+<td>有实际推荐结果后显示</td>
+</tr>
+<tr>
+<td>我的收藏</td>
+<td>心头好</td>
+<td>保留计数和“只看收藏”无障碍说明</td>
+</tr>
+<tr>
+<td>美食日记</td>
+<td>灶边小记</td>
+<td>日记可写可读后显示</td>
+</tr>
+<tr>
+<td>好友分享</td>
+<td>朋友家的饭</td>
+<td>有权查看分享时显示</td>
+</tr>
+<tr>
+<td>七天菜单</td>
+<td>一周食光</td>
+<td>排餐可用后显示</td>
+</tr>
+<tr>
+<td>购物清单</td>
+<td>菜篮子</td>
+<td>能按菜单合并时显示</td>
+</tr>
+<tr>
+<td>菜品历史</td>
+<td>一菜一故事</td>
+<td>保留“历史渊源”“菜背后的故事”“怎么品评”和资料来源</td>
+</tr>
+<tr>
+<td>页脚</td>
+<td>日子寻常，三餐有味。</td>
+<td>保留图片性质和浏览器保存说明</td>
+</tr>
+</tbody>
+</table>
+<p><strong>怎么说话</strong>　家里人能看懂，操作结果要具体。空收藏写“碰到想做的菜，点一下爱心就记下了。”没有匹配写“这几样暂时凑不到一道菜，试试少选一种食材。”配“清空筛选”。存储失败要告诉人“这次的记录可能留不住”，不能显示已永久保存。做法、用量和安全提醒保持直白。</p>
+<p><strong>怎么设计</strong>　以下色值为实施建议。米白纸面 <span style="background:#FBF6EC;color:#302820;border:1px solid #D6C7B2;padding:2px 6px">#FBF6EC</span>，墨色标题 <span style="background:#302820;color:white;padding:2px 6px">#302820</span>，枣红操作 <span style="background:#8B3028;color:white;padding:2px 6px">#8B3028</span>，辅助文字 <span style="background:#685846;color:white;padding:2px 6px">#685846</span>。标题优先本机宋体，正文用系统黑体，配料与步骤建议至少 16px，行距约 1.7。状态用字形或文字辅助颜色，焦点清晰，主要触控区建议至少 44px。</p>
+<p><strong>照片与留白</strong>　同一排照片维持统一比例，保留锅边、碗沿和食材本色。优先窗边暖光、家常器皿、刚出锅的实拍。先沿用标明 AI 的示意图。仅用授权清楚、与菜相符的实拍逐步替换，记录作者、授权和原图来源。拒绝伪造实拍、虚构用户评价和空功能入口。</p>
+<p><a id="arch"></a></p>
+<h2>04　整体框架与数据流</h2>
+<pre><code class="language-text">本地编辑   配方 + 文化资料 + 视频索引 + 图片
+                ↓ 校验编号、字段、来源、图片
+构建       scripts/build.py → data/*.js
+                ↓
+阅读       index.html + styles.css + app.js
+             ├─ 搜索、详情、跟做、个人记录
+             └─ 点击后访问原站视频
+后续       本机相册与备份 → 自愿登录 → 个人同步
+                                     └─ 选取副本 → 单独授权好友
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>文件或数据</th>
+<th>谁维护、如何修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content/lu.json</code>、<code>chuan.json</code>、<code>yue.json</code></td>
+<td>三个批次均含苏菜，按 cuisine 判断菜系。文化资料在同目录 stories 系列</td>
+</tr>
+<tr>
+<td><code>content/films.json</code> 与 <code>assets/dishes/</code></td>
+<td>基线按菜名配对。构建按各菜系在影片表中的顺序生成编号，只在末尾追加，严禁重排</td>
+</tr>
+<tr>
+<td><code>content/batches/</code></td>
+<td>增量批次，已发现构建产物 catalog-extra.js。是否已接入须检查构建输出和页面加载</td>
+</tr>
+<tr>
+<td><code>data/recipes.js</code>、<code>data/videos.js</code></td>
+<td>由脚本生成，改源再构建。比较基线清单中的 ID、封面、视频关联</td>
+</tr>
+<tr>
+<td><code>index.html</code>、<code>app.js</code>、<code>styles.css</code>、<code>assets/ui/</code></td>
+<td>页面结构、检索与交互、样式、印章。保留本地双击和断网体验</td>
+</tr>
+<tr>
+<td>浏览器记录</td>
+<td>保留原键 <code>ziwei_gourmet_state_v1</code> 与菜号。改品牌不搬目录，不批量替换程序标识</td>
+</tr>
+<tr>
+<td><code>docs/</code>、<code>.handoff/</code>、<code>.collab/</code></td>
+<td>人读说明书、进度和证据、工单及归档。都不进入网站发布包</td>
+</tr>
+</tbody>
+</table>
+<h3>计划中的私人数据</h3>
+<ul>
+<li>现有记录继续使用浏览器本地存储。先做带格式版本的导出、预览和恢复。读取受限时明确提示，换目录、浏览器、设备或域名前先备份。详见 <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage">MDN 对本地文件存储差异的说明</a>。</li>
+<li>日记建议用 IndexedDB 保存文字和压缩图片。字段包括日记 ID、可空菜号、自填菜名、日期、心得、照片 ID、修改时间及版本。默认私密。建议每条最多 3 图，长边 1600px，压缩前后预览，去除定位信息。空间不足保留文字和原草稿。备份含清单、图片和校验值，恢复前检查损坏、重复和格式版本。</li>
+<li>云端按账户拆分个人记录、日记、照片和分享。收藏与评分按用户和菜号唯一，日记保留独立 ID。照片进私有存储，数据库只存对象标识。家庭限制先留本机。同步按版本检查冲突，保留本地副本，重复上传不重复建档。退出后切换账户不可继承前一人的缓存。</li>
+</ul>
+<p><a id="plan"></a></p>
+<h2>05　技术路径与后续改善</h2>
+<p><strong>沿用已下发的产品编号</strong>，避免两个 v1.4 同时开工。日记单列为建议增量，待排入后续工单。先用原生网页和 Python 构建，等多端需求明确再评估 Vue、TypeScript 或 PWA，避免改版牵动数据和部署。</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>要做什么</th>
+<th>交付证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1–A8 与产品 v1.3</td>
+<td>扩容、核实视频和来源、组合筛选、别名、计时和缺图检查</td>
+<td>各批新增、去重、实播、待核实数和失败样本</td>
+</tr>
+<tr>
+<td>产品 v1.4</td>
+<td>家庭厨房。按成员限制并集筛选，先复核 20 道家庭版候选</td>
+<td>虚拟成员的冲突、未知、清除及无结果用例</td>
+</tr>
+<tr>
+<td>产品 v1.5</td>
+<td>本机规则排餐，列出能做、缺一种、30 分钟内的菜，可锁定、换菜、扣库存</td>
+<td>七天三餐、锁定重排、菜篮子联动及刷新恢复</td>
+</tr>
+<tr>
+<td>T-012 暂存</td>
+<td>原总工单交付后换品牌，保留旧记录和菜库入口</td>
+<td>3 个宽度的首页、详情、空状态和旧数据回归</td>
+</tr>
+<tr>
+<td>J1 建议</td>
+<td>灶边小记。先让人记下一餐，补备份、还原和单张分享卡</td>
+<td>断网记菜、图文往返恢复、配额失败不丢字</td>
+</tr>
+<tr>
+<td>D1 至 D3 建议</td>
+<td>先分享菜谱网址，再按需接登录与私人同步，最后做好友定向分享</td>
+<td>执行下一节各阶段验收。暂缓公开动态流和小程序</td>
+</tr>
+</tbody>
+</table>
+<p><a id="ship"></a></p>
+<h2>06　部署与改善方案 · 分阶段交给反重力</h2>
+<p><strong>建议从分享一道菜开始。</strong> 朋友收到网址就能看做法。照片和心得可先做成本机生成的分享卡，发送前看清内容。确实需要换手机同步、撤回访问时，再开账户服务。下列为待授权方案，各阶段须另开单。</p>
+<h3>D0　本地准备</h3>
+<ol>
+<li>做一个只含运行必需文件的发布目录。按入口引用列出 HTML、CSS、JS、已审核静态数据及授权图片。排除源码资料、说明书、工单、测试、备份、日记、定位信息和任何凭证。建立文件清单、校验值、数据版本及前一个可用包。</li>
+<li>为菜谱增加按稳定编号打开的链接，如 <code>#dish=lu01</code>。复制链接只含公开菜号。无效编号落回列表并提示。离线包仍能双击打开。</li>
+<li>在本机用空白浏览器及虚拟记录演练从旧版导出到新版导入。验证离线、断链、重复导入、图片失败与旧收藏对应关系。未获发布许可前停在本地预览。</li>
+</ol>
+<h3>D1　朋友免登录查菜</h3>
+<ul>
+<li>首选候选为腾讯云开发 CloudBase 静态托管。使用已构建的发布目录，暂不启用私人云数据库、短信和服务器。先确定网址是否可以公开。知道链接就能读的静态页不能承担好友私密访问。</li>
+<li>上线前列出服务地域、域名归属、备案适用要求、HTTPS 证书、费用上限、内容授权和隐私告知。由负责人批准后再开通。按平台要求用自定义域名投入生产，预览地址只作测试。</li>
+<li>测试环境先放样例数据。验证手机浏览器和微信内打开、直接刷新菜品、返回、弱网、缓存更新及原站跳转。正式变更先存旧包，再传版本资源，最后切换入口。失败时恢复旧入口和对应数据，清缓存复测，保留用户记录。</li>
+</ul>
+<h3>D2　可选登录和跨设备同步</h3>
+<ul>
+<li>登录入口放在“备份与同步”。先用托管邮箱验证码，设发送频率和尝试上限。验证码错误、超时或取消时仍可查菜。以后再评估微信授权和短信的资质、维护与收费。</li>
+<li>候选组合为 CloudBase 身份认证、PostgreSQL 和私有对象存储。用经验证的用户身份决定归属，数据库和文件分别配置行级权限，默认拒绝。管理权限仅留服务端。选型时复核环境支持，不能把传统模式的规则直接套用到 PG。</li>
+<li>首次登录先展示本机与云端的数量、重复项和将上传的内容，用户选定后再合并。旧文件页和 HTTPS 站点通过备份文件迁移。断网暂存、重试去重、冲突可另存，未确认前保留本机副本。删除和导出覆盖图片与文字。回退时关闭同步并保留本地数据。</li>
+<li>验收用两个虚拟账户和一个访客。本人能恢复，另一账户和访客直接访问记录或图片都被拒绝。跨设备编辑有冲突提示，退出后不显示上一个账户的私密内容。完成一次隔离恢复演练再开放。</li>
+</ul>
+<h3>D3　朋友家的饭</h3>
+<p>先做一条日记的分享预览，用户逐项选择菜名、文字和照片，默认不带家庭资料或原图。导出的图片发出后无法收回，必须提前说明。需要可撤销访问时，再做受邀账户名单、到期时间、取消分享和短时图片地址。每次读取重新检查权限。撤销后拒绝新请求，已签发地址按设定短时失效。验证转发给未受邀者、过期、撤回及原文修改后副本的行为。</p>
+<h3>花费与日常维护</h3>
+<p>本地版不增加云服务费。上线预算按域名年费分摊、套餐、超出额度的流量和存储、验证码及备份逐项核价，区分首购和续费。举例，10 人每月各记 12 餐、每餐 2 张、每张 0.4 MB，每月新增约 96 MB，一年约 1.15 GB，未含缩略图、备份或下载流量。账单以开通当天报价为准。</p>
+<p>建议月预算达到 70% 时提醒，90% 时暂停新增大图并保留阅读和导出。每月检查费用、失效视频与授权清单。每次数据升级前备份并试恢复。发布人与回滚责任人由负责人指定。仅在家庭实际使用中出现明确需求时增加后台服务。</p>
+<p><strong>方案核对</strong>　2026-12-15，参考同一供应商的<a href="https://docs.cloudbase.net/hosting/quick-start">静态托管</a>、<a href="https://docs.cloudbase.net/service/introduce">域名与网络</a>、<a href="https://docs.cloudbase.net/http-api/auth/auth-send-verification">验证码</a>与<a href="https://docs.cloudbase.net/storage/security-rules">存储权限模式</a>。这些资料说明可选实现，尚未配置任何真实环境。</p>
+<p><a id="privacy"></a></p>
+<h2>07　安全、隐私与合规</h2>
+<p>只使用虚拟资料测试。未经授权不公开发布、不上传个人资料、不转存第三方视频。个人评分由使用者填写，品评写口感和成菜判断。外部资料和播放器按需联网，失效时保留文字做法。公开前逐项复核图片和引用许可。</p>
+<p>食谱为家庭烹饪参考。不得根据一道菜名推断适龄性或无过敏风险。家庭成员条件不全时只展示普通食谱，未复核的儿童调整版不上线。食安参考沿用原版 <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov</a> 与<a href="https://scjgj.gz.gov.cn/zwgk/rdhy/content/post_9260806.html">广州市市场监督管理局</a>记录，原查阅日为 2026-12-15。</p>
+<p><a id="qa"></a></p>
+<h2>08　怎样验收与回退</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>操作与预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>品牌</td>
+<td>320、390、1440px 检查标题、印章、题句、页脚、搜索提示和详情。页面无横向溢出，键盘可用</td>
+</tr>
+<tr>
+<td>做一顿饭</td>
+<td>搜“虾仁 鸡蛋”，切菜系和餐次，打开菜品，折叠故事，换人数，勾步骤，打分，收藏，刷新核对</td>
+</tr>
+<tr>
+<td>意外情况</td>
+<td>搜不存在的食材、模拟存储不可用、断网、缺图和视频不可达。有可操作的提示，清空后能继续</td>
+</tr>
+<tr>
+<td>保护旧数据</td>
+<td>在隔离测试副本放入虚拟旧记录，对比基线 80 个 ID、封面和视频映射，重新打开仍对应原菜</td>
+</tr>
+<tr>
+<td>新能力</td>
+<td>每项至少一条成功和一条异常测试。未通过单列原因、证据与下一步，按模块退回上一份已验证产物</td>
+</tr>
+<tr>
+<td>交付</td>
+<td>写明工单、变更清单、测试输出、截图路径、实测数量、未测项、恢复步骤。执行者提交证据，主驾驶独立复核后归档</td>
+</tr>
+</tbody>
+</table>
+<h3>已决定的取舍</h3>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>决策</th>
+<th>原因与备选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-15</td>
+<td>人间有味，保留本地路径和键名</td>
+<td>收藏与文件入口有关联，批量替换旧名有丢记录风险</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>先离线、后静态分享、再按需登录</td>
+<td>降低第一次使用的门槛，暂缓全量云化和强制注册</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>沿用原生页面</td>
+<td>借鉴 <a href="https://github.com/Anduin2017/HowToCook">HowToCook</a> 定量表达和 <a href="https://github.com/mealie-recipes/mealie">Mealie</a> 的家庭组织，先免去自建服务</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>鲁川粤苏为最初四类</td>
+<td>先覆盖地方早餐和家常做法，再扩展其他菜系，餐次可重叠</td>
+</tr>
+</tbody>
+</table>
+<p><a id="care"></a></p>
+<h2>09　后续修改与交接</h2>
+<p><strong>本轮只存方案</strong>　先完成在途工作。待交接后再合并本稿、校正相对链接、保留全部后续日志并导出项目最新版。以下流程从接手后启用。</p>
+<ol>
+<li><strong>接手</strong>　核对范围规则、两份状态账本、工单和工作区差异。只在自己的文件范围内串行修改。先确认上次保存的编号、当前文档版本和已归档证据，不覆盖在途工作。</li>
+<li><strong>修改</strong>　改名称或文案先对照第 03 节，再核对页面、动态提示、无障碍标签与印章。改菜只动源文件，运行构建并比对基线。改字段先定义默认值、兼容读取、恢复方式和异常测试。改登录或云存储须另列数据流与授权范围。</li>
+<li><strong>即时登记</strong>　开始一批、阶段变更、阻塞、测试完成时更新交接状态。每次方案或程序变动同批更新唯一源稿 <code>docs/人间有味说明书.md</code> 的相关章节、进度、日期和文档版本，日志最新在前。未验收的写“待验收”。禁止凭工单状态推断已上线。</li>
+<li><strong>同步阅读版</strong>　保存一版即运行下列导出命令。最新版路径固定，带号快照永久保留。版本冲突先核对并递增，不覆盖旧版。仅编辑 Markdown 不会触发当前导出器，未导出不能交单。页面已开时刷新。若需要持续预览，使用编辑器自带 Markdown 预览，预览时仍须正式导出。</li>
+<li><strong>交付</strong>　逐批核对最新版与快照一致、链接可开、历史未丢，附交接状态、实测截图和阻塞。运行项目门禁。主驾驶复核执行者改动后更新归档。部署另需负责人确认授权、花费和回退包。</li>
+</ol>
+<pre><code class="language-powershell"># 在项目根导出，每次修改说明书都运行
+uv run --offline --no-project --with markdown python scripts/export_docs.py
+
+# 菜库变更时先构建，程序变更后跑回归
+python -B scripts/build.py
+python -B -m unittest discover -s tests
+node --test tests/*.test.js
+git diff --check
+powershell -NoProfile -ExecutionPolicy Bypass -File &quot;E:\AI\Harness\harness.ps1&quot; gate .
+</code></pre>
+<p><strong>日志模板</strong>　文档版本、日期、工单、产品阶段、状态、修改原因、涉及文件、用户可见变化、迁移或回退办法、实测结果与证据、未解决项、接手人和下一步。产品阶段只在实际验收后更新。</p>
+<h3>待办与已知限制</h3>
+<ul>
+<li>旧版部分配方未逐道试做。份量换算只改清单，火候和用水还要结合锅具判断。</li>
+<li>80 条视频未全部实播验证，部分仅为相关技法。扩充时继续核实作品和授权。</li>
+<li>收藏、评分和步骤依赖本机环境。账户、好友访问、日记和跨端同步尚未上线。</li>
+<li>批次证据看 <code>.handoff/out/</code>，品牌草案看 <code>.handoff/tasks/人间有味/T-012.md</code>，激活后看 <code>.collab/tickets/</code>，完成后看同名归档。遇新版本以最新状态和实测文件为准。</li>
+</ul>
+<p><a id="log"></a></p>
+<h2>10　修改日志</h2>
+<h3>方案 v1.1 · 2026-12-15 · 方便手机阅读和接手</h3>
+<p>缩短页首标题，调整手机表格第一列，补齐交接顺序与品牌工单的本地链接。v1.0 快照保留。仅更新方案包，原任务照常进行。</p>
+<h3>方案 v1.0 · 2026-12-15 · 品牌与交接方案定稿</h3>
+<p>为方便家人和朋友一起用，确定“人间有味”和“小火慢炖，好友常来”。方案独立暂存，保留 v0.1 至 v1.4 日志和旧导出。补入 R01–R09、页面文案、数据关系、产品路线、低成本部署、隐私、验收与维护办法。T-012 未下发，原总工单交付后再接续。此版只变更文档与工单，无需迁移网站数据。在用说明见页首。下列历史记录取自编制时的主说明书，后续以项目最新记录为准。</p>
+<h3>v1.4 · 2026-12-15 · 完成 80 道起源、故事与品评验收归档</h3>
+<p>完成 <code>content/stories-{lu,chuan,yue}.json</code> 共 80 道历史渊源、街巷故事、感官品评与权威出处的构建校验与详情折叠面板接入，通过 1440px、390px、320px 真浏览器验收并固化 80 道基线清单。</p>
+<h3>v1.3 · 2026-12-15 · 补充起源、故事与品评的设计</h3>
+<p>原来的一段简介难以同时解释菜的来历、有趣的地方与辨别成菜好坏的办法。拟将这三部分置于同一阅读区，可收起后继续看配料和步骤。品评写感官观察，个人评分仍由使用者自己填写。</p>
+<h3>v1.2 · 2026-12-15 · 保留追加空间</h3>
+<p>构建时仍要求四个菜系的基础收录完整，允许追加新菜。用临时数据检验增补后旧菜编号与图片不变。正式交付仍为 80 道。</p>
+<h3>v1.1 · 2026-12-15 · 窄屏查菜与人数提示</h3>
+<p>缩短搜索示例，避免窄屏上被截断。改变人数时显示清单已换算的提示，提醒留意步骤中的基准用量。恢复默认人数后收起提示。</p>
+<h3>v1.0 · 2026-12-15 · 家庭版</h3>
+<p>合并三个批次的数据和本地配图。详情增加视频跳转、外部播放的备用检索、参考资料。完善多食材查找和小屏显示。新增构建脚本及异常输入测试。</p>
+<h3>v0.2 · 2026-12-15 · 接入真实菜谱前的检查</h3>
+<p>反重力完成首页、详情、人数换算与本地记录。9 项 Node 测试通过。按菜名筛除不相关的视频检索结果，将作品网页和本地生成的示意图分开管理，避免查菜依赖网络。新增数据构建和实菜联调工单。</p>
+<h3>v0.1 · 2026-12-15 · 确定本地路线</h3>
+<p>为家庭随时查菜确定双击入口、内容结构、分工和验收标准。</p>
+<p><a id="dishes"></a></p>
+<h2>附录　原总工单的 120 道候选与验收细则</h2>
+<p>为便于交接，随方案保存候选清单。实际已完成、替换及待核实情况以交付清单为准，不重复执行已验收内容。</p>
+<h4>A1 · 家常菜（24道）</h4>
+<p>番茄炒蛋、青椒土豆丝、醋溜白菜、蒜蓉西兰花、香菇青菜、蚝油杏鲍菇、清炒丝瓜、虾皮冬瓜、家常豆腐、肉末蒸蛋、洋葱炒牛肉、青椒肉丝、土豆烧鸡、胡萝卜炒鸡蛋、芹菜炒香干、玉米排骨汤、番茄牛腩、紫菜蛋花汤、冬瓜丸子汤、菌菇豆腐汤、冬瓜虾仁、蒸南瓜、香煎带鱼、葱油鸡腿。</p>
+<h4>A2 · 早餐与主食（16道）</h4>
+<p>葱油拌面、番茄鸡蛋面、青菜肉丝面、鲜肉小馄饨、韭菜鸡蛋水饺、鲜肉锅贴、葱花鸡蛋饼、蔬菜煎饼、牛肉馅饼、香菇青菜包、奶香馒头、葱油花卷、小米南瓜粥、山药大米粥、香菇鸡肉粥、杂粮饭团。</p>
+<h4>A3 · 点心（16道）</h4>
+<p>红糖发糕、马蹄糕、萝卜糕、绿豆糕、核桃酥、蛋黄酥、葡式蛋挞、奶黄包、黑芝麻汤圆、酒酿小圆子、桂花糖芋苗、赤豆元宵、桂花糯米藕、芋圆烧仙草、杨枝甘露、芒果班戟。</p>
+<h4>A4 · 饮品（16道）</h4>
+<p>原味豆浆、黑豆浆、玉米汁、南瓜小米糊、燕麦奶昔、香蕉牛奶、草莓酸奶饮、芒果酸奶饮、牛油果牛奶、西瓜汁、黄瓜柠檬水、百香果柠檬饮、酸梅汤、鲜橙气泡水、桂花乌龙茶、港式奶茶。</p>
+<h4>A5 · 浙菜（12道）</h4>
+<p>东坡肉、西湖醋鱼、龙井虾仁、宋嫂鱼羹、干炸响铃、油焖春笋、雪菜大黄鱼、宁波年糕汤、杭州片儿川、西湖莼菜汤、葱包桧、绍兴醉鸡。</p>
+<h4>A6 · 闽菜（12道）</h4>
+<p>荔枝肉、福州鱼丸、福州肉燕、厦门沙茶面、海蛎煎、扁肉、拌面（沙县）、泉州面线糊、姜母鸭、同安封肉、芋泥、花生汤。</p>
+<h4>A7 · 湘菜（12道）</h4>
+<p>剁椒鱼头、辣椒炒肉、小炒黄牛肉、农家一碗香、口味虾、湘西外婆菜炒蛋、擂辣椒皮蛋、香干炒肉、砂锅鱼杂、永州血鸭、浏阳蒸菜（豆豉蒸肉）、长沙米粉。</p>
+<h4>A8 · 徽菜（12道）</h4>
+<p>徽州臭鳜鱼、毛豆腐、胡适一品锅、问政山笋、黄山炖鸽、徽州刀板香、绩溪挞馃、黄山烧饼、徽州蒸鸡、徽州苞芦馃、徽州桃脂烧肉、祁门中和汤。</p>
+<h3>每批入库标准</h3>
+<ul>
+<li>先验证 A1 前两道可以从源数据构建、离线检索和显示详情，再批量录入。每道有唯一编号、别名、餐次、份数、总耗时、分量与单位、步骤、火候、熟度、失败补救、吃法、历史、故事、感官品评、资料链接、示意图和对应视频作品。饮品另列成品毫升、杯数、冷热、额外加糖与咖啡因状态，未知就标未知。点心列件数、模具或设备、醒发和烘烤条件。不要用同一个模板套写。</li>
+<li>来源优先地方志、非遗、博物馆、权威媒体及原作者，附原始链接和核对日期。无独立起源记载时讲地区或工艺背景，传说明示。个人评分必须来自用户。食品安全信息核对权威来源，不做功效宣传。酒、茶、整粒坚果等条目不自动推荐给儿童。</li>
+<li>视频保留作者、标题、原站作品地址和备用检索。分清“与本菜一致”“相关技法”“待核验”。实际播放与检索到标题分开记录。禁止虚构链接、用搜索结果冒充视频、未经许可搬运视频。图片自有、授权或明确标注为 AI 示意。受限资源放待核验清单，不阻断其余批次，不计入已完整验收数。</li>
+</ul>
+<h3>第二阶段 · 产品 v1.3 菜谱品质</h3>
+<p>全库复查重复项、用量与步骤一致性、出处、图菜对应、播放器和失效回退。按做菜时间、菜系、类型、餐次与手头食材组合检索。补全常用别名。保留离线双击入口。实测“西红柿 鸡蛋”“早餐＋主食”“饮品＋无额外加糖”“点心＋不用烤箱”“湘菜＋晚餐”。用实际数字交付作品链接数、能播放数、待复核数和缺图数。优先替换近似视频。</p>
+<h3>第三阶段 · 产品 v1.4 家庭厨房</h3>
+<p>在本机自愿填写成员口味、忌口、过敏原和儿童进食阶段。先排除明确禁忌，再考虑偏好。共同用餐按所有成员的限制求并集，食材不明时提示人工核对，不能宣称无过敏原。儿童资料缺失时不默认适龄，未知年龄不妨碍普通食谱使用。参考现行权威喂养资料并附出处，逐道人工核对后再开放儿童调整版。首批优先20道常做菜，显示同锅何时分出、去刺去骨、质地和调味处理。保存到本机并可清除。用虚拟成员测试，不写入真实家庭资料。</p>
+<h3>第四阶段 · 产品 v1.5 智能配餐</h3>
+<p>用本地规则实现，默认不依赖云模型。输入食材与可选数量，列出现在能做、缺一种、30分钟内三组。常备调料由用户勾选。按人数、可用时间和成员限制生成一天或七天早中晚餐，可锁定、单独换菜、避免连续重复。购物清单按用量合并并扣减库存，不能换算的单位分列。无可选菜时明确缺口，不放宽过敏与忌口。饮品和甜点仅为搭配。实测锁定后重排、换菜联动、库存扣减、无结果和刷新恢复。</p><p class="meta">导出版本 v1.1 · 2026-12-15</p></main></body></html>

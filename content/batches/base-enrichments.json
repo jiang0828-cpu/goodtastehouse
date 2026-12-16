@@ -1,0 +1,500 @@
+{
+  "chuan01": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue02": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su03": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "lu06": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue15": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "su02": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu01": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan15": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "yue01": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su01": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu07": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan02": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue03": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su05": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu02": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan03": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue06": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su04": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu03": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan16": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "yue04": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "su06": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu15": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "chuan04": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue05": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su14": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "lu04": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan05": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue16": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "su07": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu05": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan17": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "yue07": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su08": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu16": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "chuan06": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue08": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su15": {
+    "categories": [
+      "地方菜",
+      "汤羹"
+    ]
+  },
+  "lu08": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan07": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue17": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 16,
+      "equipment": "蒸锅、蒸笼",
+      "usesOven": false,
+      "proofing": "澄面烫熟揉匀盖湿布静置5分钟",
+      "baking": "无需烤箱；沸水上屉大火蒸约6分钟至皮呈半透明"
+    }
+  },
+  "su09": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu09": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "chuan18": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "yue09": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su10": {
+    "categories": [
+      "地方菜",
+      "汤羹"
+    ]
+  },
+  "lu17": {
+    "categories": [
+      "地方菜",
+      "主食",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 8,
+      "equipment": "平底锅、烤箱",
+      "usesOven": true,
+      "proofing": "软面团常温醒面30分钟",
+      "baking": "平底锅两面各烙3分钟后，190℃烤箱中层烤12分钟"
+    }
+  },
+  "chuan08": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue10": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su16": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "lu10": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan09": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue18": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 10,
+      "equipment": "蒸锅、蒸笼",
+      "usesOven": false,
+      "proofing": "发面团醒发60分钟，包好二次醒发15分钟",
+      "baking": "无需烤箱；沸水上屉旺火蒸14分钟自然开花"
+    }
+  },
+  "su11": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu11": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan19": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "yue11": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su12": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu18": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "chuan10": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue12": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "su17": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 16,
+      "equipment": "蒸锅、小笼屉",
+      "usesOven": false,
+      "proofing": "冷水面团醒面30分钟增强筋性",
+      "baking": "无需烤箱；沸水上屉旺火蒸8分钟即熟"
+    }
+  },
+  "lu12": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan11": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue19": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "su13": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "lu13": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "chuan20": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 10,
+      "equipment": "小平底不粘锅或铜锅",
+      "usesOven": false,
+      "proofing": "酵母面糊温暖处发酵约45分钟起细泡",
+      "baking": "无需烤箱；小火单面烘烙约90秒至边缘酥脆对折"
+    }
+  },
+  "yue13": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "su18": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 12,
+      "equipment": "蒸锅、铺布蒸屉",
+      "usesOven": false,
+      "proofing": "酵面发酵约60分钟，折叠成型后醒15分钟",
+      "baking": "无需烤箱；沸水上屉旺火足汽蒸25分钟"
+    }
+  },
+  "lu19": {
+    "categories": [
+      "地方菜",
+      "主食",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 8,
+      "equipment": "平底锅、烤箱",
+      "usesOven": true,
+      "proofing": "软面团盖严醒面30分钟",
+      "baking": "平底锅两面各烙3分钟后，200℃烤箱中层烤16分钟"
+    }
+  },
+  "chuan12": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue14": {
+    "categories": [
+      "地方菜",
+      "汤羹"
+    ]
+  },
+  "su19": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 10,
+      "equipment": "蒸锅、蒸笼",
+      "usesOven": false,
+      "proofing": "酵母面团一次发酵60分钟，包馅后醒20分钟",
+      "baking": "无需烤箱；沸水上屉中大火蒸18分钟焖3分钟"
+    }
+  },
+  "lu14": {
+    "categories": [
+      "地方菜",
+      "汤羹"
+    ]
+  },
+  "chuan13": {
+    "categories": [
+      "地方菜"
+    ]
+  },
+  "yue20": {
+    "categories": [
+      "地方菜",
+      "点心"
+    ],
+    "pastryMeta": {
+      "pieces": 2,
+      "equipment": "蒸锅、耐热瓷碗",
+      "usesOven": false,
+      "proofing": "热牛奶静置晾凉结第一层奶皮",
+      "baking": "无需烤箱；覆膜扎孔沸水中小火蒸12分钟焖5分钟"
+    }
+  },
+  "su20": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "lu20": {
+    "categories": [
+      "地方菜",
+      "主食"
+    ]
+  },
+  "chuan14": {
+    "categories": [
+      "地方菜",
+      "汤羹"
+    ]
+  }
+}

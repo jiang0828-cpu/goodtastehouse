@@ -1,0 +1,57 @@
+name: CI & Auto Deploy to Aliyun ECS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Node & Python Verification Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run 39 Node frontend & data contract tests
+        run: node --test tests/*.test.js
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend test dependencies
+        run: pip install -r backend/requirements.txt httpx
+
+      - name: Run 23 Python backend, security & release tests
+        run: python -B -m unittest discover -s tests -v
+
+  deploy:
+    name: Pull & Publish on Aliyun ECS (when SSH secrets configured)
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    env:
+      ECS_HOST: ${{ secrets.ECS_HOST }}
+      ECS_USER: ${{ secrets.ECS_USER }}
+      ECS_SSH_KEY: ${{ secrets.ECS_SSH_KEY }}
+    steps:
+      - name: Trigger git_pull_and_deploy.sh over SSH if secrets exist
+        run: |
+          if [ -z "${ECS_HOST}" ] || [ -z "${ECS_SSH_KEY}" ]; then
+            echo "提示：未配置 GitHub Actions ECS_HOST / ECS_SSH_KEY 密钥，跳过云端推送触发（可使用本地 scripts/publish.ps1 一键推送并发布，或在 GitHub Settings -> Secrets and variables -> Actions 中配置 ECS_HOST / ECS_USER / ECS_SSH_KEY 开启纯云端自动发布）。"
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "${ECS_SSH_KEY}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "${ECS_HOST}" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/id_deploy "${ECS_USER:-root}@${ECS_HOST}" "bash /opt/renjian-youwei/deploy/scripts/git_pull_and_deploy.sh main"
+          rm -f ~/.ssh/id_deploy

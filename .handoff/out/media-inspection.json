@@ -1,0 +1,23 @@
+{
+  "inspectedAt": "2026-12-16T06:10:34.628058+00:00",
+  "totalRecipes": 230,
+  "images": {
+    "validWebpCount": 230,
+    "invalidOrMissing": [],
+    "aiSchematicAttributedCount": 230,
+    "licensedRealPhotoCount": 0
+  },
+  "videos": {
+    "bilibiliWorkUrls": 225,
+    "cctvWorkUrls": 2,
+    "totalVerifiedWorkUrls": 227,
+    "pendingReviewCount": 3,
+    "pendingDishes": [
+      "hui10:徽州苞芦馃",
+      "hui11:徽州桃脂烧肉",
+      "hui12:祁门中和汤"
+    ],
+    "duplicateUrls": [],
+    "onlinePlaybackVerifiedCount": 0
+  }
+}

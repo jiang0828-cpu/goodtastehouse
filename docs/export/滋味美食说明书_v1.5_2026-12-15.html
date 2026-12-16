@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>滋味美食 · 程序说明书 v1.5</title><style>
+:root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
+--accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:16px/1.75 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;color:var(--accent);border-bottom:3px solid var(--accent2);padding-bottom:10px}
+h2{font-size:22px;color:var(--accent);margin-top:44px;padding-left:12px;border-left:5px solid var(--accent2)}
+h3{font-size:18px;color:var(--accent2);margin-top:28px}
+a{color:var(--accent)}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1b3152;color:var(--accent);white-space:nowrap}
+tr:nth-child(even) td{background:var(--panel)}
+code{background:#0a1220;border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+font-family:Consolas,monospace;font-size:14px;color:var(--code)}
+pre{background:#0a1220;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;color:var(--text)}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--accent);background:var(--panel);
+color:var(--muted)}
+.meta{color:var(--muted);font-size:13px;margin-top:40px;text-align:center}
+@media print{body{background:#fff;color:#000}h1,h2,th{color:#0b4f8a}
+tr:nth-child(even) td{background:#f3f6fa}pre,code{background:#f6f8fa;color:#000}}
+</style></head><body><main><h1>滋味美食 · 程序说明书</h1>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文档版本</td>
+<td>v1.5</td>
+</tr>
+<tr>
+<td>最后更新</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td>当前阶段</td>
+<td>200 道食谱扩容与产品 v1.3 / v1.4 / v1.5 本地交付</td>
+</tr>
+</tbody>
+</table>
+<h2>1. 初衷与原则</h2>
+<p>家里有什么就从什么开始找，选好一道菜，能直接看定量用料、下锅顺序、火候熟度、失败补救和佐餐吃法。将日常家常菜、快手早餐主食、点心饮品与八大地方风味放在一处，所有收录数与核验状态均从源数据自动统计，完全支持断网双击使用。</p>
+<h2>2. 功能</h2>
+<p>双击项目根目录的 <code>index.html</code> 即可离线使用。顶部可在「食单检索」「家庭厨房」「智能配餐」三大分区切换：
+- 在「食单检索」输入“西红柿 鸡蛋”或点选“早餐＋主食”“饮品＋无额外加糖”“点心＋不用烤箱”“湘菜＋晚餐”等组合条件，快速定位今日菜式；点开详情可调人数换算备料、勾选步骤、折叠阅读起源故事与感官品评。
+- 在「家庭厨房」可自愿于本机登记同桌成员（支持虚拟代称）的过敏原、忌口、口味偏好与儿童进食阶段，系统按在席成员限制求并集，先排除明确禁忌再按偏好排序，并在 23 道常做家常菜详情内展示逐道人工核对的“儿童同锅分餐调整版”。
+- 在「智能配餐」输入手头现有食材与可选数量（如 <code>番茄 500克, 鸡蛋 6个</code>），即刻列出“现在能做 / 只缺一种 / 30分钟内快手”三组；可生成 1 天或 7 天早中晚餐排餐表，支持单餐锁定后重排、单独换菜、防连续重复，以及自动扣减库存、异单位分列的合并采购清单。</p>
+<table>
+<thead>
+<tr>
+<th>功能模块</th>
+<th>使用方式与核心规则</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>食单检索（产品 v1.3）</td>
+<td>按菜名、别名、多食材同义词、菜系（家常+八大菜系）、类型（家常菜/地方菜/主食/汤羹/点心/饮品）、三餐、耗时、无额外加糖、不用烤箱组合检索</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>定量烹饪与品评</td>
+<td>查看定量配料（随人数换算）、分步勾选、火候与熟度、失败补救、饮品/点心规格、起源故事与感官品评及权威出处</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>家庭厨房（产品 v1.4）</td>
+<td>本机保存成员过敏原、忌口、偏好与儿童阶段；并集排除禁忌，复合调料提示人工核对，23 道常做菜提供儿童同锅分餐卡，支持一键清除</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>智能配餐（产品 v1.5）</td>
+<td>纯本地规则引擎实现三组冰箱凑菜、常备调料勾选、1/7 天三餐排餐（饮品点心仅作搭配）、锁定重排、换菜联动与扣减库存采购单</td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>我的厨房</td>
+<td>收藏夹筛选、个人五星评分与做菜步骤进度本机持久化</td>
+<td>已实现</td>
+</tr>
+</tbody>
+</table>
+<p>当前全库共收录 <strong>200 道独立食谱</strong>（原 80 道鲁、川、粤、苏基线编号与封面保持不变，新增 <code>A1</code> 家常菜 24 道、<code>A2</code> 早餐与主食 16 道、<code>A3</code> 点心 16 道、<code>A4</code> 饮品 16 道、<code>A5</code> 浙菜 12 道、<code>A6</code> 闽菜 12 道、<code>A7</code> 湘菜 12 道、<code>A8</code> 徽菜 12 道，共 120 道）：
+- <strong>按菜系分布</strong>：家常 48 道、粤菜 25 道、苏菜 23 道、鲁菜 20 道、川菜 20 道、浙菜 12 道、闽菜 12 道、湘菜 12 道、徽菜 12 道，另有不强挂地方菜系的饮品 16 道。
+- <strong>按类型分布</strong>（可跨类型展示，总菜数只计一次）：地方菜 128 道、主食 49 道、家常菜 30 道、点心 29 道、饮品 16 道、汤羹 13 道。
+- <strong>图片与视频核验实数</strong>：本地 WebP 示意图 <strong>200 张（缺图 0 张）</strong>；视频索引共 <strong>200 条</strong>，已关联核实标题的原站作品链接 <strong>197 条</strong>（含 195 条哔哩哔哩 BV 作品、2 条央视网节目；其中 <strong>187 条“与本菜一致”</strong>、<strong>10 条“相关技法”</strong>），受当前终端网络环境直连原站超时限制<strong>实际播放核实 0 条</strong>；剩余 <strong>3 条徽州地方风味（徽州苞芦馃、徽州桃脂烧肉、祁门中和汤）</strong> 归入 <code>.handoff/out/pending-verification.json</code> 待核验清单，前端自动隐藏空直达链接并提供原站同名检索回退。</p>
+<h2>3. 架构</h2>
+<p>浏览器直接双击打开 <code>index.html</code> → 静态读取 <code>data/recipes.js</code>、<code>data/videos.js</code> 并按需离线加载同目录增量包 <code>data/catalog-extra.js</code> → 本地内存合并 200 道食谱、分类补充与儿童分餐指引 → 检索、家庭禁忌评估、排餐运算与本机 <code>localStorage</code> 存储。外部视频与参考网页仅在用户主动点击时按需连接。</p>
+<ul>
+<li><strong>基线数据层（冻结 ID 防错位）</strong>：<code>content/lu.json</code>、<code>content/chuan.json</code>、<code>content/yue.json</code>、<code>content/stories-{lu,chuan,yue}.json</code> 与 <code>content/films.json</code> 保持原 80 道基线结构与编号（<code>lu01..20</code>、<code>chuan01..20</code>、<code>yue01..20</code>、<code>su01..20</code>），确保升级后用户原有的收藏、评分和步骤勾选仍精确对应同一道菜；基线快照固化于 <code>.handoff/out/baseline-80-manifest.json</code>。</li>
+<li><strong>增量批次层（<code>A1</code>–<code>A8</code> 与扩展元数据）</strong>：<code>content/batches/a1.json</code> 至 <code>a8.json</code> 存放 120 道新增配方（含火候、熟度、失败补救、核对日期，以及饮品毫升/杯数/冷热/额外加糖/咖啡因 <code>drinkMeta</code>、点心件数/设备/醒发/烘烤 <code>pastryMeta</code>）；<code>stories-a1.json</code> 至 <code>stories-a8.json</code> 存放对应历史、故事、感官品评与出处；<code>films-extra.json</code> 存放增量视频核验记录；<code>base-enrichments.json</code> 为原 80 道补充多维类型与点心烘烤属性；<code>child-guides.json</code> 存放 23 道人工核对的儿童同锅分餐指引。</li>
+<li><strong>构建与核验账本</strong>：<code>scripts/build.py</code> 交叉校验全部 200 道无重名、无重复编号、无别名撞名、无重复视频链接及本地图片存在性，生成 <code>data/recipes.js</code>、<code>data/videos.js</code>、<code>data/catalog-extra.js</code>，并输出统计账本 <code>.handoff/out/catalog-verification.json</code> 与待核验清单 <code>.handoff/out/pending-verification.json</code>。</li>
+<li><strong>前端应用与样式</strong>：<code>index.html</code>、<code>app.js</code>、<code>styles.css</code> 纯原生实现，无任何第三方前端框架、无远程字体或外部脚本依赖。图片统一存放在 <code>assets/dishes/*.webp</code>（均显式标注“AI 示意图”）。</li>
+</ul>
+<h2>4. 技术路径</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>方案与原因</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0–M2</td>
+<td>原生离线网页 + 80 道鲁川粤苏家庭定量食谱、历史故事与感官品评</td>
+<td><code>T-001</code> 至 <code>T-011</code> 全部测试与三视口验收归档</td>
+</tr>
+<tr>
+<td>第一阶段（扩容）</td>
+<td>基线不重排、增量独立分批（<code>A1</code>–<code>A8</code> 共 120 道）构建合并，兼顾原 80 道回归快照与 200 道全量扩展</td>
+<td>200 道构建零缺图，新旧收藏与评分无错位</td>
+</tr>
+<tr>
+<td>产品 v1.3</td>
+<td>全库一致性复查 + 菜系/类型/餐次/耗时/无额外加糖/不用烤箱与多食材同义词检索</td>
+<td>5 组必测查询与断网回退全部实测通过</td>
+</tr>
+<tr>
+<td>产品 v1.4</td>
+<td>本机自愿存储的家庭禁忌并集过滤引擎 + 23 道权威指南出处的儿童同锅分餐卡</td>
+<td>虚拟成员并集排除、未知月龄不默认适龄、一键清除通过</td>
+</tr>
+<tr>
+<td>产品 v1.5</td>
+<td>纯本地确定性规则排餐与库存扣减采购单（同单位可换算扣减，异单位分列，无结果明示缺口不放宽禁忌）</td>
+<td>锁定重排、单餐换菜、库存扣减、无结果缺口、刷新恢复通过</td>
+</tr>
+</tbody>
+</table>
+<p>Codex 负责规划与拆单，Antigravity 负责全流程实施、数据核验、自动化测试、浏览器实测与交付。</p>
+<h2>5. 安全、隐私与合规</h2>
+<ul>
+<li><strong>零数据上传与隐私保护</strong>：不设后端、不采集或上传任何家庭成员资料，产品代码、数据及测试中均不包含任何真实个人或家庭隐私（自动化与浏览器验收全程使用虚拟成员并在验收后清空）。所有本机记录均可随时一键清除。</li>
+<li><strong>过敏原与儿童喂养安全边界</strong>：系统在共同用餐时按所有在席成员的过敏原与忌口求并集严格排除；遇到蚝油、豆瓣酱、沙茶酱、市售半成品等复合配料时显式提示人工核对实物配料表，<strong>绝不宣称任何食谱“无过敏原”</strong>。儿童进食阶段未填写时绝不默认适龄，同时不影响普通食谱正常查阅；含酒类/酒酿、茶/咖啡因、整粒坚果及 1 岁内蜂蜜的食谱不自动推荐给儿童。</li>
+<li><strong>权威参考资料</strong>：儿童同锅分餐指引逐道人工核对并标注出处，参考国家卫生健康委《婴幼儿辅食添加营养指南》（<code>WS/T 678—2020</code>）、国家卫生健康委办公厅《婴幼儿喂养健康教育核心信息》及中国营养学会《中国居民膳食指南（2022）·7～24月龄婴幼儿喂养指南》；食品安全中心温度参考 <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">FoodSafety.gov 食物中心温度表</a> 与 <a href="https://scjgj.gz.gov.cn/zwgk/rdhy/content/post_9260806.html">广州市市场监督管理局五指毛桃消费提醒</a>。不做任何医疗或保健功效宣传。</li>
+<li><strong>版权与媒体合规</strong>：不转存或搬运第三方视频，不虚构视频地址，不用搜索结果页冒充作品页；菜品配图均为自有 AI 生成示意图并在卡片与详情页醒目标注。</li>
+</ul>
+<h2>6. 关键决策记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>决策</th>
+<th>原因与备选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-15</td>
+<td>选择借鉴改造</td>
+<td>参考 <a href="https://github.com/Anduin2017/HowToCook">HowToCook</a> 的定量表达及 <a href="https://github.com/mealie-recipes/mealie">Mealie</a> 的家庭组织方式，独立实现纯本地中文检索与规则配餐，省去容器服务部署维护成本。</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>基线冻结 + <code>data/catalog-extra.js</code> 增量合并</td>
+<td>保持原 80 道 <code>data/recipes.js</code> 与 <code>data/videos.js</code> 编号顺序零改动，既保护用户已存收藏/评分不发生移位，又完全兼容既有 80 道基线快照测试。</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>菜系、类型、餐次三轴解耦</td>
+<td>饮品不强挂地方菜系；一道菜可同时归属“地方菜＋主食”或“家常菜＋汤羹”，总菜数去重只算一次，解决日常多场景找菜痛点。</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>视频核验分级与诚实待核验机制</td>
+<td>区分“与本菜一致”“相关技法”“待核验”，并将“标题核实”与“实际播放核实”分开登记；对暂未获取可靠独立 BV 的 3 道徽州地方菜坦诚归入待核验清单并提供备用检索，杜绝编造链接。</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>纯本地确定性规则引擎实现 v1.5 配餐</td>
+<td>不依赖云端大模型或付费 API，离线毫秒级响应，确保过敏原与忌口红线 100% 确定性执行、无幻觉放宽，且对“个”与“克”等异单位诚实分列。</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 更改日志</h2>
+<h3>v1.5 · 2026-12-15 · 扩充至 200 道食谱并交付产品 v1.3、v1.4、v1.5</h3>
+<ol>
+<li>完成 <code>A1</code>（家常 24 道）、<code>A2</code>（早餐主食 16 道）、<code>A3</code>（点心 16 道）、<code>A4</code>（饮品 16 道）、<code>A5</code>（浙菜 12 道）、<code>A6</code>（闽菜 12 道）、<code>A7</code>（湘菜 12 道）、<code>A8</code>（徽菜 12 道）共 120 道食谱、文化品评、200 张本地 WebP 示意图及视频核验账本入库，总食谱达 200 道且原 80 道 ID 零变动。</li>
+<li>上线产品 <code>v1.3</code> 多维组合筛选（菜系、类型、三餐、耗时、无额外加糖、不用烤箱、全角加号与多食材同义词检索）及火候熟度、失败补救、饮品/点心专项规格卡片。</li>
+<li>上线产品 <code>v1.4</code> 家庭厨房（本机成员过敏原与忌口并集排除、偏好加分排序、复合调料人工核对提醒、儿童安全红线拦截及 23 道常做菜同锅分餐卡）。</li>
+<li>上线产品 <code>v1.5</code> 智能配餐（手头食材三组即时凑菜、常备调料勾选、1/7 天早中晚规则排餐、单餐锁定重排、单独换菜、库存自动扣减与异单位分列采购单、无可选菜缺口明示及刷新恢复）。</li>
+<li>通过 10 项 Python 测试、18 项 Node 测试，以及 Chromium 真浏览器断网模式下 1440px、390px、320px 全流程实测截图验收。</li>
+</ol>
+<h3>v1.4 · 2026-12-15 · 完成 80 道起源、故事与品评验收归档</h3>
+<p>完成 <code>content/stories-{lu,chuan,yue}.json</code> 共 80 道历史渊源、街巷故事、感官品评与权威出处的构建校验与详情折叠面板接入，通过 1440px、390px、320px 真浏览器验收并固化 80 道基线清单。</p>
+<h3>v1.3 · 2026-12-15 · 补充起源、故事与品评的设计</h3>
+<p>原来的一段简介难以同时解释菜的来历、有趣的地方与辨别成菜好坏的办法。拟将这三部分置于同一阅读区，可收起后继续看配料和步骤。品评写感官观察，个人评分仍由使用者自己填写。</p>
+<h3>v1.2 · 2026-12-15 · 保留追加空间</h3>
+<p>构建时仍要求四个菜系的基础收录完整，允许追加新菜。用临时数据检验增补后旧菜编号与图片不变。正式交付仍为 80 道。</p>
+<h3>v1.1 · 2026-12-15 · 窄屏查菜与人数提示</h3>
+<p>缩短搜索示例，避免窄屏上被截断。改变人数时显示清单已换算的提示，提醒留意步骤中的基准用量。恢复默认人数后收起提示。</p>
+<h3>v1.0 · 2026-12-15 · 家庭版</h3>
+<p>合并三个批次的数据和本地配图。详情增加视频跳转、外部播放的备用检索、参考资料。完善多食材查找和小屏显示。新增构建脚本及异常输入测试。</p>
+<h3>v0.2 · 2026-12-15 · 接入真实菜谱前的检查</h3>
+<p>反重力完成首页、详情、人数换算与本地记录。9 项 Node 测试通过。按菜名筛除不相关的视频检索结果，将作品网页和本地生成的示意图分开管理，避免查菜依赖网络。新增数据构建和实菜联调工单。</p>
+<h3>v0.1 · 2026-12-15 · 确定本地路线</h3>
+<p>为家庭随时查菜确定双击入口、内容结构、分工和验收标准。</p>
+<h2>8. 文档维护方式</h2>
+<p>继续增补食谱时，保持 <code>content/{lu,chuan,yue}.json</code> 与 <code>content/films.json</code> 原 80 道顺序不变；在 <code>content/batches/</code> 下按批次结构新增唯一编号配方、配套 <code>stories-*.json</code>、<code>films-extra.json</code> 记录及 <code>assets/dishes/&lt;id&gt;.webp</code> 本地示意图。切勿重排既有编号，以免影响用户本机已保存的收藏、评分和排餐锁定记录。</p>
+<p>每次更新配方、视频索引或前端逻辑后，在项目根目录依次运行构建、自动化测试与说明书导出：</p>
+<pre><code class="language-powershell">python -B scripts/build.py
+python -B -m unittest discover -s tests -v
+node --test tests/culture.test.js tests/kitchen.test.js tests/ui.test.js tests/v13_v14_v15.test.js
+uv run --no-project --with markdown python scripts/export_docs.py
+</code></pre>
+<p>修改方案或程序时同步更新本说明书对应章节与更改日志，从 <code>docs/export/</code> 磁盘最新版本递增 <code>文档版本</code>，严禁覆盖历史版本 HTML。</p>
+<h2>9. 待办与风险</h2>
+<ul>
+<li><strong>配方实操差异</strong>：200 道家庭定量配方依据权威烹饪资料与实操逻辑整理，尚未逐道线下实炒复核。人数换算仅线性调整备料清单，步骤叙述中的基准数字与火候时间仍需结合家中灶具火力及锅具大小灵活微调。</li>
+<li><strong>视频播放与待核验条目</strong>：受本机当前执行环境直连哔哩哔哩/央视网超时限制，197 条已核实标题与作品地址的视频尚未逐条完成在线嵌入式实际播放核验（<code>playbackVerified: 0</code>）；另有 3 道徽州地方传统菜（<code>徽州苞芦馃</code>、<code>徽州桃脂烧肉</code>、<code>祁门中和汤</code>）暂列于 <code>.handoff/out/pending-verification.json</code> 待后续联网人工补录精准作品页。外部平台限流或下架时，均可使用详情页内的「原站直达」或「同名检索」回退。</li>
+<li><strong>过敏原与个体发育差异</strong>：市售酱料与半成品不同品牌配料存在差异，系统仅做规则初筛与风险提醒，不可替代实物标签核对或医疗建议；儿童同锅分餐目前首批开放 23 道常做菜，其余菜品仍需家长人工去骨去刺与减盐。</li>
+<li><strong>本机存储边界</strong>：收藏、评分、步骤进度、家庭厨房成员及排餐库存仅保存在当前浏览器的 <code>localStorage</code> 中，更换浏览器、移动目录路径或清理浏览器站点数据会导致记录重置，暂不设跨设备同步。</li>
+</ul><p class="meta">导出版本 v1.5 · 2026-12-15</p></main></body></html>

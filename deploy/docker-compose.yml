@@ -1,0 +1,73 @@
+name: renjian-youwei
+
+# ============================================================================
+# 人间有味 · 阿里云 ECS 隔离容器编排（主方案：Cloudflare Tunnel 零公网端口暴露）
+# - 所有容器、网络、数据卷均以 renjian_youwei_* 独立命名，绝不触碰宿主机已有网站/数据库/80/443
+# - 宿主机仅在 127.0.0.1:${RENJIAN_LOCAL_PORT:-18920} 暴露本机回环健康检查端口
+# ============================================================================
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    image: renjian-youwei-api:${RENJIAN_APP_VERSION:-2.7.12}
+    container_name: renjian_youwei_api
+    restart: unless-stopped
+    environment:
+      RENJIAN_APP_VERSION: ${RENJIAN_APP_VERSION:-2.7.12}
+      RENJIAN_DATA_VERSION: ${RENJIAN_DATA_VERSION:-recipes-230-v2}
+      RENJIAN_BUILD_ID: ${RENJIAN_BUILD_ID:-20261216-v2.7.12}
+      RENJIAN_DATA_DIR: /data
+      RENJIAN_STATIC_DIR: /static_site
+      RENJIAN_SESSION_COOKIE: ${RENJIAN_SESSION_COOKIE:-renjian_sid}
+      RENJIAN_SESSION_TTL_DAYS: ${RENJIAN_SESSION_TTL_DAYS:-30}
+      RENJIAN_COOKIE_SECURE: ${RENJIAN_COOKIE_SECURE:-auto}
+      RENJIAN_MAX_PHOTO_MB: ${RENJIAN_MAX_PHOTO_MB:-5}
+      RENJIAN_MAX_PHOTOS_PER_ENTRY: ${RENJIAN_MAX_PHOTOS_PER_ENTRY:-3}
+      RENJIAN_LOGIN_RATE_LIMIT: ${RENJIAN_LOGIN_RATE_LIMIT:-12}
+    volumes:
+      - ./runtime_data:/data
+      - ./releases/current:/static_site:ro
+    networks:
+      - renjian_youwei_net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: renjian_youwei_nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RENJIAN_LOCAL_PORT:-18920}:8080"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./releases/current:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - renjian_youwei_net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: renjian_youwei_cloudflared
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    depends_on:
+      nginx:
+        condition: service_healthy
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    networks:
+      - renjian_youwei_net
+
+networks:
+  renjian_youwei_net:
+    name: renjian_youwei_net
+    driver: bridge

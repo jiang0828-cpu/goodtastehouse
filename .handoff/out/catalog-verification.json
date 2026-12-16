@@ -1,0 +1,71 @@
+{
+  "baseline_count": 80,
+  "expansion_count": 150,
+  "total_recipes": 230,
+  "batches": {
+    "A1": 24,
+    "A2": 16,
+    "A3": 16,
+    "A4": 16,
+    "A5": 12,
+    "A6": 12,
+    "A7": 12,
+    "A8": 12,
+    "A9": 10,
+    "A10": 10,
+    "A11": 10
+  },
+  "by_cuisine": {
+    "川菜": 20,
+    "粤菜": 25,
+    "苏菜": 23,
+    "鲁菜": 20,
+    "家常": 48,
+    "未挂菜系（饮品）": 16,
+    "浙菜": 12,
+    "闽菜": 12,
+    "湘菜": 12,
+    "徽菜": 12,
+    "西餐": 10,
+    "日韩料理": 10,
+    "素菜": 10
+  },
+  "by_category": {
+    "地方菜": 128,
+    "主食": 58,
+    "汤羹": 18,
+    "点心": 29,
+    "家常菜": 46,
+    "饮品": 16,
+    "素菜": 10
+  },
+  "missing_image_count": 0,
+  "missing_images": [],
+  "child_guide_count": 23,
+  "video_stats": {
+    "total_entries": 230,
+    "work_url_count": 227,
+    "exact_match_count": 213,
+    "related_technique_count": 14,
+    "title_verified_count": 227,
+    "playback_verified_count": 0,
+    "pending_review_count": 3
+  },
+  "pending_items": [
+    {
+      "name": "徽州苞芦馃",
+      "cover": "assets/dishes/hui10.webp",
+      "backupSearchUrl": "https://search.bilibili.com/all?keyword=%E5%BE%BD%E5%B7%9E%E8%8B%9E%E8%8A%A6%E9%A6%83%20%E5%81%9A%E6%B3%95"
+    },
+    {
+      "name": "徽州桃脂烧肉",
+      "cover": "assets/dishes/hui11.webp",
+      "backupSearchUrl": "https://search.bilibili.com/all?keyword=%E5%BE%BD%E5%B7%9E%E6%A1%83%E8%84%82%E7%83%A7%E8%82%89%20%E5%81%9A%E6%B3%95"
+    },
+    {
+      "name": "祁门中和汤",
+      "cover": "assets/dishes/hui12.webp",
+      "backupSearchUrl": "https://search.bilibili.com/all?keyword=%E7%A5%81%E9%97%A8%E4%B8%AD%E5%92%8C%E6%B1%A4%20%E5%81%9A%E6%B3%95"
+    }
+  ]
+}

@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="滋味印章">
-  <rect x="3" y="3" width="82" height="82" rx="6" fill="#B8332A"/>
-  <rect x="7.5" y="7.5" width="73" height="73" rx="3" fill="none" stroke="#FAF6EE" stroke-width="2.2" stroke-dasharray="62 3 48 2.5 74 3"/>
-  <!-- Seal-script inspired geometric strokes for 滋 (left) and 味 (right) -->
-  <g fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <!-- 滋: water drops + double coils -->
-    <path d="M18 22c2.5 2 4 4.2 4.5 6.5M16.5 39c2.5 2 4 4 4.5 6.5M18 66c2.8-5.2 4.8-10.8 6-16.5"/>
-    <path d="M27 23h16M35 17v6"/>
-    <path d="M31 29c-4 4.5-4 8 0 11 4-3 4-6.5 0-11zM31 40c-4.5 5-4.5 9.5 0 13 4.5-3.5 4.5-8 0-13z"/>
-    <path d="M40 29c-3.8 4.5-3.8 8 0 11 3.8-3 3.8-6.5 0-11zM40 40c-4.2 5-4.2 9.5 0 13 4.2-3.5 4.2-8 0-13z"/>
-    <path d="M26.5 63h18.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" width="88" height="88" role="img" aria-label="有味印章">
+  <rect x="3" y="3" width="82" height="82" rx="6" fill="#8B3028"/>
+  <rect x="7.5" y="7.5" width="73" height="73" rx="3" fill="none" stroke="#FBF6EC" stroke-width="2.2" stroke-dasharray="60 3 46 2.5 72 3"/>
+  <!-- Seal-script inspired strokes for 有 (left) and 味 (right) -->
+  <g fill="none" stroke="#FBF6EC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 有: horizontal + sweeping left stroke + inner moon/meat enclosure -->
+    <path d="M15.5 24h27.5"/>
+    <path d="M29 15.5c-0.8 11-5.2 21-13.5 29"/>
+    <path d="M23.5 35.5v32M23.5 35.5h16.5a2 2 0 0 1 2 2v27c0 2.2-1.5 3-4.2 2.5"/>
+    <path d="M23.5 46.5h18M23.5 56.5h18"/>
     <!-- 味: mouth radical + 未 -->
     <rect x="49.5" y="27" width="8.5" height="22" rx="1.5"/>
-    <path d="M62 29h12.5M60.5 41h15M68 18v50"/>
-    <path d="M68 42c-3.5 7.5-7.2 14-11.5 18.5M68 42c3.2 7.2 6.5 13.5 10 18"/>
+    <path d="M62 28.5h12.5M60.5 40.5h15.5M68 17.5v50.5"/>
+    <path d="M68 41.5c-3.5 7.5-7.2 14-11.5 18.8M68 41.5c3.2 7.2 6.6 13.6 10.2 18.2"/>
   </g>
 </svg>

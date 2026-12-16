@@ -1,0 +1,53 @@
+# ============================================================================
+# 人间有味 (goodtastehouse) · Git 安全与运行数据隔离规则
+# 严禁提交真实 .env、SQLite 数据库、用户私有照片、备份包与服务器证书密钥
+# ============================================================================
+
+# 1. 密钥、环境变量与证书（仅保留 .env.example 模板）
+.env
+*.env
+!*.env.example
+*.pem
+*.key
+first-login.txt
+
+# 2. 运行态数据库、私有照片库、备份包与静态构建产物
+deploy/runtime_data/
+deploy/releases/
+runtime_data/
+storage/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.tar.gz
+*.tgz
+*.zip
+
+# 3. 服务器宿主机本地运行附加目录（保持服务器 git status 100% 干净）
+acme/
+rollback*/
+v260/
+v270/
+v271*/
+food-live.conf
+food-stage.conf
+
+# 4. 本地测试输出与临时验证截图（保留单元校验所需的 4 份 JSON 基线清单）
+.handoff/out/*
+!.handoff/out/baseline-80-manifest.json
+!.handoff/out/catalog-verification.json
+!.handoff/out/media-inspection.json
+!.handoff/out/pending-verification.json
+
+# 5. Python / Node / OS 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+Thumbs.db

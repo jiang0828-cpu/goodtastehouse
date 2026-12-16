@@ -3,12 +3,12 @@ description: 范围宪法（生成物）
 alwaysApply: true
 enabled: true
 ---
-<!-- SCOPE-CONSTITUTION:BEGIN v=1.4.0 sha=f333173a -->
+<!-- SCOPE-CONSTITUTION:BEGIN v=1.5.0 sha=fd727877 -->
 <!-- 生成物：由 scope/harness.py deploy 从 scope-constitution.yaml 生成；区块内请勿手改，区块外可写项目自己的规则。 -->
-# 范围宪法 v1.4.0（范围根 E:\AI\Harness）
+# 范围宪法 v1.5.0（范围根 E:\AI\Harness）
 
 > 适用于 `E:\AI\Harness` 下所有项目与所有 Harness（Claude Code / Codex / Gemini / Cursor …）。换任何工具，规则、门禁、交接方式都相同。
-> 确认行：`SCOPE v1.4.0 sha=f333173a ACK`　门禁：`powershell -NoProfile -ExecutionPolicy Bypass -File "E:\AI\Harness\harness.ps1" gate .`
+> 确认行：`SCOPE v1.5.0 sha=fd727877 ACK`　门禁：`powershell -NoProfile -ExecutionPolicy Bypass -File "E:\AI\Harness\harness.ps1" gate .`
 
 **本项目**：`02【生活统筹】/04滋味生活（社会交往）/工具方法/02 衣食住行教卫/01滋味美食`（自动发现的项目根）　类型：`mixed`
 
@@ -38,9 +38,10 @@ enabled: true
 - **U7 生成物不手改**：带 SCOPE-CONSTITUTION 区块或“生成物”标记的内容由 deploy / sync 脚本生成；要改就改源 yaml 再重新生成。
 - **U8 协作目录**：任务单与输出放项目内 .handoff/（tasks / out）；不要往项目的 .codex/ 目录放文件。
 - **U9 不为过门禁而降标准**：不删除或放宽已有测试与检查，不修改门禁脚本和宪法来让结果变绿；确需修改须用户批准。
+- **U10 新项目开工双确认**：新建项目或程序在开始方案或动手前，必须先向用户确认两件事并等答复后再继续：① 是否建立程序说明书（规则见 code 类）；② 是否启用多 Agent 协同宪章 skill（`E:\AI\Harness\01【系统控制】\03【工具方法】\01 AGI 相关\AGI应用\15 多Agent 协同分工（协同宪章skill-全局)\`，取最新版本的 SKILL.md）。启用则按该 skill 流程推进；两项答复都写进 .handoff/STATE.md。已有程序项目尚无说明书的，在下次改动前确认一次是否补建。
 
 ## 按项目类型追加
-- **code**：公开函数有类型注解与 docstring；新增功能必须有测试，且至少覆盖一条异常路径。 门禁 / 测试命令以项目登记的 gate 或项目 constitution.yaml 为准，全部通过才算完成。 程序说明书（动态）：程序类项目在 docs/ 维护唯一一份《<项目名>说明书.md》作为权威说明，章节含初衷与原则、功能（带状态）、架构、技术路径（选型理由 + 里程碑）、安全隐私合规、关键决策记录（决策 / 原因 / 放弃的备选）、更改日志（改了什么 / 为什么 / 要点，最新在上）、维护方式、待办与风险。 从方案阶段起建立；方案或代码每次改动都同步更新相关章节、追加日志、文档版本号 +1，再运行 scripts/export_docs.py 导出带版本号的 HTML 到 docs/export/（旧版不覆盖），并交给用户查看。 新项目从模板 `E:\AI\Harness\01【系统控制】\03【工具方法】\01 AGI 相关\AGI应用\03 Harness 工具选用与协作策略（跨平台）\templates\program-docs\` 复制起步；已有项目在下次改动时补建。
+- **code**：公开函数有类型注解与 docstring；新增功能必须有测试，且至少覆盖一条异常路径。 门禁 / 测试命令以项目登记的 gate 或项目 constitution.yaml 为准，全部通过才算完成。 程序说明书（动态）：程序类项目在 docs/ 维护唯一一份《<项目名>说明书.md》作为权威说明，章节含初衷与原则、功能（带状态）、架构、技术路径（选型理由 + 里程碑）、安全隐私合规、关键决策记录（决策 / 原因 / 放弃的备选）、更改日志（改了什么 / 为什么 / 要点，最新在上）、维护方式、待办与风险。 按 U10 经用户确认需要后，从方案阶段起建立，内容须含需求背景、目标任务、项目框架与基础架构；此后随项目进度实时同步，方案或代码每次改动都同步更新相关章节、追加日志、文档版本号 +1，再运行 scripts/export_docs.py 导出带版本号的 HTML 到 docs/export/（旧版不覆盖），并交给用户查看。 新项目从模板 `E:\AI\Harness\01【系统控制】\03【工具方法】\01 AGI 相关\AGI应用\03 Harness 工具选用与协作策略（跨平台）\templates\program-docs\` 复制起步；已有项目经确认后在下次改动时补建。重要更新须在更改日志中写明修改点。
 - **content**：事实性内容（尤其医疗健康）必须有可核对来源；不夸大疗效，不替代医嘱，必要时标注“仅供科普”。 保留作者原有语气和结构；修改稿另存新文件或标注版本，不覆盖原稿。
 - **data**：原始数据（raw/）只读；所有处理用脚本完成并可重跑，产物写入 output/。 报告中的数字要能追溯到脚本和源文件；口径变化必须写明。
 - **media**：素材原件只读；产物按版本命名输出，不覆盖已发布版本。 交付前实际打开 / 播放产物检查（分辨率、时长、字幕、音画同步）。
@@ -50,7 +51,8 @@ enabled: true
 ## 完成定义
 - 范围门禁 `harness.ps1 gate <项目根>` 通过（含项目登记的 gate 命令）
 - 更新 .handoff/STATE.md（必需小节见 handoff.required_sections）
-- code 类（含 mixed 中的程序）：程序说明书已同步更新并导出 HTML 交给用户
+- code 类（含 mixed 中的程序）：已确认建立说明书的，说明书已同步更新并导出 HTML 交给用户
+- 新项目：U10 两项确认（说明书、协同宪章 skill）已问过并记入 STATE.md
 - 报告依次写：确认行；改动文件；运行的命令及结果（未运行写“未验证”）；遗留问题与风险
 
 ## 交接协议
