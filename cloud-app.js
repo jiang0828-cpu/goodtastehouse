@@ -260,6 +260,237 @@
   }
 
   /**
+   * 解析 `#invite=<code>` 免手填注册请柬锚点。
+   * @param {string} hashStr - location.hash
+   * @returns {string} 大写规范化邀请码；不匹配时返回空字符串
+   */
+  function parseInviteHash(hashStr) {
+    if (typeof hashStr !== 'string') return '';
+    const m = hashStr.trim().match(/^#invite=([A-Za-z0-9_-]{4,40})$/);
+    return m ? m[1].toUpperCase() : '';
+  }
+
+  /**
+   * 生成带 `#invite=<code>` 的免填码注册分享链接。
+   * @param {string} currentHref - 当前页面 URL
+   * @param {string} inviteCode - 邀请码
+   * @returns {string} 完整分享 URL
+   */
+  function buildInviteShareUrl(currentHref, inviteCode) {
+    const code = String(inviteCode || '').trim().toUpperCase();
+    if (!code) return '';
+    const raw = typeof currentHref === 'string' && currentHref.trim()
+      ? currentHref.trim()
+      : 'https://food.trialmatch.xin/';
+    const base = raw.split('#')[0].split('?')[0];
+    const cleanBase = (!base || base.startsWith('file:')) ? 'https://food.trialmatch.xin/' : base;
+    return cleanBase + '#invite=' + encodeURIComponent(code);
+  }
+
+  /**
+   * 零外部依赖 ISO/IEC 18004 二维码矩阵编码器（Byte 模式，ECC Level L，Version 1–5，Mask 0）。
+   * 绝不向任何第三方二维码网站外发邀请链接。
+   * @param {string} text - 待编码文本（UTF-8 最长 106 字节）
+   * @returns {number[][]} N×N 矩阵（1 为深色模块，0 为浅色模块）
+   */
+  function encodeQrMatrix(text) {
+    let bytes = [];
+    if (typeof TextEncoder !== 'undefined') {
+      bytes = Array.from((new TextEncoder()).encode(String(text || '')));
+    } else {
+      const s = unescape(encodeURIComponent(String(text || '')));
+      for (let i = 0; i < s.length; i += 1) bytes.push(s.charCodeAt(i));
+    }
+
+    const VERSIONS = [
+      null,
+      { v: 1, size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+      { v: 2, size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+      { v: 3, size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
+      { v: 4, size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
+      { v: 5, size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] }
+    ];
+
+    let spec = null;
+    for (let v = 1; v < VERSIONS.length; v += 1) {
+      if (bytes.length + 2 <= VERSIONS[v].dataBytes) {
+        spec = VERSIONS[v];
+        break;
+      }
+    }
+    if (!spec) {
+      throw new RangeError('二维码文本超出本地编码容量上限（106 字节）');
+    }
+
+    const bits = [];
+    const pushBits = function (val, len) {
+      for (let i = len - 1; i >= 0; i -= 1) {
+        bits.push((val >>> i) & 1);
+      }
+    };
+    pushBits(0x4, 4); // Byte mode 0100
+    pushBits(bytes.length, 8);
+    for (let i = 0; i < bytes.length; i += 1) {
+      pushBits(bytes[i], 8);
+    }
+    const maxDataBits = spec.dataBytes * 8;
+    const termLen = Math.min(4, maxDataBits - bits.length);
+    for (let i = 0; i < termLen; i += 1) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCw = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j += 1) b = (b << 1) | bits[i + j];
+      dataCw.push(b);
+    }
+    const pads = [0xEC, 0x11];
+    let pIdx = 0;
+    while (dataCw.length < spec.dataBytes) {
+      dataCw.push(pads[pIdx % 2]);
+      pIdx += 1;
+    }
+
+    // GF(256) with primitive polynomial 0x11D
+    const EXP = new Array(512);
+    const LOG = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i += 1) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11D;
+    }
+    for (let i = 255; i < 512; i += 1) EXP[i] = EXP[i - 255];
+    const gfMul = function (a, b) {
+      if (a === 0 || b === 0) return 0;
+      return EXP[LOG[a] + LOG[b]];
+    };
+
+    let gen = [1];
+    for (let i = 0; i < spec.ecBytes; i += 1) {
+      const next = new Array(gen.length + 1).fill(0);
+      for (let j = 0; j < gen.length; j += 1) {
+        next[j] ^= gen[j];
+        next[j + 1] ^= gfMul(gen[j], EXP[i]);
+      }
+      gen = next;
+    }
+
+    const rem = new Array(spec.ecBytes).fill(0);
+    for (let i = 0; i < dataCw.length; i += 1) {
+      const factor = dataCw[i] ^ rem[0];
+      rem.shift();
+      rem.push(0);
+      for (let j = 0; j < spec.ecBytes; j += 1) {
+        rem[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+
+    const allCw = dataCw.concat(rem);
+    const streamBits = [];
+    for (let i = 0; i < allCw.length; i += 1) {
+      for (let b = 7; b >= 0; b -= 1) streamBits.push((allCw[i] >>> b) & 1);
+    }
+    const remBits = spec.v >= 2 ? 7 : 0;
+    for (let i = 0; i < remBits; i += 1) streamBits.push(0);
+
+    const N = spec.size;
+    const grid = Array.from({ length: N }, function () { return new Array(N).fill(0); });
+    const reserved = Array.from({ length: N }, function () { return new Array(N).fill(false); });
+    const setFn = function (r, c, dark) {
+      if (r < 0 || r >= N || c < 0 || c >= N) return;
+      grid[r][c] = dark ? 1 : 0;
+      reserved[r][c] = true;
+    };
+
+    const placeFinder = function (tr, tc) {
+      for (let dr = -1; dr <= 7; dr += 1) {
+        for (let dc = -1; dc <= 7; dc += 1) {
+          const r = tr + dr;
+          const c = tc + dc;
+          if (r < 0 || r >= N || c < 0 || c >= N) continue;
+          const onOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          const inBounds = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          setFn(r, c, inBounds && (onOuter || inCore));
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, N - 7);
+    placeFinder(N - 7, 0);
+
+    for (let i = 8; i < N - 8; i += 1) {
+      if (!reserved[6][i]) setFn(6, i, i % 2 === 0);
+      if (!reserved[i][6]) setFn(i, 6, i % 2 === 0);
+    }
+
+    for (let ai = 0; ai < spec.align.length; ai += 1) {
+      for (let aj = 0; aj < spec.align.length; aj += 1) {
+        const cr = spec.align[ai];
+        const cc = spec.align[aj];
+        if (reserved[cr][cc]) continue;
+        for (let dr = -2; dr <= 2; dr += 1) {
+          for (let dc = -2; dc <= 2; dc += 1) {
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setFn(cr + dr, cc + dc, dark);
+          }
+        }
+      }
+    }
+
+    // Dark module & reserve format slots
+    setFn(4 * spec.v + 9, 8, true);
+    for (let i = 0; i < 9; i += 1) {
+      if (!reserved[8][i]) reserved[8][i] = true;
+      if (!reserved[i][8]) reserved[i][8] = true;
+    }
+    for (let i = 0; i < 8; i += 1) {
+      reserved[8][N - 1 - i] = true;
+      if (i < 7) reserved[N - 1 - i][8] = true;
+    }
+
+    // Zig-zag bit placement with Mask 0: (r + c) % 2 === 0
+    let bitIdx = 0;
+    let upward = true;
+    for (let col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (let step = 0; step < N; step += 1) {
+        const r = upward ? (N - 1 - step) : step;
+        for (let dx = 0; dx < 2; dx += 1) {
+          const c = col - dx;
+          if (!reserved[r][c]) {
+            let bit = bitIdx < streamBits.length ? streamBits[bitIdx] : 0;
+            bitIdx += 1;
+            if ((r + c) % 2 === 0) bit ^= 1;
+            grid[r][c] = bit;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Format Info for ECC Level L (01) + Mask 0 (000) => data = 0b01000 = 8
+    const fmtData = 0x08;
+    let bch = fmtData << 10;
+    for (let i = 14; i >= 10; i -= 1) {
+      if ((bch >>> i) & 1) bch ^= (0x537 << (i - 10));
+    }
+    const fmtWord = ((fmtData << 10) | bch) ^ 0x5412;
+    const fBit = function (idx) { return (fmtWord >>> idx) & 1; };
+
+    const tlCols = [0, 1, 2, 3, 4, 5, 7, 8];
+    for (let i = 0; i < 8; i += 1) grid[8][tlCols[i]] = fBit(14 - i);
+    const tlRows = [7, 5, 4, 3, 2, 1, 0];
+    for (let i = 0; i < 7; i += 1) grid[tlRows[i]][8] = fBit(6 - i);
+    for (let i = 0; i < 7; i += 1) grid[N - 1 - i][8] = fBit(14 - i);
+    for (let i = 0; i < 8; i += 1) grid[8][N - 8 + i] = fBit(7 - i);
+
+    return grid;
+  }
+
+  /**
    * 解析管理员在表单中输入的配料多行文本（每行：食材名 数量 单位）。
    * @param {string} rawText - 多行配料文本
    * @returns {Array<[string, number|string, string]>} 三元组数组
@@ -389,6 +620,7 @@
     const timerAlarmDismissBtn = doc.getElementById('timer-alarm-dismiss-btn');
 
     // v2.1 厨房工具栏节点
+    const kitchenCookModeBtn = doc.getElementById('kitchen-cookmode-btn');
     const kitchenBigFontBtn = doc.getElementById('kitchen-bigfont-btn');
     const kitchenWakeLockBtn = doc.getElementById('kitchen-wakelock-btn');
     const kitchenWakeStatus = doc.getElementById('kitchen-wake-status');
@@ -397,6 +629,18 @@
     const kitchenCustomTimerBtn = doc.getElementById('kitchen-custom-timer-btn');
     const kitchenActiveTimers = doc.getElementById('kitchen-active-timers');
     const kitchenAssistBar = doc.getElementById('kitchen-assist-bar');
+
+    // v2.7.13 请柬二维码弹窗与首次收藏轻提示节点
+    const inviteCardModal = doc.getElementById('invite-card-modal');
+    const inviteCardCloseBtn = doc.getElementById('invite-card-close-btn');
+    const inviteCardImg = /** @type {HTMLImageElement|null} */ (doc.getElementById('invite-card-img'));
+    const inviteCardCopyLinkBtn = doc.getElementById('invite-card-copy-link-btn');
+    const inviteCardDownloadBtn = /** @type {HTMLAnchorElement|null} */ (doc.getElementById('invite-card-download-btn'));
+    const inviteCardStatus = doc.getElementById('invite-card-status');
+    const bookmarkNudgeBar = doc.getElementById('bookmark-nudge-bar');
+    const bookmarkNudgeText = doc.getElementById('bookmark-nudge-text');
+    const bookmarkNudgeInstallBtn = doc.getElementById('bookmark-nudge-install-btn');
+    const bookmarkNudgeCloseBtn = doc.getElementById('bookmark-nudge-close-btn');
 
     // v2.2 & v2.3 账号与同步弹窗节点
     const accountModal = doc.getElementById('account-modal');
@@ -528,6 +772,15 @@
 
     // ==================== v2.1 厨房大字模式、计时器、常亮与 PWA ====================
 
+    function syncCookModeButtonState() {
+      if (!kitchenCookModeBtn) return;
+      const active = Boolean(bigFontEnabled);
+      kitchenCookModeBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      kitchenCookModeBtn.textContent = active
+        ? (wakeLockSentinel ? '✓ 做菜模式已开启（大字 · 常亮）' : '✓ 做菜大字已开启')
+        : '开始做菜（大字防熄屏）';
+    }
+
     function applyBigFontState() {
       if (detailModal && detailModal.classList) {
         detailModal.classList.toggle('is-kitchen-large', bigFontEnabled);
@@ -536,6 +789,7 @@
         kitchenBigFontBtn.setAttribute('aria-pressed', bigFontEnabled ? 'true' : 'false');
         kitchenBigFontBtn.textContent = bigFontEnabled ? '大字模式：已开' : '大字模式';
       }
+      syncCookModeButtonState();
     }
     applyBigFontState();
 
@@ -544,6 +798,17 @@
         bigFontEnabled = !bigFontEnabled;
         applyBigFontState();
         saveLocalPrefs();
+      });
+    }
+
+    if (kitchenCookModeBtn) {
+      kitchenCookModeBtn.addEventListener('click', async function () {
+        const nextOn = !bigFontEnabled;
+        bigFontEnabled = nextOn;
+        applyBigFontState();
+        saveLocalPrefs();
+        await toggleWakeLock(nextOn);
+        syncCookModeButtonState();
       });
     }
 
@@ -560,6 +825,7 @@
           kitchenWakeLockBtn.textContent = '屏幕常亮';
         }
         if (kitchenWakeStatus) kitchenWakeStatus.textContent = '已恢复正常锁屏';
+        syncCookModeButtonState();
         return false;
       }
       if (!nav || !nav.wakeLock || typeof nav.wakeLock.request !== 'function') {
@@ -575,6 +841,7 @@
           kitchenWakeLockBtn.textContent = '屏幕常亮：已开';
         }
         if (kitchenWakeStatus) kitchenWakeStatus.textContent = '做菜期间保持屏幕不灭';
+        syncCookModeButtonState();
         if (wakeLockSentinel && typeof wakeLockSentinel.addEventListener === 'function') {
           wakeLockSentinel.addEventListener('release', function () {
             wakeLockSentinel = null;
@@ -582,6 +849,7 @@
               kitchenWakeLockBtn.setAttribute('aria-pressed', 'false');
               kitchenWakeLockBtn.textContent = '屏幕常亮';
             }
+            syncCookModeButtonState();
           });
         }
         return true;
@@ -787,7 +1055,7 @@
     }
 
     if (isHttpOrigin && win && win.navigator && win.navigator.serviceWorker && typeof win.navigator.serviceWorker.register === 'function') {
-      win.navigator.serviceWorker.register('./sw.js?v=2.7.12').then(function (reg) {
+      win.navigator.serviceWorker.register('./sw.js?v=2.7.13').then(function (reg) {
         if (reg.waiting) {
           waitingServiceWorker = reg.waiting;
           if (pwaUpdateBanner) pwaUpdateBanner.hidden = false;
@@ -1270,6 +1538,9 @@
           if (regInviteHintEl) {
             regInviteHintEl.textContent = '';
             regInviteHintEl.className = 'auth-inline-hint';
+          }
+          if (win && win.history && typeof win.history.replaceState === 'function' && win.location && parseInviteHash(win.location.hash || '')) {
+            win.history.replaceState(null, '', win.location.pathname + win.location.search);
           }
           try {
             await refreshFamilyWorkspace();
@@ -1799,14 +2070,168 @@
       });
     }
 
+    // ==================== v2.7.13 厨房请柬二维码海报与免填码邀请链接 ====================
+
+    let activeInviteCardUrl = '';
+
+    function renderInvitePosterDataUrl(inviteCode, roleLabel, noteText) {
+      const href = win && win.location ? String(win.location.href || '') : 'https://food.trialmatch.xin/';
+      const shareUrl = buildInviteShareUrl(href, inviteCode);
+      const matrix = encodeQrMatrix(shareUrl);
+      const N = matrix.length;
+
+      if (doc && typeof doc.createElement === 'function') {
+        const canvas = /** @type {HTMLCanvasElement} */ (doc.createElement('canvas'));
+        if (canvas && typeof canvas.getContext === 'function') {
+          const W = 680;
+          const H = 880;
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            // 宣纸暖白底色与双线边框
+            ctx.fillStyle = '#FBF6EC';
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = '#D6C7B2';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+            ctx.strokeStyle = '#E5D8C3';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(32, 32, W - 64, H - 64);
+
+            // 顶部「有味」红印章
+            ctx.fillStyle = '#8B3028';
+            ctx.fillRect(306, 66, 68, 68);
+            ctx.strokeStyle = '#FBF6EC';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(312, 72, 56, 56);
+            ctx.fillStyle = '#FBF6EC';
+            ctx.font = 'bold 28px "Songti SC", "STSong", "SimSun", serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('有味', 340, 111);
+
+            // 标题与题句
+            ctx.fillStyle = '#302820';
+            ctx.font = 'bold 40px "Songti SC", "STSong", "SimSun", serif';
+            ctx.fillText('人间有味 · 厨房请柬', 340, 192);
+            ctx.fillStyle = '#8B3028';
+            ctx.font = '22px "Songti SC", "STSong", "SimSun", serif';
+            ctx.fillText('小火慢炖，好友常来', 340, 232);
+
+            // 二维码白底托盘
+            const quiet = 4;
+            const totalMods = N + quiet * 2;
+            const cell = Math.floor(360 / totalMods);
+            const qrBoxSize = cell * totalMods;
+            const qrX = Math.floor((W - qrBoxSize) / 2);
+            const qrY = 268;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(qrX - 10, qrY - 10, qrBoxSize + 20, qrBoxSize + 20);
+            ctx.strokeStyle = '#E5D8C3';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(qrX - 10, qrY - 10, qrBoxSize + 20, qrBoxSize + 20);
+
+            ctx.fillStyle = '#2B231C';
+            for (let r = 0; r < N; r += 1) {
+              for (let c = 0; c < N; c += 1) {
+                if (matrix[r][c]) {
+                  ctx.fillRect(qrX + (c + quiet) * cell, qrY + (r + quiet) * cell, cell, cell);
+                }
+              }
+            }
+
+            const afterQrY = qrY + qrBoxSize + 58;
+            ctx.fillStyle = '#685846';
+            ctx.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
+            ctx.fillText('专属邀请码（扫码自动填入，免手抄）', 340, afterQrY);
+
+            ctx.fillStyle = '#8B3028';
+            ctx.font = 'bold 30px "Courier New", monospace';
+            ctx.fillText(inviteCode, 340, afterQrY + 44);
+
+            const subDesc = (roleLabel ? ('身份：' + roleLabel) : '') + (noteText ? (' · ' + noteText) : '');
+            if (subDesc) {
+              ctx.fillStyle = '#685846';
+              ctx.font = '19px "PingFang SC", "Microsoft YaHei", sans-serif';
+              ctx.fillText(subDesc.slice(0, 28), 340, afterQrY + 84);
+            }
+
+            ctx.fillStyle = '#302820';
+            ctx.font = '20px "Songti SC", "STSong", "SimSun", serif';
+            ctx.fillText('微信长按识别二维码，填名字即可入厨', 340, H - 64);
+
+            return { shareUrl: shareUrl, dataUrl: canvas.toDataURL('image/png') };
+          }
+        }
+      }
+      return { shareUrl: shareUrl, dataUrl: '' };
+    }
+
+    function openInviteCardModal(inviteCode, roleLabel, noteText) {
+      if (!inviteCardModal) return;
+      const rendered = renderInvitePosterDataUrl(inviteCode, roleLabel, noteText);
+      activeInviteCardUrl = rendered.shareUrl;
+      if (inviteCardImg && rendered.dataUrl) {
+        inviteCardImg.src = rendered.dataUrl;
+      }
+      if (inviteCardDownloadBtn && rendered.dataUrl) {
+        inviteCardDownloadBtn.href = rendered.dataUrl;
+        inviteCardDownloadBtn.download = '人间有味-请柬-' + inviteCode + '.png';
+      }
+      if (inviteCardStatus) {
+        inviteCardStatus.hidden = true;
+        inviteCardStatus.textContent = '';
+      }
+      inviteCardModal.hidden = false;
+    }
+
+    async function copyInviteDirectLink(inviteCode, feedbackEl) {
+      const href = win && win.location ? String(win.location.href || '') : 'https://food.trialmatch.xin/';
+      const url = buildInviteShareUrl(href, inviteCode);
+      if (win && win.navigator && win.navigator.clipboard && typeof win.navigator.clipboard.writeText === 'function') {
+        try { await win.navigator.clipboard.writeText(url); } catch (_e) {}
+      }
+      if (feedbackEl) {
+        feedbackEl.textContent = '✓ 已复制免填码邀请链接：' + url;
+        feedbackEl.hidden = false;
+      }
+      return url;
+    }
+
+    if (inviteCardCloseBtn && inviteCardModal) {
+      inviteCardCloseBtn.addEventListener('click', function () {
+        inviteCardModal.hidden = true;
+      });
+      inviteCardModal.addEventListener('click', function (ev) {
+        if (ev.target === inviteCardModal) inviteCardModal.hidden = true;
+      });
+    }
+    if (inviteCardCopyLinkBtn) {
+      inviteCardCopyLinkBtn.addEventListener('click', async function () {
+        if (!activeInviteCardUrl) return;
+        if (win && win.navigator && win.navigator.clipboard && typeof win.navigator.clipboard.writeText === 'function') {
+          try { await win.navigator.clipboard.writeText(activeInviteCardUrl); } catch (_e) {}
+        }
+        if (inviteCardStatus) {
+          inviteCardStatus.textContent = '✓ 免填码链接已复制，可直接粘贴发给微信好友！';
+          inviteCardStatus.hidden = false;
+        }
+      });
+    }
+
     if (householdGenInviteBtn) {
       householdGenInviteBtn.addEventListener('click', async function () {
         try {
           const res = await apiFetch('/api/family/invite', { method: 'POST', json: { expiresDays: 14 } });
+          const directUrl = await copyInviteDirectLink(res.inviteCode, null);
           if (householdActiveMeta) {
-            householdActiveMeta.textContent = '已生成家人专属注册邀请码：' + res.inviteCode +
-              '（家人凭此码注册后将直接加入本家庭厨房）';
+            householdActiveMeta.textContent = '已生成并复制家人免填码链接：' + directUrl + '（同时已打开二维码请柬卡）';
           }
+          openInviteCardModal(
+            res.inviteCode,
+            '家庭成员',
+            currentHousehold ? ('加入「' + currentHousehold.name + '」') : ''
+          );
         } catch (err) {
           if (householdActiveMeta) householdActiveMeta.textContent = err.message;
         }
@@ -1970,6 +2395,28 @@
               String(inv.usedCount) + '/' + String(inv.maxUses) + '（' + st + (inv.note ? ' · ' + inv.note : '') + '）';
             li.appendChild(info);
             if (!inv.revokedAt && inv.usedCount < inv.maxUses) {
+              const acts = doc.createElement('div');
+              acts.className = 'plan-slot-actions';
+
+              const linkBtn = doc.createElement('button');
+              linkBtn.type = 'button';
+              linkBtn.className = 'mini-btn';
+              linkBtn.textContent = '复制请柬链接';
+              linkBtn.addEventListener('click', async function () {
+                const url = await copyInviteDirectLink(inv.code, null);
+                showBannerMessage(adminActionMsg, '已复制免填码请柬链接（发微信点开即自动填码）：' + url);
+              });
+              acts.appendChild(linkBtn);
+
+              const qrBtn = doc.createElement('button');
+              qrBtn.type = 'button';
+              qrBtn.className = 'mini-btn';
+              qrBtn.textContent = '二维码请柬';
+              qrBtn.addEventListener('click', function () {
+                openInviteCardModal(inv.code, roleLabelOf(inv.targetRole, false), inv.note || '');
+              });
+              acts.appendChild(qrBtn);
+
               const rev = doc.createElement('button');
               rev.type = 'button';
               rev.className = 'mini-btn';
@@ -1978,7 +2425,8 @@
                 await apiFetch('/api/admin/invites/' + encodeURIComponent(inv.code) + '/revoke', { method: 'POST' });
                 refreshAdminConsole();
               });
-              li.appendChild(rev);
+              acts.appendChild(rev);
+              li.appendChild(acts);
             }
             adminInvitesList.appendChild(li);
           }
@@ -2369,6 +2817,69 @@
 
     // ==================== 与核心食单引擎联动与启动探测 ====================
 
+    // 首次点红心收藏时的不打扰「留住入口」轻提示
+    const BOOKMARK_NUDGE_KEY = 'renjian_nudge_dismissed_v1';
+    let lastKnownFavCount = coreApp
+      ? Object.keys((coreApp.getState().userState && coreApp.getState().userState.favorites) || {}).length
+      : 0;
+
+    function maybeShowBookmarkNudge() {
+      if (!bookmarkNudgeBar || !bookmarkNudgeText || !coreApp) return;
+      const curFavs = Object.keys((coreApp.getState().userState && coreApp.getState().userState.favorites) || {}).length;
+      const grewFromZero = lastKnownFavCount === 0 && curFavs > 0;
+      lastKnownFavCount = curFavs;
+      if (!grewFromZero) return;
+      try {
+        if (win && win.localStorage && win.localStorage.getItem(BOOKMARK_NUDGE_KEY) === '1') return;
+      } catch (_e) {}
+      const isStandalone = Boolean(
+        win && win.matchMedia && win.matchMedia('(display-mode: standalone)').matches
+      );
+      if (isStandalone) return;
+      const envInfo = detectInstallEnvironment({
+        userAgent: win && win.navigator ? win.navigator.userAgent : '',
+        protocol: protocol,
+        isStandalone: false,
+        hasPrompt: Boolean(deferredInstallPrompt)
+      });
+      if (envInfo.mode === 'installed' || envInfo.mode === 'file') return;
+      if (envInfo.mode === 'wechat') {
+        bookmarkNudgeText.textContent = '已收入心头好 · 点右上角「··· → 浮窗 / 收藏」，下次做菜一秒找回。';
+        if (bookmarkNudgeInstallBtn) bookmarkNudgeInstallBtn.hidden = true;
+      } else if (envInfo.mode === 'ios') {
+        bookmarkNudgeText.textContent = '已收入心头好 · 点底部「分享 → 添加到主屏幕」，手机桌面生成「有味」图标。';
+        if (bookmarkNudgeInstallBtn) bookmarkNudgeInstallBtn.hidden = true;
+      } else if (envInfo.mode === 'prompt') {
+        bookmarkNudgeText.textContent = '已收入心头好 · 把「人间有味」放到手机/电脑桌面，下次做菜点开即用。';
+        if (bookmarkNudgeInstallBtn) bookmarkNudgeInstallBtn.hidden = false;
+      } else {
+        bookmarkNudgeText.textContent = '已收入心头好 · 可通过浏览器菜单「添加到主屏幕 / 收藏书签」，下次做菜一秒打开。';
+        if (bookmarkNudgeInstallBtn) bookmarkNudgeInstallBtn.hidden = true;
+      }
+      bookmarkNudgeBar.hidden = false;
+    }
+
+    if (bookmarkNudgeCloseBtn && bookmarkNudgeBar) {
+      bookmarkNudgeCloseBtn.addEventListener('click', function () {
+        bookmarkNudgeBar.hidden = true;
+        try {
+          if (win && win.localStorage) win.localStorage.setItem(BOOKMARK_NUDGE_KEY, '1');
+        } catch (_e) {}
+      });
+    }
+    if (bookmarkNudgeInstallBtn) {
+      bookmarkNudgeInstallBtn.addEventListener('click', function () {
+        if (bookmarkNudgeBar) bookmarkNudgeBar.hidden = true;
+        try {
+          if (win && win.localStorage) win.localStorage.setItem(BOOKMARK_NUDGE_KEY, '1');
+        } catch (_e) {}
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt = null;
+        }
+      });
+    }
+
     if (coreApp && typeof coreApp.onStateChange === 'function') {
       coreApp.onStateChange(function (ev) {
         if (ev.kind === 'detailOpen') {
@@ -2381,6 +2892,9 @@
           populateCloudShareJournalSelect();
           scheduleAutoCloudSync();
         } else if (ev.kind === 'journalUpsert' || ev.kind === 'userState' || ev.kind === 'backupRestore') {
+          if (ev.kind === 'userState') {
+            maybeShowBookmarkNudge();
+          }
           populateCloudShareJournalSelect();
           scheduleAutoCloudSync();
         }
@@ -2408,9 +2922,25 @@
 
     function checkHashForFriendShare() {
       if (!win || !win.location) return;
-      const shToken = parseShareHash(win.location.hash || '');
+      const rawHash = win.location.hash || '';
+      const shToken = parseShareHash(rawHash);
       if (shToken && serverReachable) {
         openFriendShareViewer(shToken, '');
+        return;
+      }
+      const invCode = parseInviteHash(rawHash);
+      if (invCode && !currentUser) {
+        pendingAdminEntry = false;
+        openAccountModal({ intentAdmin: false });
+        setGuestAuthMode('register');
+        if (regInviteCodeInput) {
+          regInviteCodeInput.value = invCode;
+          checkInviteCodeHint(invCode);
+        }
+        const regUserEl = /** @type {HTMLInputElement|null} */ (doc.getElementById('reg-username'));
+        if (regUserEl && typeof regUserEl.focus === 'function') {
+          regUserEl.focus();
+        }
       }
     }
 
@@ -2482,6 +3012,9 @@
     createKitchenTimerStore: createKitchenTimerStore,
     detectInstallEnvironment: detectInstallEnvironment,
     parseShareHash: parseShareHash,
+    parseInviteHash: parseInviteHash,
+    buildInviteShareUrl: buildInviteShareUrl,
+    encodeQrMatrix: encodeQrMatrix,
     parseAdminIngredientsText: parseAdminIngredientsText,
     formatBytes: formatBytes,
     initCloudExtension: initCloudExtension

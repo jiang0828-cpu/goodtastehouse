@@ -8,20 +8,20 @@
  * ========================================================================== */
 'use strict';
 
-const CACHE_VERSION = 'renjian-pwa-2.7.12-20261216';
+const CACHE_VERSION = 'renjian-pwa-2.7.13-20261216';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const DISH_IMAGE_CACHE = CACHE_VERSION + '-dishes';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './styles.css?v=2.7.12',
-  './app.js?v=2.7.12',
-  './cloud-app.js?v=2.7.12',
+  './styles.css?v=2.7.13',
+  './app.js?v=2.7.13',
+  './cloud-app.js?v=2.7.13',
   './manifest.webmanifest',
   './data/recipes.js',
   './data/videos.js',
-  './data/catalog-extra.js?v=2.7.12',
+  './data/catalog-extra.js?v=2.7.13',
   './assets/ui/seal-logo.svg',
   './assets/ui/dish-fallback.svg',
   './assets/ui/pwa-icon-192.png',

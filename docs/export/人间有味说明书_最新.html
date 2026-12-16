@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人间有味 · 项目说明书 v2.27</title><style>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人间有味 · 项目说明书 v2.28</title><style>
 :root{--bg:#0d1726;--panel:#13223a;--line:#24406a;--text:#e6eef9;--muted:#9fb3cc;
 --accent:#38e1ff;--accent2:#ff9a3c;--code:#5be38a}
 *{box-sizing:border-box}
@@ -48,7 +48,7 @@ main>table:first-of-type td:first-child{width:6em;min-width:6em}h1{text-wrap:bal
 <tbody>
 <tr>
 <td>文档版本</td>
-<td>v2.27</td>
+<td>v2.28</td>
 </tr>
 <tr>
 <td>最后更新</td>
@@ -56,11 +56,11 @@ main>table:first-of-type td:first-child{width:6em;min-width:6em}h1{text-wrap:bal
 </tr>
 <tr>
 <td>当前阶段</td>
-<td><strong>v2.7.12 已正式上线</strong> https://food.trialmatch.xin/ ，且完整代码已备份至 GitHub 仓库 https://github.com/jiang0828-cpu/goodtastehouse.git ；阿里云服务器 <code>/opt/renjian-youwei</code> 已通过 Git 克隆绑定该仓库，实现<strong>「本地一键上传 GitHub → 服务器自动拉取、备份并零停机实时发布」</strong>。</td>
+<td><strong>v2.7.13 已正式上线</strong> https://food.trialmatch.xin/ 并同步备份至 https://github.com/jiang0828-cpu/goodtastehouse.git ：完成<strong>手机首屏折叠筛选直出菜图、底部固定四栏导航、免填码 <code>#invite=</code> 直达请柬链接与离线纸墨二维码邀请卡、一键开始做菜（大字防熄屏）、微信分享卡片美化、首次收藏留存轻提示及双击 <code>一键同步上线.cmd</code></strong>。</td>
 </tr>
 <tr>
 <td>交付基线</td>
-<td>230 道独立食谱 + GitHub <code>goodtastehouse</code> 实时 Git 发布流水线（<code>scripts/publish.ps1</code> / <code>deploy/scripts/git_pull_and_deploy.sh</code>）+ FastAPI + SQLite WAL + 私有照片库 + PWA（<code>?v=2.7.12</code>）+ 双击「有味」印章超级管理员后台；保留 <code>index.html</code> 本地离线双击版本</td>
+<td>230 道独立食谱 + 手机/微信深度适手体验（<code>?v=2.7.13</code>）+ 离线二维码请柬与 <code>#invite=</code> 5 秒入厨 + GitHub 实时发布流水线（<code>一键同步上线.cmd</code> / <code>git publish</code>）+ 双击「有味」超级管理员后台；保留 <code>index.html</code> 本地离线双击版本</td>
 </tr>
 <tr>
 <td>版本口径</td>
@@ -588,6 +588,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File &quot;E:\AI\Harness\harness.
 </ul>
 <p><a id="log"></a></p>
 <h2>10　修改日志</h2>
+<h3>v2.28 · 2026-12-16 · 手机与微信分享全套适手升级：首屏直出菜图、底部四栏导航、二维码请柬免填码入厨与一键做菜模式（应用 v2.7.13）</h3>
+<ul>
+<li><strong>决策来源</strong>：负责人准备将站点分享给朋友在手机上使用，确认全套采纳「访问分享便捷化 + 手机首屏与单手操控优化 + 双击发布工具」方案并实时更新发布。</li>
+<li><strong>涉及文件</strong>：<code>index.html</code>、<code>styles.css</code>、<code>app.js</code>、<code>cloud-app.js</code>、<code>sw.js</code>、<code>backend/{__init__,config}.py</code>、<code>scripts/{release_v2,pack_server_bundle}.py</code>、<code>deploy/{docker-compose.yml,.env.example}</code>、<code>一键同步上线.cmd</code>、<code>tests/{ui,pwa_kitchen}.test.js</code>、<code>docs/人间有味说明书.md</code>。</li>
+<li><strong>六项体验与便捷发布升级</strong>：
+  1. <strong>免填码直达链接（<code>#invite=邀请码</code>）与离线二维码请柬卡</strong>：后台邀请码列表与家庭厨房邀请均新增 <strong>「复制请柬链接」</strong> 与 <strong>「二维码请柬」</strong>；内置零外部依赖 ISO/IEC 18004 二维码编码器（与标准矩阵逐位 100% 一致，不外发任何第三方接口），离线绘制纸墨风「人间有味 · 厨房请柬」图片供发微信；朋友扫码或点开链接后自动弹出注册卡且<strong>邀请码已自动填入并完成校验</strong>，仅填「名字 + 密码」5 秒入厨。
+  2. <strong>手机首屏折叠多层筛选墙，第一眼直接出菜图</strong>：电脑端保持全展开不变；手机窄屏（<code>≤720px</code>）默认保留 1 行可横向轻滑的「菜系」条与 <strong>「筛选 ▾」</strong> 抽屉按钮（激活二层条件时自动显示计数角标），首屏直接呈现「今日开饭」与高清菜品大图。
+  3. <strong>手机端底部固定四栏导航（单手大拇指直达）</strong>：手机窄屏下将 <code>四方风味 / 家庭厨房 / 一周食光 / 灶边小记</code> 移至屏幕底部固定栏（适配安全区边距，悬浮「回到顶部」自动抬升避让），释放顶部空间并方便单手切换。
+  4. <strong>菜谱详情「开始做菜（大字防熄屏）」一键开关</strong>：将「大字模式 + 屏幕常亮」整合为醒目单按钮，做菜手湿沾油时一键开启大字并阻止手机黑屏锁屏。
+  5. <strong>微信卡片美化与首次收藏留存轻提示</strong>：补齐 <code>Open Graph</code> 标题、摘要与 512px 红印章图标；仅在用户第一次点红心收藏菜谱时于底部温和提示微信「设为浮窗/收藏」或手机「添加到主屏幕」，关闭后记忆不再打扰。
+  6. <strong>根目录双击 <code>一键同步上线.cmd</code></strong>：双击自动执行本地 40 项测试自检 → 提交并推送 GitHub → 触发阿里云服务器备份与实时发布 → 核验公网健康状态。</li>
+<li><strong>验证与发布结果</strong>：40 项 Node 测试、23 项 Python 测试通过；经 Git 实时流水线一键发布至 <code>https://food.trialmatch.xin/</code>，公网手机视口（<code>390×844</code> / <code>320×740</code>）首屏菜图直出、二维码请柬与 <code>#invite=</code> 自动填码全部实测通过。</li>
+</ul>
 <h3>v2.27 · 2026-12-16 · 接入 GitHub 仓库备份与服务器 Git 克隆实时发布流水线（<code>goodtastehouse</code>）</h3>
 <ul>
 <li><strong>决策来源</strong>：负责人指定将当前完整程序上传备份至 <code>https://github.com/jiang0828-cpu/goodtastehouse.git</code>，并在阿里云服务器上通过 Git 链接克隆对接，实现上传后即可实时发布上线。</li>
@@ -886,4 +899,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File &quot;E:\AI\Harness\harness.
 <li><strong>A9 · 西餐（10 道，<code>west01</code>–<code>west10</code>，已入库）</strong>：意式肉酱面、香煎牛排、奶油蘑菇汤、海派罗宋汤、凯撒沙拉、匈牙利红酒炖牛肉、蒜香黄油煎三文鱼、培根奶油意面、芝士海鲜焗饭、法式吐司。</li>
 <li><strong>A10 · 日韩料理（10 道，<code>jk01</code>–<code>jk10</code>，已入库）</strong>：日式照烧鸡腿饭、日式咖喱猪排饭、寿喜烧、亲子丼、日式味噌汤、厚烧玉子、韩式石锅拌饭、韩式泡菜豆腐汤、韩式辣炒年糕、韩式烤五花肉。</li>
 <li><strong>A11 · 素菜（10 道，<code>veg01</code>–<code>veg10</code>，已入库）</strong>：罗汉斋、地三鲜、荷塘小炒、手撕包菜、红烧素鸡、松仁玉米、四喜烤麸、干锅花菜、清炒山药木耳、竹荪菌菇素高汤。</li>
-</ul><p class="meta">导出版本 v2.27 · 2026-12-16</p></main></body></html>
+</ul><p class="meta">导出版本 v2.28 · 2026-12-16</p></main></body></html>

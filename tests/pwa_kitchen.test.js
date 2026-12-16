@@ -96,3 +96,20 @@ test('v2.1 多终端安装引导：准确区分微信内置浏览器、iOS Safar
   assert.equal(offlineFile.mode, 'file');
   assert.ok(offlineFile.guideText.includes('离线'));
 });
+
+test('v2.7.13 免填码请柬链接解析与离线 ISO 二维码矩阵生成', function () {
+  assert.equal(CloudApp.parseInviteHash('#invite=yw-mg84-pqp9'), 'YW-MG84-PQP9');
+  assert.equal(CloudApp.parseInviteHash('#invite=HOME-7UEC-CMTK'), 'HOME-7UEC-CMTK');
+  assert.equal(CloudApp.parseInviteHash('#dish=lu01'), '');
+
+  const url = CloudApp.buildInviteShareUrl('https://food.trialmatch.xin/?from=wx#dish=lu01', 'yw-mg84-pqp9');
+  assert.equal(url, 'https://food.trialmatch.xin/#invite=YW-MG84-PQP9');
+
+  const matrix = CloudApp.encodeQrMatrix(url);
+  assert.equal(matrix.length, 29);
+  assert.equal(matrix[0].length, 29);
+  // 左上、右上、左下 7x7 寻像图形外框角点恒为深色(1)
+  assert.equal(matrix[0][0], 1);
+  assert.equal(matrix[0][28], 1);
+  assert.equal(matrix[28][0], 1);
+});

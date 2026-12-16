@@ -8,10 +8,17 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="人间有味">
   <title>人间有味 · 四方风味</title>
+  <meta name="description" content="小火慢炖，好友常来。收录 230 道定量家常好菜与八大菜系、西餐、日韩、素肴，支持按冰箱食材凑菜、大字防熄屏做菜模式与家庭共享菜篮子。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="人间有味">
+  <meta property="og:title" content="人间有味 · 230 道家常好菜与厨房小记">
+  <meta property="og:description" content="小火慢炖，好友常来。免下载点开即看定量做法，支持按冰箱食材凑菜、大字防熄屏做菜模式与家庭共享菜篮子。">
+  <meta property="og:url" content="https://food.trialmatch.xin/">
+  <meta property="og:image" content="https://food.trialmatch.xin/assets/ui/pwa-icon-512.png">
   <link rel="icon" href="assets/ui/seal-logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/ui/pwa-icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css?v=2.7.12">
+  <link rel="stylesheet" href="styles.css?v=2.7.13">
 </head>
 <body>
   <div class="page-shell" id="app-root">
@@ -86,9 +93,9 @@
     <div id="deeplink-notice" class="storage-warning" role="status" aria-live="polite" hidden></div>
 
     <div id="panel-catalog" class="mode-panel">
-    <section class="control-ribbon" aria-label="菜谱筛选与排序">
+    <section class="control-ribbon" id="catalog-control-ribbon" aria-label="菜谱筛选与排序">
       <div class="control-ribbon-inner">
-        <div class="filter-rows">
+        <div class="filter-rows filter-row-primary">
           <div class="filter-group" id="cuisine-filters" role="group" aria-label="菜系筛选">
             <span class="filter-label">菜系</span>
             <div class="chip-track">
@@ -107,55 +114,62 @@
               <button type="button" class="filter-chip" data-cuisine="素菜" aria-pressed="false">素菜</button>
             </div>
           </div>
+          <button type="button" id="mobile-filter-toggle-btn" class="mobile-filter-toggle-btn" aria-expanded="false" aria-controls="secondary-filter-drawer">
+            <span>筛选</span>
+            <span id="mobile-filter-badge" class="count-badge" hidden>0</span>
+            <span class="mobile-filter-chevron" aria-hidden="true">▾</span>
+          </button>
         </div>
 
-        <div class="filter-rows">
-          <div class="filter-group" id="category-filters" role="group" aria-label="品类筛选">
-            <span class="filter-label">类型</span>
-            <div class="chip-track">
-              <button type="button" class="filter-chip is-active" data-category="" aria-pressed="true">全部</button>
-              <button type="button" class="filter-chip" data-category="家常菜" aria-pressed="false">家常菜</button>
-              <button type="button" class="filter-chip" data-category="地方菜" aria-pressed="false">地方菜</button>
-              <button type="button" class="filter-chip" data-category="素菜" aria-pressed="false">素菜</button>
-              <button type="button" class="filter-chip" data-category="主食" aria-pressed="false">主食</button>
-              <button type="button" class="filter-chip" data-category="汤羹" aria-pressed="false">汤羹</button>
-              <button type="button" class="filter-chip" data-category="点心" aria-pressed="false">点心</button>
-              <button type="button" class="filter-chip" data-category="饮品" aria-pressed="false">饮品</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="filter-rows">
-          <div class="filter-group" id="meal-filters" role="group" aria-label="三餐筛选">
-            <span class="filter-label">三餐</span>
-            <div class="chip-track">
-              <button type="button" class="filter-chip is-active" data-meal="" aria-pressed="true">全部</button>
-              <button type="button" class="filter-chip" data-meal="早餐" aria-pressed="false">早餐</button>
-              <button type="button" class="filter-chip" data-meal="午餐" aria-pressed="false">午餐</button>
-              <button type="button" class="filter-chip" data-meal="晚餐" aria-pressed="false">晚餐</button>
+        <div id="secondary-filter-drawer" class="secondary-filter-drawer">
+          <div class="filter-rows">
+            <div class="filter-group" id="category-filters" role="group" aria-label="品类筛选">
+              <span class="filter-label">类型</span>
+              <div class="chip-track">
+                <button type="button" class="filter-chip is-active" data-category="" aria-pressed="true">全部</button>
+                <button type="button" class="filter-chip" data-category="家常菜" aria-pressed="false">家常菜</button>
+                <button type="button" class="filter-chip" data-category="地方菜" aria-pressed="false">地方菜</button>
+                <button type="button" class="filter-chip" data-category="素菜" aria-pressed="false">素菜</button>
+                <button type="button" class="filter-chip" data-category="主食" aria-pressed="false">主食</button>
+                <button type="button" class="filter-chip" data-category="汤羹" aria-pressed="false">汤羹</button>
+                <button type="button" class="filter-chip" data-category="点心" aria-pressed="false">点心</button>
+                <button type="button" class="filter-chip" data-category="饮品" aria-pressed="false">饮品</button>
+              </div>
             </div>
           </div>
 
-          <div class="filter-divider" aria-hidden="true"></div>
-
-          <div class="filter-group" id="time-filters" role="group" aria-label="做菜时间筛选">
-            <span class="filter-label">耗时</span>
-            <div class="chip-track">
-              <button type="button" class="filter-chip is-active" data-max-minutes="0" aria-pressed="true">不限</button>
-              <button type="button" class="filter-chip" data-max-minutes="15" aria-pressed="false">15分内</button>
-              <button type="button" class="filter-chip" data-max-minutes="30" aria-pressed="false">30分内</button>
-              <button type="button" class="filter-chip" data-max-minutes="60" aria-pressed="false">60分内</button>
+          <div class="filter-rows">
+            <div class="filter-group" id="meal-filters" role="group" aria-label="三餐筛选">
+              <span class="filter-label">三餐</span>
+              <div class="chip-track">
+                <button type="button" class="filter-chip is-active" data-meal="" aria-pressed="true">全部</button>
+                <button type="button" class="filter-chip" data-meal="早餐" aria-pressed="false">早餐</button>
+                <button type="button" class="filter-chip" data-meal="午餐" aria-pressed="false">午餐</button>
+                <button type="button" class="filter-chip" data-meal="晚餐" aria-pressed="false">晚餐</button>
+              </div>
             </div>
-          </div>
 
-          <div class="filter-divider" aria-hidden="true"></div>
+            <div class="filter-divider" aria-hidden="true"></div>
 
-          <div class="filter-group" id="feature-filters" role="group" aria-label="品质与设备筛选">
-            <span class="filter-label">特性</span>
-            <div class="chip-track">
-              <button type="button" class="filter-chip" id="filter-no-sugar" data-feature="noAddedSugar" aria-pressed="false">无额外加糖</button>
-              <button type="button" class="filter-chip" id="filter-no-oven" data-feature="noOven" aria-pressed="false">不用烤箱</button>
-              <button type="button" class="filter-chip" id="filter-family-safe" data-feature="familySafe" aria-pressed="false">套用家庭禁忌</button>
+            <div class="filter-group" id="time-filters" role="group" aria-label="做菜时间筛选">
+              <span class="filter-label">耗时</span>
+              <div class="chip-track">
+                <button type="button" class="filter-chip is-active" data-max-minutes="0" aria-pressed="true">不限</button>
+                <button type="button" class="filter-chip" data-max-minutes="15" aria-pressed="false">15分内</button>
+                <button type="button" class="filter-chip" data-max-minutes="30" aria-pressed="false">30分内</button>
+                <button type="button" class="filter-chip" data-max-minutes="60" aria-pressed="false">60分内</button>
+              </div>
+            </div>
+
+            <div class="filter-divider" aria-hidden="true"></div>
+
+            <div class="filter-group" id="feature-filters" role="group" aria-label="品质与设备筛选">
+              <span class="filter-label">特性</span>
+              <div class="chip-track">
+                <button type="button" class="filter-chip" id="filter-no-sugar" data-feature="noAddedSugar" aria-pressed="false">无额外加糖</button>
+                <button type="button" class="filter-chip" id="filter-no-oven" data-feature="noOven" aria-pressed="false">不用烤箱</button>
+                <button type="button" class="filter-chip" id="filter-family-safe" data-feature="familySafe" aria-pressed="false">套用家庭禁忌</button>
+              </div>
             </div>
           </div>
         </div>
@@ -929,6 +943,7 @@
 
         <section class="kitchen-assist-bar" id="kitchen-assist-bar" aria-label="厨房烹饪模式工具栏">
           <div class="kitchen-assist-toggles">
+            <button type="button" id="kitchen-cookmode-btn" class="primary-btn kitchen-cookmode-btn" aria-pressed="false">开始做菜（大字防熄屏）</button>
             <button type="button" id="kitchen-bigfont-btn" class="tool-btn" aria-pressed="false">大字模式</button>
             <button type="button" id="kitchen-wakelock-btn" class="tool-btn" aria-pressed="false">屏幕常亮</button>
             <span id="kitchen-wake-status" class="steps-progress" role="status" aria-live="polite"></span>
@@ -1167,6 +1182,37 @@
     </div>
   </div>
 
+  <div id="invite-card-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog modal-dialog-compact modal-dialog-auth" role="dialog" aria-modal="true" aria-labelledby="invite-card-modal-title" tabindex="-1">
+      <header class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="seal-tag">邀</span>
+          <strong id="invite-card-modal-title">厨房请柬 · 微信分享卡</strong>
+        </div>
+        <button type="button" id="invite-card-close-btn" class="modal-close-btn" aria-label="关闭厨房请柬">×</button>
+      </header>
+      <div class="modal-scroll-body auth-modal-body">
+        <p class="auth-lead-note" style="margin-bottom:10px">将下方请柬图片或专属链接发给朋友：对方微信长按扫码或点开链接即可免手填邀请码，5 秒入厨。</p>
+        <div class="invite-poster-wrap">
+          <img id="invite-card-img" class="invite-poster-img" alt="人间有味厨房请柬二维码卡片">
+        </div>
+        <div class="toolbar-actions" style="justify-content:center;margin-top:12px">
+          <button type="button" id="invite-card-copy-link-btn" class="primary-btn" style="margin-top:0">复制免填码链接</button>
+          <a id="invite-card-download-btn" class="tool-btn" download="人间有味-厨房请柬.png" href="#" style="text-decoration:none;display:inline-flex;align-items:center">保存请柬图片</a>
+        </div>
+        <p id="invite-card-status" class="auth-inline-hint is-valid" style="text-align:center" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookmark-nudge-bar" class="bookmark-nudge-bar" role="status" aria-live="polite" hidden>
+    <span id="bookmark-nudge-text"></span>
+    <div class="bookmark-nudge-actions">
+      <button type="button" id="bookmark-nudge-install-btn" class="mini-btn" hidden>放到桌面</button>
+      <button type="button" id="bookmark-nudge-close-btn" class="bookmark-nudge-close" aria-label="关闭收藏提示">×</button>
+    </div>
+  </div>
+
   <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="一键回到页面顶部" hidden>
     <span class="back-to-top-arrow" aria-hidden="true">↑</span>
     <span>回到顶部</span>
@@ -1174,6 +1220,6 @@
 
   <script src="data/recipes.js"></script>
   <script src="data/videos.js"></script>
-  <script src="app.js?v=2.7.12"></script>
+  <script src="app.js?v=2.7.13"></script>
 </body>
 </html>

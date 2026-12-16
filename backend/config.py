@@ -48,9 +48,9 @@ def load_config(overrides: dict | None = None) -> AppConfig:
 
     max_photo_mb = max(1, int(env.get("RENJIAN_MAX_PHOTO_MB", "5")))
     cfg = AppConfig(
-        app_version=env.get("RENJIAN_APP_VERSION", "2.7.12"),
+        app_version=env.get("RENJIAN_APP_VERSION", "2.7.13"),
         data_version=env.get("RENJIAN_DATA_VERSION", "recipes-230-v2"),
-        build_id=env.get("RENJIAN_BUILD_ID", "20261216-v2.7.12"),
+        build_id=env.get("RENJIAN_BUILD_ID", "20261216-v2.7.13"),
         data_dir=data_dir,
         db_path=Path(env.get("RENJIAN_DB_PATH", str(data_dir / "renjian.db"))).resolve(),
         photos_dir=Path(env.get("RENJIAN_PHOTOS_DIR", str(data_dir / "photos"))).resolve(),

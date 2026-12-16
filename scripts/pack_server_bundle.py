@@ -53,7 +53,7 @@ def build_server_tarball(out_dir: Path | None = None) -> dict:
     """Create renjian-youwei-v2.7.12-deploy.tar.gz with LF line endings and executable .sh permissions."""
     target_dir = out_dir or (ROOT / ".handoff" / "out" / "deploy-pack")
     target_dir.mkdir(parents=True, exist_ok=True)
-    tar_path = target_dir / "renjian-youwei-v2.7.12-deploy.tar.gz"
+    tar_path = target_dir / "renjian-youwei-v2.7.13-deploy.tar.gz"
 
     now_ts = int(time.time())
     count = 0

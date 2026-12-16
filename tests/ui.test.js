@@ -788,11 +788,11 @@ test('index.html 遵循无外部依赖、普通脚本依次加载 data/recipes.j
   const scripts = doc.querySelectorAll('script');
   assert.deepEqual(
     scripts.map(function (s) { return s.getAttribute('src'); }),
-    ['data/recipes.js', 'data/videos.js', 'app.js?v=2.7.12']
+    ['data/recipes.js', 'data/videos.js', 'app.js?v=2.7.13']
   );
-  assert.ok(html.includes('href="styles.css?v=2.7.12"'));
+  assert.ok(html.includes('href="styles.css?v=2.7.13"'));
   const worker = fs.readFileSync(path.join(PROJECT_ROOT, 'sw.js'), 'utf8');
-  for (const url of ['app.js?v=2.7.12', 'styles.css?v=2.7.12', 'cloud-app.js?v=2.7.12', 'data/catalog-extra.js?v=2.7.12']) {
+  for (const url of ['app.js?v=2.7.13', 'styles.css?v=2.7.13', 'cloud-app.js?v=2.7.13', 'data/catalog-extra.js?v=2.7.13']) {
     assert.ok(worker.includes(url), 'sw.js 须同步预缓存版本化资源: ' + url);
   }
   for (let i = 0; i < scripts.length; i += 1) {

@@ -11,13 +11,13 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.api
-    image: renjian-youwei-api:${RENJIAN_APP_VERSION:-2.7.12}
+    image: renjian-youwei-api:${RENJIAN_APP_VERSION:-2.7.13}
     container_name: renjian_youwei_api
     restart: unless-stopped
     environment:
-      RENJIAN_APP_VERSION: ${RENJIAN_APP_VERSION:-2.7.12}
+      RENJIAN_APP_VERSION: ${RENJIAN_APP_VERSION:-2.7.13}
       RENJIAN_DATA_VERSION: ${RENJIAN_DATA_VERSION:-recipes-230-v2}
-      RENJIAN_BUILD_ID: ${RENJIAN_BUILD_ID:-20261216-v2.7.12}
+      RENJIAN_BUILD_ID: ${RENJIAN_BUILD_ID:-20261216-v2.7.13}
       RENJIAN_DATA_DIR: /data
       RENJIAN_STATIC_DIR: /static_site
       RENJIAN_SESSION_COOKIE: ${RENJIAN_SESSION_COOKIE:-renjian_sid}

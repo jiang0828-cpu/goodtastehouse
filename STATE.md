@@ -3,7 +3,7 @@
 > 主驾驶在每次派发新工单前必读；每次工单验收归档时必须同步更新。
 
 ## 当前阶段
-- 2026-12-16 · **GitHub 代码仓库备份与服务器 Git 实时发布流水线已打通**（说明书 **v2.27**）：完整源码已推送至 https://github.com/jiang0828-cpu/goodtastehouse.git （`main` 分支，零密钥/零运行库泄露），阿里云 `/opt/renjian-youwei` 已切换为该仓库 Git 克隆工作区；后续执行 `git publish "说明"`（或 `scripts/publish.ps1`）即可一键上传 GitHub 并触发服务器自动备份、拉取与实时零停机发布至 https://food.trialmatch.xin/ 。
+- 2026-12-16 · **应用 v2.7.13 手机与微信分享适手升级版已通过 Git 流水线实时发布上线** https://food.trialmatch.xin/ （同步备份于 https://github.com/jiang0828-cpu/goodtastehouse.git ，说明书 **v2.28**）：新增 `#invite=` 免填码请柬链接与离线纸墨二维码邀请卡、手机首屏单行菜系+折叠筛选直出菜图、底部固定四栏导航、详情一键「开始做菜（大字防熄屏）」、Open Graph 微信卡片、首次收藏留存轻提示及根目录双击 `一键同步上线.cmd`；40 项 Node + 23 项 Python 测试与公网实测全部通过。
 - 2026-12-16 · v2.7.0 阶段收尾。说明书 v2.11。反重力接手[修缮工单](.handoff/tasks/人间有味/2026-12-16-反重力接手与修缮.md)，先做 A、B 并按 C 验收，D 为后续建议。
 - 2026-12-15 · 家庭厨房六种用餐场景、独立菜单及本餐采购单已发布。说明书 v2.10。53 项测试通过，默认端口统一为 18920。
 - 应用 v2.7.0 已上线 https://food.trialmatch.xin/ ，Cloudflare 橙云与单主机 Strict 规则已启用。

@@ -1,7 +1,7 @@
 # 人间有味（原滋味美食）· 项目交接状态账本
 
 ## 当前 Harness
-Antigravity · 应用 **v2.7.12 已正式上线** https://food.trialmatch.xin/ 且已建立 GitHub 备份与服务器 Git 实时发布流水线 https://github.com/jiang0828-cpu/goodtastehouse.git （说明书 **v2.27**）。
+Antigravity · 应用 **v2.7.13 已通过 Git 实时流水线发布上线** https://food.trialmatch.xin/ （GitHub 仓库 https://github.com/jiang0828-cpu/goodtastehouse.git ，说明书 **v2.28**）。
 
 ## 宪法版本
 SCOPE v1.4.0 sha=f333173a ACK

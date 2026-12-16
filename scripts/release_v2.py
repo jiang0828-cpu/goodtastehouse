@@ -87,7 +87,7 @@ def sync_clean_dir(src: Path, dst: Path) -> None:
 def build_v2_release(
     root: Path = ROOT,
     out_base: Path | None = None,
-    app_version: str = "2.7.12",
+    app_version: str = "2.7.13",
 ) -> dict:
     """Build clean v2 static+PWA bundle into out_base/current and preserve out_base/previous."""
     target_base = out_base if out_base is not None else (root / "deploy" / "releases")
@@ -201,7 +201,7 @@ def main() -> None:
     """CLI entry point for building or rolling back v2 release bundles."""
     parser = argparse.ArgumentParser(description="Build or rollback Renjian Youwei v2 release bundle.")
     parser.add_argument("--out-base", type=Path, default=ROOT / "deploy" / "releases")
-    parser.add_argument("--version", default="2.7.12")
+    parser.add_argument("--version", default="2.7.13")
     parser.add_argument("--rollback", action="store_true")
     args = parser.parse_args()
 

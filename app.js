@@ -7,7 +7,7 @@
   if (root) {
     root.ZiweiApp = api;
     if (root.document && typeof root.document.getElementById === 'function') {
-      const APP_ASSET_VERSION = '2.7.12';
+      const APP_ASSET_VERSION = '2.7.13';
       const loadCloudExtension = function () {
         if (root.RenjianCloudApp || !root.location || !root.document.head) {
           return;
@@ -3185,6 +3185,9 @@
 
     const searchInput = /** @type {HTMLInputElement|null} */ (doc.getElementById('search-input'));
     const searchClearBtn = /** @type {HTMLButtonElement|null} */ (doc.getElementById('search-clear-btn'));
+    const catalogControlRibbon = doc.getElementById('catalog-control-ribbon');
+    const mobileFilterToggleBtn = /** @type {HTMLButtonElement|null} */ (doc.getElementById('mobile-filter-toggle-btn'));
+    const mobileFilterBadge = doc.getElementById('mobile-filter-badge');
     const cuisineGroup = doc.getElementById('cuisine-filters');
     const categoryGroup = doc.getElementById('category-filters');
     const mealGroup = doc.getElementById('meal-filters');
@@ -3533,6 +3536,18 @@
       const filtered = hasActiveFilters();
       if (resetFiltersBtn) {
         resetFiltersBtn.classList.toggle('has-active-filters', filtered);
+      }
+
+      if (mobileFilterBadge) {
+        let secActive = 0;
+        if (criteria.category) secActive += 1;
+        if (criteria.meal) secActive += 1;
+        if (criteria.maxMinutes > 0) secActive += 1;
+        if (criteria.noAddedSugar) secActive += 1;
+        if (criteria.noOven) secActive += 1;
+        if (criteria.familySafe) secActive += 1;
+        mobileFilterBadge.textContent = String(secActive);
+        mobileFilterBadge.hidden = secActive === 0;
       }
 
       if (resultCountEl) {
@@ -6688,6 +6703,16 @@
         }
       }
       syncBackToTopVisibility();
+    }
+
+    if (mobileFilterToggleBtn && catalogControlRibbon) {
+      mobileFilterToggleBtn.addEventListener('click', function () {
+        const nextOpen = !catalogControlRibbon.classList.contains('is-mobile-filters-open');
+        catalogControlRibbon.classList.toggle('is-mobile-filters-open', nextOpen);
+        mobileFilterToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        const chev = mobileFilterToggleBtn.querySelector('.mobile-filter-chevron');
+        if (chev) chev.textContent = nextOpen ? '▴' : '▾';
+      });
     }
 
     if (backToTopBtn) {
