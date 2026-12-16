@@ -3312,6 +3312,27 @@ body.modal-open .back-to-top-btn {
   .bookmark-nudge-bar {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
+
+  .modal-topbar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .modal-cuisine-text,
+  .modal-region {
+    white-space: nowrap;
+  }
+
+  .modal-topbar-actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  #kitchen-bigfont-btn,
+  #kitchen-wakelock-btn {
+    display: none;
+  }
 }
 
 @media (max-width: 360px) {
