@@ -36,8 +36,14 @@ if ($Status) {
 git push origin "HEAD:$Branch"
 if ($LASTEXITCODE -ne 0) { throw "推送至 GitHub 失败，请检查网络或 GitHub 凭据。" }
 
-Write-Host ">>> [2/3] 通知阿里云服务器 ($SshHost) 从 GitHub 实时拉取并原子发布..." -ForegroundColor Cyan
-ssh -o BatchMode=yes $SshHost "bash $RemoteDir/deploy/scripts/git_pull_and_deploy.sh $Branch"
+Write-Host ">>> [2/3] 经 SSH 极速同步 Git 对象至阿里云服务器并触发原子发布（免国内服务器直连 GitHub 波动）..." -ForegroundColor Cyan
+if (Test-Path "C:/Windows/System32/OpenSSH/ssh.exe") {
+    $env:GIT_SSH_COMMAND = "C:/Windows/System32/OpenSSH/ssh.exe -o BatchMode=yes"
+}
+git push -f "ssh://$SshHost$RemoteDir" "HEAD:refs/remotes/origin/$Branch"
+if ($LASTEXITCODE -ne 0) { throw "向阿里云服务器同步 Git 提交失败。" }
+
+ssh -o BatchMode=yes $SshHost "git -C $RemoteDir checkout -B $Branch origin/$Branch && git -C $RemoteDir reset --hard origin/$Branch && bash $RemoteDir/deploy/scripts/git_pull_and_deploy.sh $Branch --skip-fetch"
 if ($LASTEXITCODE -ne 0) { throw "服务器端 Git 拉取或容器发布失败（已触发自动回滚保护）。" }
 
 Write-Host ">>> [3/3] 核验公网正式站点 https://food.trialmatch.xin/api/health ..." -ForegroundColor Cyan

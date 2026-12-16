@@ -14,6 +14,7 @@
 set -euo pipefail
 
 BRANCH="${1:-main}"
+SKIP_FETCH="${2:-}"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DEPLOY_DIR="${PROJECT_DIR}/deploy"
 RELEASES_DIR="${DEPLOY_DIR}/releases"
@@ -21,8 +22,12 @@ DATA_DIR="${DEPLOY_DIR}/runtime_data"
 
 cd "${PROJECT_DIR}"
 
-echo ">>> [1/6] 从 GitHub (${BRANCH}) 同步最新代码..."
-git fetch origin "${BRANCH}"
+echo ">>> [1/6] 同步最新 Git 代码 (${BRANCH})..."
+if [ "${SKIP_FETCH}" != "--skip-fetch" ]; then
+  if ! timeout 10 git fetch origin "${BRANCH}"; then
+    echo "    [提示] 服务器直连 GitHub 超时，改用已同步至本机 Git 库的 origin/${BRANCH} 提交。"
+  fi
+fi
 LOCAL_BEFORE="$(git rev-parse HEAD 2>/dev/null || echo 'none')"
 git checkout -B "${BRANCH}" "origin/${BRANCH}"
 git reset --hard "origin/${BRANCH}"
@@ -96,7 +101,7 @@ docker compose up -d --force-recreate nginx
 echo ">>> [6/6] 验证回环健康检查与缓存隔离 (127.0.0.1:${LOCAL_PORT})..."
 HEALTH_OK=0
 for _ in $(seq 1 20); do
-  if curl -fsS "http://127.0.0.1:${LOCAL_PORT}/api/health" | grep -q "\"appVersion\":\"${APP_VERSION}\""; then
+  if curl -fsS "http://127.0.0.1:${LOCAL_PORT}/api/health" | grep -Eq "\"appVersion\"[[:space:]]*:[[:space:]]*\"${APP_VERSION}\""; then
     HEALTH_OK=1
     break
   fi
